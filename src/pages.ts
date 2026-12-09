@@ -1,6 +1,7 @@
 import { BY_SLUG, CATS, CAT_BY, ITEMS, MACHINERY, img, inCat, money, type Item } from "./catalog";
 import { FAQ, PRIVACY, TERMS, md } from "./content";
 import { GUIDES } from "./guides";
+import { BRANDS, BRAND_BY, type Brand } from "./brands";
 import { HAZ, card, crumbLd, crumbs, esc, itemImg, priceTag, truckArt, type Page } from "./html";
 import { BUYER, CA_PROVINCES, PAY, PAY_LABEL, PROMISES, SITE, TIMING, US_STATES, addressLine, tel, waLink } from "./site";
 
@@ -63,12 +64,18 @@ ${HAZ}
 <div class="grid g4" data-stagger>${trucks.map((t, n) => card(t, n < 2)).join("")}</div>
 </div></section>
 
-<section class="sec"><div class="wrap split">
+<section class="sec brands-sec"><div class="wrap">
+<div class="sec-h row"><div><p class="eyebrow" data-hook>Every major American make</p><h2 data-split>Name the brand. We'll find the truck.</h2></div><a class="link" href="/brands">All truck brands →</a></div>
+<div class="grid g3 bgrid" data-stagger>${BRANDS.slice(0, 6).map(brandCard).join("")}</div>
+${brandStrip()}
+</div></section>
+
+<section class="sec sec-steel"><div class="wrap split">
 <div><p class="eyebrow" data-hook>How buying works</p><h2 data-split>From quote to gate in four moves.</h2><p class="lead">No checkout, no surprises. Every order is confirmed in writing — unit, condition, photos, delivery and the total — before you pay a cent.</p><a class="btn btn-dark" href="/how-to-buy">How to buy &amp; pay</a></div>
 ${steps()}
 </div></section>
 
-<section class="sec sec-steel"><div class="wrap">
+<section class="sec"><div class="wrap">
 <div class="sec-h row"><div><p class="eyebrow" data-hook>Shipping containers</p><h2 data-split>Storage that shows up on a truck.</h2></div><a class="link" href="/inventory/shipping-containers">All containers →</a></div>
 <div class="grid g4" data-stagger>${conts.map((t) => card(t)).join("")}</div>
 </div></section>
@@ -132,7 +139,7 @@ export function category(slug: string): Page | null {
   const body = `${head(c.short, c.h1, c.intro, `<p class="ph-meta">${items.length} listed · ${esc(c.body)}</p>`)}
 <section class="sec"><div class="wrap">${crumbs([["/inventory", "Inventory"], [`/inventory/${slug}`, c.name]])}${filters(false)}
 <div class="grid g4" data-list>${items.map((i, n) => card(i, n < 4)).join("")}</div><p class="empty" data-empty hidden>Nothing matches. <a href="/quote#other">Ask us to source it →</a></p>
-${slug === "trucks-equipment" ? `<div class="note" data-reveal><h3>Machinery sourced on request</h3><p>${MACHINERY.map(esc).join(" · ")}</p><a class="btn btn-dark" href="/quote#other">Ask for a machine</a></div><p class="small muted">Truck listings show the build specification of each unit. Availability, current photos and condition are confirmed in your written quote. Vehicle drawings are illustrations.</p>` : ""}
+${slug === "trucks-equipment" ? `<div class="note" data-reveal><h3>Shop by truck brand</h3>${brandStrip()}</div><div class="note" data-reveal><h3>Machinery sourced on request</h3><p>${MACHINERY.map(esc).join(" · ")}</p><a class="btn btn-dark" href="/quote#other">Ask for a machine</a></div><p class="small muted">Truck listings show the build specification of each unit. Availability, current photos and condition are confirmed in your written quote. Vehicle drawings are illustrations.</p>` : ""}
 </div></section>
 ${guides.length ? `<section class="sec sec-steel"><div class="wrap"><div class="sec-h"><p class="eyebrow" data-hook>Read first</p><h2>Buying guides</h2></div><div class="grid g3">${guides.map(guideCard).join("")}</div></div></section>` : ""}
 <section class="sec"><div class="wrap"><div class="sec-h"><h2>More from Yumar</h2></div><div class="tiles t3">${others.map((o) => `<a class="tile" href="/inventory/${o.slug}" data-reveal><img src="${img(o.img)}" alt="" width="600" height="420" loading="lazy"><span class="tile-t"><b>${esc(o.name)}</b><small>${inCat(o.slug).length} listed</small></span><i class="tile-a" aria-hidden="true">→</i></a>`).join("")}</div></div></section>
@@ -178,7 +185,7 @@ ${gallery}
 <ul class="kstrip">${i.key.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
 <div class="buy"><label class="qty"><span>Qty</span><button type="button" data-q="-1" aria-label="Less">−</button><input type="number" min="1" max="500" value="1" data-qty aria-label="Quantity"><button type="button" data-q="1" aria-label="More">+</button></label>
 <button class="btn btn-y add" type="button" data-add="${slug}" data-withqty>Add to quote list</button></div>
-<p class="buy-alt"><a href="/quote" class="link">Go to quote list →</a> <a class="link" href="${waLink(`Hello Yumar, I'm interested in: ${i.name} (${abs(`/item/${slug}`)})`)}">Ask on WhatsApp →</a></p>
+<p class="buy-alt"><a href="/quote" class="link">Go to quote list →</a>${brand ? (() => { const bb = BRANDS.find((x) => x.short === brand || x.name.startsWith(brand)); return bb ? ` <a class="link" href="/brands/${bb.slug}">More ${esc(bb.short)} trucks →</a>` : ""; })() : ""} <a class="link" href="${waLink(`Hello Yumar, I'm interested in: ${i.name} (${abs(`/item/${slug}`)})`)}">Ask on WhatsApp →</a></p>
 <ul class="ticks small"><li>Written quote with delivery to your ZIP / postal code</li><li>Current photos${isTruck ? " and video" : ""} before you pay</li><li>Pay by wire / ACH, Zelle, Chime, Apple Pay or Cash App</li></ul>
 </div></div></div></section>
 ${HAZ}
@@ -224,7 +231,7 @@ export function quote(): Page {
 <button class="btn btn-y" type="submit">Send quote request</button>
 <p class="small muted">By sending you agree to our <a href="/privacy">privacy notice</a>. We only use your details to answer you.</p>
 </form></div></section>`;
-  return { path: "/quote", title: "Request a Quote", description: "Request a written quote for trucks, shipping containers, water tanks or truck tires with delivery to your ZIP or postal code in the USA or Canada.", body, scriptData: { items: quoteData() } };
+  return { path: "/quote", title: "Request a Quote", description: "Request a written quote for trucks, shipping containers, water tanks or truck tires with delivery to your ZIP or postal code in the USA or Canada.", body, scriptData: { items: quoteData(), brands: Object.fromEntries(BRANDS.map((b) => [b.slug, b.short])) } };
 }
 
 export function thanks(n: string): Page {
@@ -403,4 +410,61 @@ export function guide(slug: string): Page | null {
 export function notFound(): Page {
   return { path: "/404", title: "Page not found", description: "This page doesn't exist.", noindex: true,
     body: `${head("404", "This road ends here.", "The page you're looking for has moved or doesn't exist.", `<div class="hero-b"><a class="btn btn-y" href="/inventory">Browse inventory</a><a class="btn btn-ghost" href="/">Home</a></div>`)}` };
+}
+
+// ---------------- brands ----------------
+const credit = (b: Brand) => `<figcaption class="credit">Photo: ${esc(b.credit.what)} by ${esc(b.credit.by)}, <a href="${b.credit.licUrl}" rel="nofollow noopener" target="_blank">${esc(b.credit.lic)}</a>, via <a href="${b.credit.page}" rel="nofollow noopener" target="_blank">Wikimedia Commons</a></figcaption>`;
+const brandCard = (b: Brand) => `<a class="bcard" href="/brands/${b.slug}" data-reveal><img src="${img(b.img)}" alt="${esc(b.credit.what)}" width="600" height="420" loading="lazy"><span><b>${esc(b.name)}</b><small>${esc(b.models.slice(0, 3).map((m) => m[0]).join(" · "))}</small></span><i class="tile-a" aria-hidden="true">→</i><em class="cc">Photo: ${esc(b.credit.by)}, ${esc(b.credit.lic)}</em></a>`;
+export const brandStrip = () => `<ul class="bstrip">${BRANDS.map((b) => `<li><a href="/brands/${b.slug}">${esc(b.short)}</a></li>`).join("")}</ul>`;
+
+export function brands(): Page {
+  const body = `${head("Truck brands", "American truck brands we sell", "Kenworth, Peterbilt, Mack, Freightliner, International, Western Star, Autocar, Ford and Battle Motors — new and used, sourced and delivered across the USA and Canada.")}
+<section class="sec"><div class="wrap">${crumbs([["/brands", "Truck brands"]])}
+<div class="grid g3 bgrid" data-stagger>${BRANDS.map(brandCard).join("")}</div>
+<div class="note" data-reveal><h3>Looking for a specific make and model?</h3><p>Tell us the brand, model, year range, engine, axle configuration and body you need. We quote available units with current photos and the delivered price. Yumar is an independent seller, not a franchised dealer for any of these brands.</p><a class="btn btn-dark" href="/quote#other">Request a truck</a></div>
+</div></section>${cta()}`;
+  return {
+    path: "/brands", title: "US Truck Brands — Kenworth, Peterbilt, Mack, Freightliner & More",
+    description: "Buy Kenworth, Peterbilt, Mack, Freightliner, International, Western Star, Autocar, Ford and Battle Motors trucks. New and used, delivered in the USA and Canada.",
+    image: ogImg("brand-peterbilt"), body,
+    jsonLd: [{ "@context": "https://schema.org", "@type": "ItemList", name: "Truck brands", itemListElement: BRANDS.map((b, n) => ({ "@type": "ListItem", position: n + 1, url: abs(`/brands/${b.slug}`), name: b.name })) }, crumbLd([["/brands", "Truck brands"]])],
+  };
+}
+
+export function brand(slug: string): Page | null {
+  const b = BRAND_BY.get(slug);
+  if (!b) return null;
+  const listed = b.inventory ? ITEMS.filter((i) => i.name.includes(b.inventory!)) : [];
+  const others = BRANDS.filter((x) => x.slug !== slug);
+  const qs: [string, string][] = [
+    [`Do you sell new or used ${b.short} trucks?`, `Both. We quote new and used ${b.short} trucks to your spec — model, year range, engine, transmission, axles and body — with current photos and the delivered price.`],
+    [`Are you a ${b.short} dealer?`, `No. Yumar is an independent seller, not a franchised ${b.short} dealer. Manufacturer warranty coverage depends on the individual truck and is confirmed in your quote.`],
+    [`Can you deliver a ${b.short} truck to Canada?`, `Yes. We deliver across the USA and Canada. Prices are in US dollars; import duties, GST/HST and provincial registration are stated in your quote where they apply.`],
+  ];
+  const body = `<section class="ph ph-img"><img src="${img(b.img)}" alt="" width="1400" height="1000" class="kb on" fetchpriority="high"><span class="hero-shade"></span><div class="wrap"><p class="eyebrow" data-hook>Truck brands · ${esc(b.parent)}</p><h1 data-split>${esc(b.name)} trucks for sale</h1><p class="lead">${esc(b.tagline)}</p><div class="hero-b"><a class="btn btn-y" href="/quote?brand=${b.slug}#other">Request a ${esc(b.short)}</a><a class="btn btn-ghost" href="${waLink(`Hello Yumar, I'm looking for a ${b.short} truck: `)}">WhatsApp us</a></div></div>${HAZ}</section>
+<section class="sec"><div class="wrap item-d">
+<div class="prose" data-reveal>${crumbs([["/brands", "Truck brands"], [`/brands/${slug}`, b.name]])}
+<h2>About ${esc(b.name)}</h2><p>${esc(b.intro)}</p>
+<h2>Popular ${esc(b.short)} models</h2>
+<div class="tbl"><table><thead><tr><th>Model</th><th>Type</th><th>Typical work</th></tr></thead><tbody>${b.models.map(([m, t, u]) => `<tr><td><strong>${esc(m)}</strong></td><td>${esc(t)}</td><td>${esc(u)}</td></tr>`).join("")}</tbody></table></div>
+<h2>Why buyers choose ${esc(b.short)}</h2><ul class="ticks">${b.known.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
+<h2>How we source a ${esc(b.short)} for you</h2>
+<ol><li>Send the model, year range, engine, transmission, axles, mileage limit and body you need.</li><li>We find matching units and send current photos, a walk-around video and the delivered price.</li><li>You approve the written quote and pay the invoice by bank wire / ACH, Zelle, Chime, Apple Pay or Cash App.</li><li>We arrange delivery to your yard anywhere in the USA or Canada.</li></ol>
+<h2>Questions</h2>${faqHtml(qs)}
+</div>
+<aside data-reveal><figure class="bfig"><img src="${img(b.img)}" alt="${esc(b.credit.what)}" width="700" height="500" loading="lazy">${credit(b)}</figure>
+<table class="specs"><tr><th>Brand</th><td>${esc(b.name)}</td></tr><tr><th>Parent company</th><td>${esc(b.parent)}</td></tr><tr><th>Based in</th><td>${esc(b.base)}</td></tr><tr><th>We sell</th><td>New &amp; used, sourced to order</td></tr><tr><th>Delivery</th><td>USA &amp; Canada</td></tr></table>
+<p class="small muted">${esc(b.name)} and its model names are trademarks of their owner. Yumar Trucks is an independent seller, not affiliated with or authorized by ${esc(b.name)}.</p>
+<a class="btn btn-y" href="/quote?brand=${b.slug}#other">Request a ${esc(b.short)}</a></aside>
+</div></section>
+${listed.length ? `<section class="sec sec-steel"><div class="wrap"><div class="sec-h row"><h2>${esc(b.short)} trucks on our lot</h2><a class="link" href="/inventory/trucks-equipment">All trucks →</a></div><div class="grid g4">${listed.map((i) => card(i)).join("")}</div></div></section>` : ""}
+<section class="sec"><div class="wrap"><div class="sec-h"><h2>Other truck brands</h2></div><div class="grid g4 bgrid">${others.slice(0, 8).map(brandCard).join("")}</div></div></section>
+${cta(`Need a ${b.short}?`, "Tell us the model and spec — we reply with available units, photos and the delivered price.")}`;
+  return {
+    path: `/brands/${slug}`, title: `${b.name} Trucks for Sale — New & Used`,
+    description: `${b.name} trucks for sale: ${b.models.slice(0, 4).map((m) => m[0]).join(", ")} and more. New and used, sourced and delivered across the USA and Canada.`,
+    image: ogImg(b.img), body,
+    jsonLd: [{ "@context": "https://schema.org", "@type": "Brand", name: b.name, image: ogImg(b.img) }, faqLd(qs), crumbLd([["/brands", "Truck brands"], [`/brands/${slug}`, b.name]])],
+    scriptData: { items: quoteData() },
+  };
 }

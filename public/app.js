@@ -120,6 +120,7 @@
   }
 
   var qf = $("[data-quote]");
+  if (qf) { var bs = new URLSearchParams(location.search).get("brand"), BR = D.brands || {}; if (bs && BR[bs] && !qf.elements.other.value) qf.elements.other.value = "I'm looking for a " + BR[bs] + " truck — model: , year range: , engine: , axles: , body: "; }
   if (qf) qf.addEventListener("submit", function (e) {
     e.preventDefault(); if (!valid(qf)) return;
     var d = formData(qf); d.items = read();

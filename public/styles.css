@@ -342,3 +342,22 @@ p{margin:0 0 1em}
   .js [data-reveal],.js [data-split] .w>span,.js .haz,.js [data-hook]::before{opacity:1!important;transform:none!important}
   .hero-bg img.on{transform:none}
 }
+
+/* brands */
+.bgrid{gap:18px}
+.bcard{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--ink);color:#fff;text-decoration:none;aspect-ratio:4/3;transition:transform .45s var(--ease),box-shadow .45s}
+.bcard img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform 1.2s var(--ease),opacity .4s}
+.bcard span{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,rgba(22,24,27,.92));display:flex;flex-direction:column;gap:4px}
+.bcard b{font:800 1.5rem/1 Barlow,sans-serif;text-transform:uppercase}
+.bcard small{color:#DEE2E6;font-size:.85rem}
+.bcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.bcard:hover{transform:translateY(-10px);box-shadow:var(--sh)}.bcard:hover img{transform:scale(1.07);opacity:.65}.bcard:hover::after{transform:none}.bcard:hover .tile-a{transform:none;opacity:1}
+.bstrip{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.bstrip a{display:block;font:800 .95rem Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 16px;border:2px solid var(--ink);border-radius:40px;transition:background .25s,color .25s}
+.bstrip a:hover{background:var(--y);border-color:var(--y)}
+.note .bstrip{margin-top:10px}
+.bfig{margin:0 0 18px;border-radius:var(--r);overflow:hidden;background:var(--concrete)}
+.bfig img{width:100%;height:auto;aspect-ratio:7/5;object-fit:cover}
+.credit{font-size:.75rem;color:var(--mut);padding:8px 10px}.credit a{color:inherit}
+aside .btn{margin-top:14px}
+.bcard .cc{position:absolute;top:8px;left:8px;font:400 .65rem Archivo,sans-serif;font-style:normal;background:rgba(22,24,27,.6);color:#DEE2E6;padding:3px 6px;border-radius:2px}

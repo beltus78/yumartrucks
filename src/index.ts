@@ -1,5 +1,6 @@
 import { BY_SLUG, CATS, ITEMS, money } from "./catalog";
 import { GUIDES } from "./guides";
+import { BRANDS } from "./brands";
 import { esc, layout, setVerify, type Page } from "./html";
 import * as P from "./pages";
 import { oldPath } from "./redirects";
@@ -65,11 +66,13 @@ function route(path: string, url: URL): Page | null {
     case "/terms": return P.terms();
     case "/privacy": return P.privacy();
     case "/guides": return P.guides();
+    case "/brands": return P.brands();
   }
   let m;
   if ((m = path.match(/^\/inventory\/([a-z0-9-]+)$/))) return P.category(m[1]!);
   if ((m = path.match(/^\/item\/([a-z0-9-]+)$/))) return P.item(m[1]!);
   if ((m = path.match(/^\/guides\/([a-z0-9-]+)$/))) return P.guide(m[1]!);
+  if ((m = path.match(/^\/brands\/([a-z0-9-]+)$/))) return P.brand(m[1]!);
   return null;
 }
 
@@ -81,6 +84,8 @@ function sitemap() {
     ...["/", "/inventory", "/quote", "/how-to-buy", "/delivery", "/services", "/about", "/contact", "/faq"].map((p) => u(p)),
     ...CATS.map((c) => u(`/inventory/${c.slug}`)),
     ...ITEMS.map((i) => u(`/item/${i.slug}`)),
+    u("/brands"),
+    ...BRANDS.map((b) => u(`/brands/${b.slug}`)),
     u("/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!),
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, g.updated ?? g.published)),
   ];
