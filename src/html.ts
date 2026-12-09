@@ -80,7 +80,6 @@ export const orgLd = () => ({
   logo: `${SITE.url}/img/yumar-logo.webp`, image: `${SITE.url}/og-default.jpg`, email: SITE.email, telephone: tel(SITE.phone), foundingDate: SITE.formed,
   address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.zip, addressCountry: "US" },
   areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Canada" }],
-  sameAs: [SITE.oldUrl],
   knowsAbout: ["Commercial trucks", "Dump trucks", "Shipping containers", "Water storage tanks", "Commercial truck tires", "Construction equipment"],
 });
 

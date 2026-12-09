@@ -3,7 +3,6 @@ export const SITE = {
   name: "Yumar Trucks",
   fullName: "Yumar Trucks & Construction Equipment",
   url: "https://yumartrucksconstructionequipment.us",
-  oldUrl: "https://yumartrucksconstructionequipllc.com",
   company: "YUMAR TRUCKS & CONSTRUCTION EQUIPMENTS L.L.C.",
   docNo: "L11000120293", // Florida Division of Corporations document number
   formed: "2011", // filed July 17, 2011, effective October 20, 2011

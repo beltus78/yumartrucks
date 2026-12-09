@@ -7,7 +7,7 @@
 - Truck listings: never show a dealer name, VIN, stock number or dealer screenshots. Trucks use vector illustrations (`truckArt`); photos are sent with quotes. Keep the "trademarks of their owners / independent seller" notes.
 - Images: `public/img/c-*`, `t-*`, `tire-*` come from the owner's old site; `x-*` are Pexels photos (free licence). Don't put another truck maker's photo on a Kenworth page.
 - Design: "heavy-duty motion" — `public/motion.js` (data-reveal, data-split, data-hook, data-haz, data-count, data-stagger, data-steps, hero Ken Burns) + `public/styles.css`. No scroll-story hero on this site (owner's choice).
-- Old domain yumartrucksconstructionequipllc.com: every request 301s page-by-page to this domain (top of `fetch` in `src/index.ts`).
+- Only domain: yumartrucksconstructionequipment.us (owner, Dec 9, 2026: the old .com is not used). Old WordPress paths (/product/…, /product-category/…) still 301 on this domain via `src/redirects.ts`.
 - Run `npm run check` before committing. Bump `?v=` on styles.css/app.js/motion.js in `src/html.ts` after changing them.
 
 ## SEO (automated tasks run on this repo)
