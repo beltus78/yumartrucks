@@ -24,3 +24,7 @@
 
 ## 2026-12-10 — location pages, batch 4
 - Northeast & Mid-Atlantic (12): PA (posted & bonded roads), NY (NYC DOT container permit, Thruway, border crossings), NJ (Port Newark–Elizabeth, GSP truck ban), DE, MD (Port of Baltimore ro-ro, harbor tunnel hazmat), DC (DDOT public space permit), CT (parkway truck ban), RI, MA, VT (mud season postings), NH, ME. All 50 states + DC now covered.
+
+## 2026-12-10 — location pages, batch 5 (Canada)
+- 13 provinces and territories: ON (CVOR, speed limiters, reduced load period), QC (dégel, CTQ), BC (chains Oct 1–Mar 31), AB (sea cans, road bans, CVIP, GST only), SK, MB (CentrePort, winter roads), NB, NS, PE (Confederation Bridge), NL (Marine Atlantic), YT, NT (ice roads, Hay River barge), NU (sealift). Each with the province's sales-tax structure (no rates), RIV/CBSA import notes, "sea cans" wording.
+- 67 location URLs in the sitemap (hub + 2 countries + 64 regions). All internal links on location pages checked: 117 unique, all 200.
