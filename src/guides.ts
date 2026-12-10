@@ -7,7 +7,7 @@
 
 export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; img: string; body: string; old?: string[] };
 
-export const GUIDES: Guide[] = [
+const BASE: Guide[] = [
   {
     slug: "shipping-container-sizes",
     title: "Shipping Container Sizes: 10ft vs 20ft vs 40ft High Cube",
@@ -235,3 +235,6 @@ Request a price on the [quote form](/quote).
 `,
   },
 ];
+
+import { MORE_GUIDES } from "./guides-more";
+export const GUIDES: Guide[] = [...BASE, ...MORE_GUIDES];

@@ -2,6 +2,7 @@ import { BY_SLUG, CATS, CAT_BY, ITEMS, MACHINERY, img, inCat, money, type Item }
 import { FAQ, PRIVACY, TERMS, md } from "./content";
 import { GUIDES } from "./guides";
 import { BRANDS, BRAND_BY, type Brand } from "./brands";
+import { REGIONS } from "./locations";
 import { HAZ, card, crumbLd, crumbs, esc, itemImg, priceTag, truckArt, type Page } from "./html";
 import { BUYER, CA_PROVINCES, PAY, PAY_LABEL, PROMISES, SITE, TIMING, US_STATES, addressLine, tel, waLink } from "./site";
 
@@ -92,6 +93,12 @@ ${steps()}
 <div class="sec-h"><p class="eyebrow" data-hook>Heavy machinery on request</p><h2 data-split>Need iron that isn't listed?</h2><p class="lead">Tell us the machine, size class and budget — we source it and quote it with photos and delivery.</p></div>
 <ul class="chips" data-stagger>${MACHINERY.map((m) => `<li data-reveal>${esc(m)}</li>`).join("")}</ul>
 <a class="btn btn-y" href="/quote#other">Ask for a machine</a>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="sec-h row"><div><p class="eyebrow" data-hook>Areas we serve</p><h2 data-split>Delivered to every state and province.</h2></div><a class="link" href="/locations">All areas →</a></div>
+<p><a class="link" href="/locations/united-states">Buying in the USA →</a> <a class="link" href="/locations/canada">Buying in Canada →</a></p>
+<ul class="bstrip">${REGIONS.map((r) => `<li><a href="/locations/${r.slug}">${esc(r.name)}</a></li>`).join("")}</ul>
 </div></section>
 
 <section class="sec"><div class="wrap">

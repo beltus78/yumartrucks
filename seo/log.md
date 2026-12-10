@@ -28,3 +28,9 @@
 ## 2026-12-10 — location pages, batch 5 (Canada)
 - 13 provinces and territories: ON (CVOR, speed limiters, reduced load period), QC (dégel, CTQ), BC (chains Oct 1–Mar 31), AB (sea cans, road bans, CVIP, GST only), SK, MB (CentrePort, winter roads), NB, NS, PE (Confederation Bridge), NL (Marine Atlantic), YT, NT (ice roads, Hay River barge), NU (sealift). Each with the province's sales-tax structure (no rates), RIV/CBSA import notes, "sea cans" wording.
 - 67 location URLs in the sitemap (hub + 2 countries + 64 regions). All internal links on location pages checked: 117 unique, all 200.
+
+## 2026-12-10 — 17 buyer-intent guides + home links
+- New guides (`src/guides-more.ts`, appended to GUIDES): used semi truck inspection checklist, Kenworth T680 vs T880, Kenworth W900 buyer's guide, day cab vs sleeper, box truck buying guide (26,001 lb CDL threshold), step deck vs flatbed vs lowboy, importing a truck from the USA to Canada (RIV/CBSA/CUSMA/GST-HST), sea cans in Canada, container foundation & site prep, office containers, hazmat storage containers, livestock water tank sizing, rainwater tank sizing (0.623 gal/sq ft/in), rural fire reserve tanks, steer/drive/trailer tire positions, buying remotely without scams, used excavator/loader/dozer checklist.
+- Guides cross-link to state/province pages and real items; all internal links checked (200).
+- Home: new "Areas we serve" section linking /locations, USA, Canada and all 64 regions.
+- Not done on purpose: separate city/town pages (the site has no town target list, and near-identical city pages risk being treated as doorway pages). Major cities are covered inside each state/province page.
