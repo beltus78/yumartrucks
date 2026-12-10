@@ -1,9 +1,11 @@
 // Areas we serve: /locations, /locations/united-states, /locations/canada, /locations/<region>.
 import type { Region } from "./regions/types";
 import { US_SOUTH } from "./regions/us-south";
+import { US_WEST } from "./regions/us-west";
+import { US_MIDWEST } from "./regions/us-midwest";
 
 export type { Region };
-export const REGIONS: Region[] = [...US_SOUTH];
+export const REGIONS: Region[] = [...US_SOUTH, ...US_WEST, ...US_MIDWEST];
 export const REGION_BY = new Map(REGIONS.map((r) => [r.slug, r]));
 export const LOC_UPDATED = "2026-12-10";
 

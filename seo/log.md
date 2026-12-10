@@ -17,3 +17,7 @@
 - Competitor pattern checked (Comvoy, MyLittleSalesman, Penske Used Trucks, Purple Wave, BoxHub, Eveon, Container One, Conexwest): they rank with "[category] for sale in [state/city]" listing pages; ours answer the buying questions those pages don't.
 - Footer "Areas we serve" link; /delivery links to /locations. Sitemap includes all location URLs (lastmod LOC_UPDATED).
 - Fix Queue: http:// and www now 301 in one hop to https apex; Product JSON-LD only on items with a set price ("Price on request" items keep FAQ + breadcrumbs).
+
+## 2026-12-10 — location pages, batches 2–3
+- West & Mountain (13): CA (CARB Truck & Bus / Clean Truck Check note), OR (weight-mile tax), WA (chain requirement), NV, AZ, NM (weight-distance tax), CO (I-70 chain law, rainwater limits), UT, ID, MT, WY (I-80 wind closures), AK (Port of Alaska / Alaska Highway), HI (inter-island barge).
+- Midwest & Plains (12): OH, IN, IL, MI (164,000 lb, frost laws), WI, MN, IA, MO, KS, NE, SD, ND.
