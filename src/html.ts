@@ -117,7 +117,7 @@ ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json"
 <div class="ft-grid">
 <div>${LOGO}<p class="small">${esc(SITE.company)}<br>${esc(SITE.street)}<br>${esc(`${SITE.city}, ${SITE.region} ${SITE.zip}`)}<br>Florida LLC · doc. ${SITE.docNo}<br><a href="tel:${tel(SITE.phone)}">${esc(SITE.phone)}</a> · <a href="${waLink()}">WhatsApp</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
 <div><h4>Inventory</h4><a href="/inventory">All inventory</a><a href="/brands">Truck brands</a>${CATS.map((c) => `<a href="/inventory/${c.slug}">${esc(c.name)}</a>`).join("")}</div>
-<div><h4>Buy</h4><a href="/quote">Request a quote</a><a href="/how-to-buy">How to buy &amp; pay</a><a href="/delivery">Delivery USA &amp; Canada</a><a href="/services">Services</a><a href="/faq">FAQ</a></div>
+<div><h4>Buy</h4><a href="/quote">Request a quote</a><a href="/how-to-buy">How to buy &amp; pay</a><a href="/delivery">Delivery USA &amp; Canada</a><a href="/locations">Areas we serve</a><a href="/services">Services</a><a href="/faq">FAQ</a></div>
 <div><h4>Company</h4><a href="/about">About Yumar</a><a href="/guides">Buying guides</a><a href="/contact">Contact</a><a href="/terms">Terms of sale</a><a href="/privacy">Privacy</a></div>
 </div>
 <p class="small ft-pay">Brand names such as Kenworth, PACCAR, Cummins and Michelin are trademarks of their owners. Yumar Trucks is an independent seller, not affiliated with any manufacturer. Payment by bank wire / ACH, Zelle, Chime, Apple Pay or Cash App — details are sent only in a written invoice from ${SITE.email}.</p>

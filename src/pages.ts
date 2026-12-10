@@ -5,21 +5,21 @@ import { BRANDS, BRAND_BY, type Brand } from "./brands";
 import { HAZ, card, crumbLd, crumbs, esc, itemImg, priceTag, truckArt, type Page } from "./html";
 import { BUYER, CA_PROVINCES, PAY, PAY_LABEL, PROMISES, SITE, TIMING, US_STATES, addressLine, tel, waLink } from "./site";
 
-const abs = (p: string) => SITE.url + p;
-const ogImg = (name: string) => abs(img(name));
-const faqLd = (qs: [string, string][]) => ({
+export const abs = (p: string) => SITE.url + p;
+export const ogImg = (name: string) => abs(img(name));
+export const faqLd = (qs: [string, string][]) => ({
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: qs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") } })),
 });
-const faqHtml = (qs: [string, string][]) => `<div class="faq">${qs.map(([q, a]) => `<details data-reveal><summary>${esc(q)}</summary><div>${md(a)}</div></details>`).join("")}</div>`;
+export const faqHtml = (qs: [string, string][]) => `<div class="faq">${qs.map(([q, a]) => `<details data-reveal><summary>${esc(q)}</summary><div>${md(a)}</div></details>`).join("")}</div>`;
 const listLd = (items: Item[], name: string) => ({
   "@context": "https://schema.org", "@type": "ItemList", name,
   itemListElement: items.map((i, n) => ({ "@type": "ListItem", position: n + 1, url: abs(`/item/${i.slug}`), name: i.name })),
 });
 /** Items for the quote list widget (client side). */
-const quoteData = () => Object.fromEntries(ITEMS.map((i) => [i.slug, { n: i.name, p: i.price ?? 0, c: i.cond, i: i.img ? img(i.img[0]!) : "" }]));
+export const quoteData = () => Object.fromEntries(ITEMS.map((i) => [i.slug, { n: i.name, p: i.price ?? 0, c: i.cond, i: i.img ? img(i.img[0]!) : "" }]));
 
-const head = (eyebrow: string, h1: string, lead: string, extra = "") =>
+export const head = (eyebrow: string, h1: string, lead: string, extra = "") =>
   `<section class="ph"><div class="wrap"><p class="eyebrow" data-hook>${eyebrow}</p><h1 data-split>${h1}</h1><p class="lead">${lead}</p>${extra}</div>${HAZ}</section>`;
 
 const steps = () => `<ol class="steps" data-steps>
@@ -29,7 +29,7 @@ const steps = () => `<ol class="steps" data-steps>
 <li data-reveal><b>04</b><h3>Delivered to your gate</h3><p>We arrange transport to your yard, site or terminal anywhere in the USA or Canada.</p></li>
 </ol>`;
 
-const cta = (h = "Tell us what you need on site.", p = `Send your list and we'll reply within ${PROMISES.replyHours} with a written quote and delivery price.`) =>
+export const cta = (h = "Tell us what you need on site.", p = `Send your list and we'll reply within ${PROMISES.replyHours} with a written quote and delivery price.`) =>
   `<section class="cta">${HAZ}<div class="wrap cta-in"><div><h2 data-split>${h}</h2><p>${p}</p></div><div class="cta-b"><a class="btn btn-y" href="/quote">Request a quote</a><a class="btn btn-ghost" href="${waLink("Hello Yumar, I'd like a quote for: ")}">WhatsApp us</a></div></div></section>`;
 
 // ---------------- home ----------------
@@ -201,7 +201,8 @@ ${cta(`Want the ${i.name}?`, "Add it to your list and request a quote — we rep
     title: `${i.name}${i.price ? ` — ${money(i.price)}` : ""}`,
     description: `${i.name}: ${i.blurb} ${i.price ? `${money(i.price)} USD.` : "Price on request."} Delivery across the USA and Canada.`,
     image: i.img ? ogImg(i.img[0]!) : undefined, body,
-    jsonLd: [product, faqLd(qs), crumbLd([["/inventory", "Inventory"], [`/inventory/${c.slug}`, c.name], [`/item/${slug}`, i.name]])],
+    // Product markup only when the owner set a price (Offer); "Price on request" items keep FAQ + breadcrumbs.
+    jsonLd: [...(i.price ? [product] : []), faqLd(qs), crumbLd([["/inventory", "Inventory"], [`/inventory/${c.slug}`, c.name], [`/item/${slug}`, i.name]])],
     scriptData: { items: quoteData() },
   };
 }
@@ -275,7 +276,7 @@ export function delivery(): Page {
   return info("/delivery", "Delivery Across the USA & Canada", "How Yumar delivers trucks, trailers, shipping containers, tanks and tires across the USA and Canada: transport options, site access and pricing.", "Delivery", "Delivery across the USA & Canada", "We arrange transport from our network to your yard, site or terminal — priced in your quote, before you pay.",
     md(`
 ## Where we deliver
-All 50 US states, DC and every Canadian province and territory. The delivery price for your ZIP or postal code is included in your written quote.
+All 50 US states, DC and every Canadian province and territory. The delivery price for your ZIP or postal code is included in your written quote. See [areas we serve](/locations) for buying and delivery notes for your state or province.
 
 ## How each item travels
 | Item | Usual transport |

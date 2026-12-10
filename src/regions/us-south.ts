@@ -1,0 +1,231 @@
+import type { Region } from "./types";
+
+// US South & Southeast. Facts checked Dec 2026; keep wording general where rules change.
+export const US_SOUTH: Region[] = [
+  {
+    slug: "florida", code: "FL", name: "Florida", country: "US", img: "x-ship-port",
+    intro: `Florida is home base: Yumar Trucks & Construction Equipment is a Florida LLC with its office in **Doral, Miami-Dade County**, a few minutes from the warehouse and freight district around Miami International Airport. Florida buyers deal with a Florida company in their own time zone, and every quote includes delivery to the exact ZIP code — from the Keys to the Panhandle.
+
+Demand in Florida is shaped by three things: year-round construction, hurricane season, and four busy container ports. That mix is why Florida buyers so often need dump truck chassis, 20 ft and 40 ft containers for storm-proof storage, and water tanks for irrigation and backup supply.`,
+    cities: ["Miami", "Doral", "Hialeah", "Fort Lauderdale", "West Palm Beach", "Orlando", "Tampa", "St. Petersburg", "Jacksonville", "Tallahassee", "Fort Myers", "Naples", "Sarasota", "Lakeland", "Ocala", "Gainesville", "Pensacola", "Panama City", "Daytona Beach", "Homestead"],
+    hubs: `Containers move through **PortMiami**, **Port Everglades** (Fort Lauderdale), **JAXPORT** (Jacksonville) and **Port Tampa Bay**, so used one-trip and cargo-worthy boxes are easy to source statewide. Trucks and trailers travel the **I-95**, **I-75**, **I-4** and **I-10** corridors and Florida's Turnpike; the Keys are reached over US-1, which limits the length and weight of some deliveries — tell us if your site is south of Florida City.`,
+    demand: [
+      ["Site-work and road contractors", "Tandem-axle dump chassis such as the [Kenworth T880](/item/2026-kenworth-t880-day-cab) and [T480 dump chassis](/item/2026-kenworth-t480-dump-chassis) for fill, limerock and asphalt hauling across fast-growing counties."],
+      ["Homeowners, marinas and businesses", "[20 ft](/item/20ft-shipping-container) and [40 ft high cube](/item/high-cube-shipping-container) containers as secure, weather-tight storage that doesn't blow away like a shed."],
+      ["Nurseries, groves and ranches", "[10,000-liter tanks](/item/10000-liter-water-tank) and [rainwater collection tanks](/item/rotomolded-water-collection-tank) for irrigation, livestock and backup water."],
+      ["Produce, seafood and event businesses", "[Reefer containers](/item/20ft-refrigerated-container) for on-site cold storage close to the packing line or kitchen."],
+      ["Fleets and owner-operators", "Steer and drive tires in [11R22.5 / 295/75R22.5](/item/11r22-5-295-75r22-5-truck-tires) for long hot runs on I-75 and I-95."],
+    ],
+    climate: `Heat, humidity, salt air and hurricanes decide what works here. Ask for **corten steel containers with sound door seals** and plan for **tie-downs or anchoring** if the box sits near the coast — your county's building department decides whether a permit and anchoring are required, so check before delivery. Poly tanks should be **UV-stabilized and dark** to limit algae, and set on a level pad that won't wash out in summer storms. For trucks, a well-maintained cooling system and A/C matter more than winter packages, and underbody corrosion is worth checking on any used unit that has lived near the coast.`,
+    roads: `Florida has no seasonal frost restrictions, so axle weights are steady all year. Oversize or overweight moves — a long trailer, a wide tank or heavy machinery on a lowboy — need a permit from FDOT, which our carriers arrange. Hurricane evacuations and storm recovery can pause freight for days; if timing matters, order storage containers and tanks before peak season rather than during a watch.`,
+    near: ["georgia", "alabama"],
+    faq: [
+      ["Can I visit your office in Florida?", "Our office is at 1325 NW 93rd Ct, Ste B105, Doral, FL 33172. Please contact us before visiting. For any unit you're interested in, we send current photos (and video for trucks) with your written quote."],
+      ["Do containers in Florida need to be tied down?", "It depends on your county and where the container sits. Many Florida counties have rules for anchoring storage structures in wind zones. Check with your local building department; we can deliver the container door-facing and positioned the way your anchoring plan needs."],
+    ],
+  },
+  {
+    slug: "georgia", code: "GA", name: "Georgia", country: "US", img: "c-40ft-red",
+    intro: `Georgia sits at the crossroads of Southeast freight. The **Port of Savannah** is one of the busiest container gateways on the East Coast, and metro Atlanta is a warehouse and distribution market that never stops building. For buyers, that means a steady supply of used containers and a strong need for day cabs, box trucks and trailers that keep goods moving between the coast, Atlanta and the rest of the region.
+
+Rural Georgia adds a different list: poultry, peanuts, cotton, timber and pecans all need trucks, tanks and dry storage on the farm.`,
+    cities: ["Atlanta", "Savannah", "Augusta", "Columbus", "Macon", "Athens", "Albany", "Valdosta", "Brunswick", "Gainesville", "Dalton", "Rome", "Warner Robins", "Marietta", "Statesboro"],
+    hubs: `Savannah's Garden City Terminal and the **Appalachian Regional Port** inland rail terminal near Chatsworth handle containers for north Georgia. Freight runs on **I-75**, **I-85**, **I-16**, **I-20** and **I-95**, with Atlanta's I-285 perimeter at the center — plan deliveries inside the perimeter around rush hours.`,
+    demand: [
+      ["Distribution and 3PL operators around Atlanta", "Day cab tractors like the [Kenworth T680 day cab](/item/2026-kenworth-t680-day-cab) for port drayage and regional runs, plus box trucks for last-mile work."],
+      ["Poultry, peanut and cotton farms", "[40 ft containers](/item/40ft-shipping-container) for feed, seed and equipment storage; [water tanks](/inventory/water-tanks) for livestock and spraying."],
+      ["Timber and land-clearing crews", "Heavy-spec trucks and [drop deck trailers](/item/2024-extreme-xs-drop-deck-trailer) for moving dozers and excavators between tracts."],
+      ["Contractors in growing suburbs", "[Mobile office containers](/item/20ft-mobile-office-container-trailer) and [combo office/storage units](/item/combo-office-storage-container) for site trailers."],
+    ],
+    climate: `Hot, humid summers and red clay soil are the two things to plan for. Clay turns soft after rain, so containers and tanks need a **gravel or block base** to stay level, and delivery trucks need a firm approach. Coastal Georgia sees hurricane and tropical-storm threats; inland north Georgia can get occasional ice storms that close roads for a day or two.`,
+    roads: `Georgia DOT issues oversize/overweight permits for wide or heavy loads. Atlanta-area deliveries are easiest outside peak traffic. Savannah port traffic means chassis and day-cab demand stays high — if you want a drayage tractor, tell us the GVWR and fifth-wheel height you need.`,
+    near: ["florida", "south-carolina", "north-carolina", "tennessee", "alabama"],
+  },
+  {
+    slug: "south-carolina", code: "SC", name: "South Carolina", country: "US", img: "c-40ft-blue",
+    intro: `South Carolina's manufacturing corridor along I-85 — automotive, tire and aerospace plants and the suppliers around them — runs on trucks, trailers and on-site storage. The **Port of Charleston** feeds that corridor through two inland ports, which keeps containers moving inland and makes used units easier to source across the state.
+
+Along the coast, hurricane preparation and tourism drive container storage and water-tank orders; inland, farms and timber operations want tough trucks and tanks.`,
+    cities: ["Charleston", "North Charleston", "Columbia", "Greenville", "Spartanburg", "Rock Hill", "Myrtle Beach", "Florence", "Anderson", "Aiken", "Summerville", "Hilton Head Island", "Sumter", "Orangeburg"],
+    hubs: `The **Port of Charleston** connects by rail to **Inland Port Greer** (Upstate) and **Inland Port Dillon** (Pee Dee). Main routes are **I-26** from Charleston to Columbia and the Upstate, **I-85** through Greenville–Spartanburg, **I-95** along the coastal plain and **I-20** to Columbia and Florence.`,
+    demand: [
+      ["Plant suppliers in the Upstate", "Day cabs and [box trucks](/item/2019-kenworth-t370-box-truck) for just-in-time parts runs; [40 ft double-door containers](/item/40ft-double-door-container) for overflow storage at the dock."],
+      ["Coastal homeowners and businesses", "[10 ft](/item/10ft-storage-container) and [20 ft](/item/20ft-shipping-container) containers for storm-season storage."],
+      ["Farms and timber tracts", "[Dump chassis](/inventory/trucks-equipment) and [water tanks](/inventory/water-tanks) for crops, cattle and spraying."],
+      ["Chemical and plating shops", "[Hazmat storage containers](/item/20ft-hazmat-storage-container) and [chemical-resistant tanks](/item/chemical-resistant-tank)."],
+    ],
+    climate: `Lowcountry humidity and salt air call for good container door seals and checking used trucks for underbody rust. The Upstate gets occasional winter ice. Sandy coastal soils drain fast but shift, so tanks need a compacted base; Piedmont clay needs gravel under any container.`,
+    roads: `SCDOT handles oversize permits. Coastal evacuations during hurricane warnings can put freight on hold, so order storage ahead of the season. Port-area deliveries in North Charleston are easier early in the day.`,
+    near: ["north-carolina", "georgia"],
+  },
+  {
+    slug: "north-carolina", code: "NC", name: "North Carolina", country: "US", img: "x-excavator",
+    intro: `North Carolina stretches from the Outer Banks to the Blue Ridge, and its equipment needs change with every region. The Charlotte and Raleigh–Durham metros are among the busiest construction markets in the Southeast; the eastern plain runs on hogs, poultry, sweet potatoes and tobacco; the mountains have their own logistics for steep, narrow driveways.
+
+We quote delivery anywhere in the state and size each order to the site — including tight mountain lots where a 40 ft container simply won't fit.`,
+    cities: ["Charlotte", "Raleigh", "Durham", "Greensboro", "Winston-Salem", "Fayetteville", "Wilmington", "Asheville", "Cary", "High Point", "Greenville", "Jacksonville", "Hickory", "Rocky Mount", "Goldsboro", "Boone"],
+    hubs: `Containers come through the **Port of Wilmington** and **Morehead City**, and by rail into the Charlotte intermodal terminal. Freight runs on **I-85**, **I-40**, **I-77**, **I-95** and **I-26** (Asheville). Mountain deliveries often use two-lane roads with sharp curves — tell us the road and driveway layout.`,
+    demand: [
+      ["Contractors in Charlotte and the Triangle", "Tandem [dump chassis](/item/2026-kenworth-t880-day-cab), [mobile offices](/item/20ft-mobile-office-container-trailer) and lockable [20 ft containers](/item/20ft-shipping-container) for job-site tools."],
+      ["Hog and poultry farms in the east", "[Water tanks](/item/10000-liter-water-tank) for barns and backup supply; [40 ft containers](/item/40ft-shipping-container) for dry storage."],
+      ["Furniture and textile shippers", "[Box trucks](/item/2019-kenworth-t370-box-truck) and day cabs for regional delivery."],
+      ["Mountain homeowners and cabins", "[10 ft containers](/item/10ft-storage-container) and [rainwater collection tanks](/item/rotomolded-water-collection-tank) that fit small, sloped lots."],
+    ],
+    climate: `The coast deals with hurricanes and salt; the mountains with snow, ice and grades. For mountain sites, a smaller container or tank that a tilt-bed can place in one pass beats a bigger unit that can't get up the drive. Insulated or vented containers help with condensation in humid Piedmont summers.`,
+    roads: `NCDOT oversize permits cover wide or heavy loads, and some mountain routes have length limits for tractor-trailers — another reason to check the route before ordering a 40 ft unit. Winter storms in the west can close roads briefly.`,
+    near: ["virginia", "south-carolina", "tennessee", "georgia"],
+  },
+  {
+    slug: "virginia", code: "VA", name: "Virginia", country: "US", img: "c-40ft-open",
+    intro: `Virginia's buyers range from Hampton Roads port truckers and Northern Virginia data-center contractors to Shenandoah Valley poultry farms and Southwest Virginia coal-country crews. The **Port of Virginia** is one of the largest container gateways on the East Coast, so container supply is strong and drayage tractors are always in demand.
+
+The state's building boom — especially large data-center and warehouse campuses in Loudoun, Prince William and the Richmond area — keeps dump trucks, site offices and secure storage busy.`,
+    cities: ["Virginia Beach", "Norfolk", "Chesapeake", "Newport News", "Richmond", "Arlington", "Alexandria", "Fairfax", "Leesburg", "Manassas", "Roanoke", "Lynchburg", "Charlottesville", "Harrisonburg", "Winchester", "Fredericksburg", "Bristol"],
+    hubs: `Hampton Roads terminals (Norfolk, Portsmouth, Newport News) connect by rail to the **Virginia Inland Port** at Front Royal and the **Richmond Marine Terminal** barge service. Main routes: **I-95**, **I-64**, **I-81**, **I-66** and **I-77**.`,
+    demand: [
+      ["Data-center and warehouse builders", "[Dump chassis](/item/2026-kenworth-t480-dump-chassis), [combo office/storage containers](/item/combo-office-storage-container) and [hazmat containers](/item/20ft-hazmat-storage-container) for fuels and chemicals on site."],
+      ["Port drayage carriers", "[Day cab tractors](/item/2026-kenworth-t680-day-cab) and tires for short, heavy hauls."],
+      ["Shenandoah Valley farms", "[40 ft containers](/item/40ft-shipping-container) and [water tanks](/inventory/water-tanks) for poultry and cattle."],
+      ["Federal contractors and municipalities", "Secure, lockable [20 ft](/item/20ft-shipping-container) and [high cube](/item/20ft-high-cube-container) storage."],
+    ],
+    climate: `Virginia gets all four seasons: coastal storms, humid summers and real winter in the Valley and mountains. Containers in Hampton Roads benefit from good seals and anchoring planning; Valley farms should place tanks where they won't freeze solid — below-grade lines or insulated outlets help.`,
+    roads: `VDOT issues hauling permits for oversize loads. I-81 carries heavy truck traffic through the Valley, and the Hampton Roads tunnels have restrictions for some hazardous materials, so a hazmat container is routed accordingly. Tell us if your delivery must avoid a tunnel.`,
+    near: ["maryland", "district-of-columbia", "west-virginia", "north-carolina", "kentucky", "tennessee"],
+  },
+  {
+    slug: "alabama", code: "AL", name: "Alabama", country: "US", img: "x-haul-truck",
+    intro: `Alabama builds cars, steel, ships and aircraft parts, and it grows a lot of timber. The **Port of Mobile** gives the state a deep-water container terminal, while Birmingham, Huntsville and Montgomery are inland manufacturing and construction centers. That mix keeps heavy trucks, trailers and yard storage in demand from the Gulf Coast to the Tennessee Valley.`,
+    cities: ["Birmingham", "Huntsville", "Montgomery", "Mobile", "Tuscaloosa", "Hoover", "Auburn", "Dothan", "Decatur", "Florence", "Gadsden", "Madison", "Daphne", "Anniston"],
+    hubs: `Mobile's container terminal and its inland intermodal connector, plus rail yards in Birmingham, handle most container moves. Key routes: **I-65** (Mobile–Montgomery–Birmingham–Huntsville), **I-20/I-59**, **I-85** to Atlanta and **I-10** along the Gulf.`,
+    demand: [
+      ["Auto and parts plants", "Day cabs, [box trucks](/item/2019-kenworth-t370-box-truck) and [40 ft double-door containers](/item/40ft-double-door-container) for in-plant storage."],
+      ["Timber and logging operations", "Heavy-spec tractors like the [Kenworth T880](/item/2026-kenworth-t880-day-cab) and [315/80R22.5](/item/315-80r22-5-truck-tires) tires for off-pavement work."],
+      ["Gulf Coast contractors", "[Storage containers](/inventory/shipping-containers) and [mobile offices](/item/20ft-mobile-office-container-trailer) for shipyard and coastal projects."],
+      ["Cattle and poultry farms", "[Water tanks](/item/10000-liter-water-tank) and dry storage."],
+    ],
+    climate: `Hot, humid and stormy: the Gulf Coast sees hurricanes and north Alabama sees severe spring storms. Light-colored or insulated containers stay cooler inside; tanks should be dark and UV-stabilized. Black Belt clay soils can heave, so tanks need a firm, compacted base.`,
+    roads: `ALDOT issues oversize/overweight permits. Logging trucks are a familiar sight on rural routes; if you're buying for timber work, tell us the axle setup and tire size your mill or landowner requires.`,
+    near: ["florida", "georgia", "tennessee", "mississippi"],
+  },
+  {
+    slug: "mississippi", code: "MS", name: "Mississippi", country: "US", img: "x-dump-truck",
+    intro: `Mississippi buyers are mostly farms, timber companies, poultry growers and contractors working along the Gulf Coast and around Jackson. The Delta grows cotton, soybeans, rice and catfish; the Piney Woods supply timber; the coast builds ships and hosts casinos and ports. Each needs a different truck, tank or container, and we quote all of them delivered.`,
+    cities: ["Jackson", "Gulfport", "Biloxi", "Hattiesburg", "Southaven", "Tupelo", "Meridian", "Olive Branch", "Greenville", "Vicksburg", "Columbus", "Starkville", "Oxford", "Pascagoula", "Natchez"],
+    hubs: `The **Port of Gulfport** handles containers on the coast, and north Mississippi is served by the Memphis rail and truck hub just across the line. Main routes: **I-55**, **I-20**, **I-59**, **I-10** and **I-22**.`,
+    demand: [
+      ["Delta row-crop and catfish farms", "[40 ft containers](/item/40ft-shipping-container) for seed and chemical storage, [water tanks](/inventory/water-tanks) and [tires](/inventory/truck-tires) for grain trucks."],
+      ["Timber and pulpwood haulers", "Heavy tractors and [315/80R22.5](/item/315-80r22-5-truck-tires) or [295/80R22.5](/item/295-80r22-5-truck-tires) tires."],
+      ["Gulf Coast builders", "[Mobile offices](/item/20ft-mobile-office-container-trailer), [dump chassis](/item/2026-kenworth-t380-dump-chassis) and secure storage."],
+      ["Poultry growers", "[Water tanks](/item/10000-liter-water-tank) for backup supply during outages."],
+    ],
+    climate: `Heat, humidity and storms — tornadoes inland, hurricanes on the coast. Delta soils are soft and flood-prone, so place containers and tanks on raised, compacted pads. Dark, UV-stabilized poly tanks limit algae growth.`,
+    roads: `MDOT handles oversize permits. Many rural deliveries are on county roads with posted bridges — tell us if there's a weight-limited bridge on the way to your farm so we send the right truck.`,
+    near: ["louisiana", "alabama", "tennessee", "arkansas"],
+  },
+  {
+    slug: "louisiana", code: "LA", name: "Louisiana", country: "US", img: "x-ship-port",
+    intro: `Louisiana's economy runs on the Mississippi River, the Gulf and the plants between them. Petrochemical and LNG construction, offshore service bases, sugarcane and rice farming and storm recovery all create steady demand for heavy trucks, trailers, chemical-rated tanks and secure storage. Industrial sites here often have strict safety and equipment rules, so ask for full specifications with your quote.`,
+    cities: ["New Orleans", "Baton Rouge", "Shreveport", "Lafayette", "Lake Charles", "Monroe", "Alexandria", "Houma", "Kenner", "Bossier City", "Hammond", "Slidell", "Morgan City", "New Iberia"],
+    hubs: `The **Port of New Orleans** container terminal, Baton Rouge, the Port of South Louisiana and Lake Charles move cargo along the river and coast. Main routes: **I-10**, **I-12**, **I-49**, **I-20** and **I-55**.`,
+    demand: [
+      ["Petrochemical and LNG contractors", "[Hazmat storage containers](/item/20ft-hazmat-storage-container), [chemical-resistant tanks](/item/chemical-resistant-tank) and [combo office containers](/item/combo-office-storage-container) for plant turnarounds."],
+      ["Offshore and marine service yards", "[Open-side containers](/item/open-side-shipping-container) and [40 ft high cubes](/item/high-cube-shipping-container) for tools and parts."],
+      ["Sugarcane and rice farms", "Heavy trucks, [tires](/inventory/truck-tires) and [water tanks](/inventory/water-tanks)."],
+      ["Storm-recovery crews", "[Dump chassis](/item/2026-kenworth-t480-dump-chassis) for debris hauling and [reefer containers](/item/20ft-refrigerated-container) for food storage after outages."],
+    ],
+    climate: `Hurricanes, flooding and soft soils are the main factors. Raise containers on blocks or a compacted pad so water drains away, and choose dark, UV-rated tanks for outdoor use. Salt air and marsh humidity make rust checks on used trucks important.`,
+    roads: `Louisiana DOTD issues oversize permits. The Atchafalaya Basin Bridge on I-10 is a long elevated crossing with no shoulders — wide loads are planned around it. Many plants require trucks and drivers to meet site safety rules; tell us what your site needs.`,
+    near: ["texas", "arkansas", "mississippi"],
+  },
+  {
+    slug: "texas", code: "TX", name: "Texas", country: "US", img: "x-haul-truck",
+    intro: `Texas is one of the largest markets for trucks and heavy equipment in the United States. Oil and gas in the Permian and Eagle Ford, homebuilding around Dallas–Fort Worth, Houston, Austin and San Antonio, border trade through Laredo and the Rio Grande Valley, ranching across the Hill Country and Panhandle — each region buys differently. We quote delivered prices to any Texas ZIP code, from Brownsville to Amarillo.`,
+    cities: ["Houston", "Dallas", "Fort Worth", "San Antonio", "Austin", "El Paso", "Laredo", "Corpus Christi", "Midland", "Odessa", "Lubbock", "Amarillo", "McAllen", "Brownsville", "Beaumont", "Waco", "Tyler", "Abilene", "San Angelo", "Killeen"],
+    hubs: `**Port Houston** is the Gulf's largest container port; Freeport and Corpus Christi add more. Inland, the Dallas–Fort Worth intermodal yards (including Alliance) and San Antonio rail ramps handle containers, and **Laredo** is the busiest land crossing for US–Mexico trade. Main routes: **I-35**, **I-10**, **I-45**, **I-20**, **I-30**, **I-27** and **I-69**.`,
+    demand: [
+      ["Oilfield service companies", "Heavy-spec tractors such as the [Kenworth T880](/item/2026-kenworth-t880-day-cab), [drop deck trailers](/item/2024-extreme-xs-drop-deck-trailer), [office containers](/item/20ft-mobile-office-container-trailer) for well-site offices and [solar container power](/item/mobile-solar-container) for remote pads."],
+      ["Homebuilders and road contractors", "[Dump chassis](/item/2026-kenworth-t480-dump-chassis) and [20 ft containers](/item/20ft-shipping-container) for tools on every subdivision."],
+      ["Ranches and farms", "[10,000-liter tanks](/item/10000-liter-water-tank) and [rainwater collection tanks](/item/rotomolded-water-collection-tank) for livestock and drought reserve."],
+      ["Cross-border and regional fleets", "[Day cabs](/item/2026-kenworth-t680-day-cab), [W900 sleepers](/item/2025-kenworth-w900-custom-sleeper) and steer/drive [tires](/inventory/truck-tires) in bulk."],
+    ],
+    climate: `West Texas means heat, sun and dust; the Gulf Coast means humidity and hurricanes; the Panhandle can see blizzards. Poly tanks must be UV-stabilized, and a light-colored or vented container keeps contents cooler. Rainwater harvesting is widely used in Texas — size your tank to your roof area and dry-season needs (see our [water tank guide](/guides/choosing-a-water-storage-tank)).`,
+    roads: `TxDMV issues oversize/overweight permits, and many oilfield moves need them. Counties in the Permian see heavy truck traffic on two-lane roads, so plan deliveries to remote pads with clear directions and a site contact. Hurricane evacuations on the coast can pause freight.`,
+    near: ["oklahoma", "louisiana", "new-mexico", "arkansas"],
+    faq: [
+      ["Do you deliver to remote oilfield sites in West Texas?", "Yes. Send the lease or pad location, access road conditions and a site contact. We quote the delivered price and the right truck — a tilt-bed for containers, a lowboy for heavy units."],
+    ],
+  },
+  {
+    slug: "tennessee", code: "TN", name: "Tennessee", country: "US", img: "c-40ft-render",
+    intro: `Tennessee is a logistics state. **Memphis** is one of the country's great freight crossroads — river, rail, interstate and air cargo meet there — and Nashville, Knoxville and Chattanooga are fast-growing construction and manufacturing markets. Distribution centers, auto plants and contractors are the core buyers, along with farms and cattle operations across Middle and West Tennessee.`,
+    cities: ["Nashville", "Memphis", "Knoxville", "Chattanooga", "Clarksville", "Murfreesboro", "Franklin", "Jackson", "Johnson City", "Kingsport", "Cookeville", "Cleveland", "Lebanon", "Columbia"],
+    hubs: `Memphis has several Class I rail intermodal terminals and Mississippi River ports; Nashville and Chattanooga have rail ramps too. Main routes: **I-40** across the state, **I-24**, **I-65**, **I-75**, **I-81** and **I-55**.`,
+    demand: [
+      ["Distribution centers in Memphis and Middle Tennessee", "[Day cabs](/item/2026-kenworth-t680-day-cab), yard storage in [40 ft double-door containers](/item/40ft-double-door-container) and [tires](/inventory/truck-tires) by the pallet."],
+      ["Contractors in Nashville's growth counties", "[Dump chassis](/item/2026-kenworth-t380-dump-chassis), [mobile offices](/item/20ft-mobile-office-container-trailer) and lockable tool storage."],
+      ["Cattle and row-crop farms", "[Water tanks](/item/10000-liter-water-tank) and [40 ft containers](/item/40ft-shipping-container)."],
+      ["Food processors", "[Reefer containers](/item/40ft-reefer-container) for overflow cold storage."],
+    ],
+    climate: `Hot summers, wet springs with severe storms and occasional winter ice, especially on the Cumberland Plateau and in East Tennessee. Gravel pads keep containers level through wet seasons; tanks that stay full through winter should have protected outlets.`,
+    roads: `TDOT issues oversize permits. Monteagle on I-24 is a steep, well-known grade — trucks you buy for that route should have good engine brakes. East Tennessee mountain roads can limit trailer lengths to some rural sites.`,
+    near: ["kentucky", "virginia", "north-carolina", "georgia", "alabama", "mississippi", "arkansas", "missouri"],
+  },
+  {
+    slug: "kentucky", code: "KY", name: "Kentucky", country: "US", img: "x-loader-gravel",
+    intro: `Kentucky makes cars, trucks, bourbon and appliances, ships packages through two of the country's largest air-cargo hubs, and still mines coal in the east. Louisville, Lexington and Northern Kentucky account for much of the construction and distribution demand, while the horse farms of the Bluegrass and the cattle and grain farms of the west need tanks, storage and farm trucks.`,
+    cities: ["Louisville", "Lexington", "Bowling Green", "Owensboro", "Covington", "Florence", "Richmond", "Georgetown", "Elizabethtown", "Paducah", "Frankfort", "Hopkinsville", "Ashland", "Pikeville", "Somerset"],
+    hubs: `Louisville rail yards and river terminals, plus the Northern Kentucky/Cincinnati logistics area, handle most freight. Main routes: **I-64**, **I-65**, **I-71**, **I-75**, **I-24** and the Western Kentucky and Mountain parkways.`,
+    demand: [
+      ["Plant suppliers and distribution centers", "[Day cabs](/item/2026-kenworth-t680-day-cab), [box trucks](/item/2019-kenworth-t370-box-truck) and [40 ft containers](/item/40ft-shipping-container) for overflow storage."],
+      ["Horse farms and cattle operations", "[Water tanks](/item/10000-liter-water-tank) and [10 ft](/item/10ft-storage-container) or [20 ft](/item/20ft-shipping-container) tack and feed storage."],
+      ["Eastern Kentucky contractors and mines", "Heavy dump chassis, [315/80R22.5](/item/315-80r22-5-truck-tires) tires and [drop deck trailers](/item/2024-extreme-xs-drop-deck-trailer) for machinery."],
+      ["Distilleries and food plants", "[Reefer](/item/20ft-refrigerated-container) and [double-door](/item/40ft-double-door-container) containers."],
+    ],
+    climate: `Four seasons with humid summers and cold snaps. Karst limestone terrain means some sites have sinkholes or thin soils — set tanks and containers on a properly compacted pad. Eastern Kentucky sites are often steep and narrow; tell us about access.`,
+    roads: `KYTC issues oversize/overweight permits. Coal-haul routes in the east carry heavier legal weights on designated roads; ask if you need a truck for that work.`,
+    near: ["tennessee", "virginia", "west-virginia", "ohio", "indiana", "illinois", "missouri"],
+  },
+  {
+    slug: "arkansas", code: "AR", name: "Arkansas", country: "US", img: "x-truck-axle",
+    intro: `Arkansas is trucking country. Several of the largest US truckload carriers are headquartered in the state, and the Northwest Arkansas corridor around Bentonville, Rogers and Springdale is a retail supply-chain hub. Add rice, soybeans and poultry in the Delta and River Valley, timber in the south and steady construction around Little Rock, and you have a market that buys a lot of tractors, tires and storage.`,
+    cities: ["Little Rock", "Fort Smith", "Fayetteville", "Springdale", "Rogers", "Bentonville", "Jonesboro", "North Little Rock", "Conway", "Pine Bluff", "Hot Springs", "Texarkana", "Russellville", "El Dorado"],
+    hubs: `Little Rock's river port and rail yards and the Memphis hub just across the river serve the east; Northwest Arkansas ships on **I-49**. Other routes: **I-40**, **I-30**, **I-55** and **I-530**.`,
+    demand: [
+      ["Truckload carriers and owner-operators", "[Sleepers](/item/2025-kenworth-w900-custom-sleeper), [day cabs](/item/2026-kenworth-t680-day-cab) and [tires](/item/11r22-5-295-75r22-5-truck-tires) in fleet quantities."],
+      ["Poultry and rice farms", "[Water tanks](/item/10000-liter-water-tank) for barns and [40 ft containers](/item/40ft-shipping-container) for seed and feed."],
+      ["Retail suppliers in Northwest Arkansas", "[Box trucks](/item/2019-kenworth-t370-box-truck) and [double-door containers](/item/40ft-double-door-container)."],
+      ["Timber and gravel haulers", "[Dump chassis](/item/2026-kenworth-t480-dump-chassis) and [315/80R22.5](/item/315-80r22-5-truck-tires) tires."],
+    ],
+    climate: `Hot, humid summers, spring tornado season and occasional winter ice storms in the Ozarks. Delta soils flood; Ozark sites are rocky and sloped — both need a level, prepared base for containers and tanks.`,
+    roads: `ArDOT issues oversize permits. Ozark highways are winding with steep grades, so tell us your route when ordering a long trailer or a 40 ft container for a hill site.`,
+    near: ["missouri", "tennessee", "mississippi", "louisiana", "texas", "oklahoma"],
+  },
+  {
+    slug: "oklahoma", code: "OK", name: "Oklahoma", country: "US", img: "x-wheel-loader",
+    intro: `Oklahoma buyers work in oil and gas, wheat and cattle, aerospace and highway construction. The state sits at the junction of I-35, I-40 and I-44, so Oklahoma City and Tulsa are natural freight hubs for the southern Plains. Typical Oklahoma needs are heavy tractors, trailers, water tanks for livestock and well sites, and storage containers that stand up to wind.`,
+    cities: ["Oklahoma City", "Tulsa", "Norman", "Broken Arrow", "Edmond", "Lawton", "Moore", "Midwest City", "Enid", "Stillwater", "Muskogee", "Bartlesville", "Shawnee", "Ardmore", "Woodward"],
+    hubs: `The **Tulsa Port of Catoosa** on the McClellan–Kerr Arkansas River Navigation System is a major inland port; rail yards in Oklahoma City and Tulsa handle containers. Main routes: **I-35**, **I-40**, **I-44** and the turnpike network.`,
+    demand: [
+      ["Oil and gas service companies", "Heavy-spec tractors, [drop deck trailers](/item/2024-extreme-xs-drop-deck-trailer), [office containers](/item/20ft-mobile-office-container-trailer) and [hazmat storage](/item/20ft-hazmat-storage-container)."],
+      ["Cattle ranches and wheat farms", "[10,000-liter tanks](/item/10000-liter-water-tank) for livestock water and [40 ft containers](/item/40ft-shipping-container) for equipment."],
+      ["Highway and site contractors", "[Dump chassis](/item/2026-kenworth-t880-day-cab) and [tires](/item/315-80r22-5-truck-tires)."],
+    ],
+    climate: `Tornadoes, hail, high winds, drought and ice storms all happen here. Containers should sit on a firm base and can be anchored where wind exposure is high; tanks should be kept partly full or anchored when empty so wind can't move them. Dark, UV-stabilized poly lasts longer in the sun.`,
+    roads: `ODOT issues oversize permits. Many Oklahoma highways are toll turnpikes — routes are planned into your delivered price. Rural section-line roads can be impassable after heavy rain, so share access details.`,
+    near: ["texas", "kansas", "arkansas", "missouri", "colorado", "new-mexico"],
+  },
+  {
+    slug: "west-virginia", code: "WV", name: "West Virginia", country: "US", img: "x-loader-close",
+    intro: `West Virginia is steep, rural and built around energy — coal, natural gas in the Marcellus and Utica shale, and the pipelines and power plants that go with them — plus timber and chemicals along the Kanawha Valley. Almost every delivery here involves a narrow road or a hillside site, so we plan the truck and the unit around access first.`,
+    cities: ["Charleston", "Huntington", "Morgantown", "Parkersburg", "Wheeling", "Beckley", "Clarksburg", "Fairmont", "Martinsburg", "Bluefield", "Weirton", "Logan"],
+    hubs: `Containers usually arrive by truck from rail ramps in Columbus, Pittsburgh or the Virginia Inland Port. Main routes: **I-64**, **I-77**, **I-79**, **I-68** and **I-81** in the Eastern Panhandle.`,
+    demand: [
+      ["Gas, pipeline and mining contractors", "Heavy dump chassis, [drop deck trailers](/item/2024-extreme-xs-drop-deck-trailer), [office containers](/item/20ft-mobile-office-container-trailer) and [hazmat storage](/item/20ft-hazmat-storage-container)."],
+      ["Chemical plants in the Kanawha Valley", "[Chemical-resistant tanks](/item/chemical-resistant-tank) and secure storage."],
+      ["Rural homes and farms", "[10 ft containers](/item/10ft-storage-container) and [rainwater tanks](/item/rotomolded-water-collection-tank) where wells are poor."],
+    ],
+    climate: `Snow and ice in winter, heavy rain and flash floods in spring and summer. Choose sites above flood levels, and keep tank outlets protected from freezing. Mountain access usually favors smaller containers.`,
+    roads: `WVDOH issues oversize permits, and many secondary roads have posted weight limits. Grades are steep — trucks for local work need strong engine brakes, and steer tires like [315/80R22.5](/item/315-80r22-5-truck-tires) for heavy front axles.`,
+    near: ["virginia", "kentucky", "ohio", "pennsylvania", "maryland"],
+  },
+];

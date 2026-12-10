@@ -3,6 +3,8 @@ import { GUIDES } from "./guides";
 import { BRANDS } from "./brands";
 import { esc, layout, setVerify, type Page } from "./html";
 import * as P from "./pages";
+import * as L from "./locpages";
+import { COUNTRIES, LOC_UPDATED, REGIONS } from "./locations";
 import { oldPath } from "./redirects";
 import { BUYER, PAY, PAY_LABEL, PROMISES, REGION_CODES, SITE, TIMING, addressLine, isCanada, type PayMethod } from "./site";
 
@@ -32,6 +34,10 @@ export default {
     const path = url.pathname;
     // Old domain → new domain, page by page.
     if (url.hostname.includes("yumartrucksconstructionequipllc")) return go(SITE.url + (oldPath(path) ?? (path === "/" ? "/" : path.replace(/\/+$/, ""))));
+    // One hop to https://<apex> for http:// and www. (Fix Queue: HTTP not forced to HTTPS).
+    if (url.hostname.endsWith("yumartrucksconstructionequipment.us") && (url.protocol === "http:" || url.hostname.startsWith("www."))) {
+      url.protocol = "https:"; url.hostname = url.hostname.replace(/^www\./, ""); return go(url.toString());
+    }
     if (url.hostname.startsWith("www.")) { url.hostname = url.hostname.slice(4); return go(url.toString()); }
     const moved = oldPath(path);
     if (moved && moved !== path) return go(SITE.url + moved);
@@ -67,12 +73,14 @@ function route(path: string, url: URL): Page | null {
     case "/privacy": return P.privacy();
     case "/guides": return P.guides();
     case "/brands": return P.brands();
+    case "/locations": return L.locations();
   }
   let m;
   if ((m = path.match(/^\/inventory\/([a-z0-9-]+)$/))) return P.category(m[1]!);
   if ((m = path.match(/^\/item\/([a-z0-9-]+)$/))) return P.item(m[1]!);
   if ((m = path.match(/^\/guides\/([a-z0-9-]+)$/))) return P.guide(m[1]!);
   if ((m = path.match(/^\/brands\/([a-z0-9-]+)$/))) return P.brand(m[1]!);
+  if ((m = path.match(/^\/locations\/([a-z0-9-]+)$/))) return L.country(m[1]!) ?? L.region(m[1]!);
   return null;
 }
 
@@ -86,6 +94,9 @@ function sitemap() {
     ...ITEMS.map((i) => u(`/item/${i.slug}`)),
     u("/brands"),
     ...BRANDS.map((b) => u(`/brands/${b.slug}`)),
+    u("/locations", LOC_UPDATED),
+    ...COUNTRIES.map((c) => u(`/locations/${c.slug}`, LOC_UPDATED)),
+    ...REGIONS.map((r) => u(`/locations/${r.slug}`, LOC_UPDATED)),
     u("/guides", GUIDES.map((g) => g.updated ?? g.published).sort().at(-1)!),
     ...GUIDES.map((g) => u(`/guides/${g.slug}`, g.updated ?? g.published)),
   ];

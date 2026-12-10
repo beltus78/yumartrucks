@@ -10,3 +10,10 @@
 - Added /brands hub + 9 brand pages (/brands/kenworth, peterbilt, mack, freightliner, international, western-star, autocar, ford, battle-motors): current model lineups (checked against 2026 press coverage — Mack Keystone replaces Pinnacle; Western Star 57X retired; International S13 in LT/RH/HX/HV), Brand + FAQPage + BreadcrumbList schema, quote form prefilled via /quote?brand=<slug>.
 - "Brands" in main nav and footer; brand section on home; brand chips on /inventory/trucks-equipment; Kenworth listings link to /brands/kenworth.
 - Photos: Wikimedia Commons CC BY-SA (credits shown on each image). Sitemap now 60 URLs.
+
+## 2026-12-10 — areas we serve (location pages), batch 1
+- New /locations hub, /locations/united-states and /locations/canada (buying notes: state rules, RIV/CBSA/GST-HST for Canada, sea-can wording), plus state pages from `src/regions/*.ts` rendered by `src/locpages.ts`.
+- Batch 1: 14 Southern states (FL, GA, SC, NC, VA, AL, MS, LA, TX, TN, KY, AR, OK, WV). Each page has its own intro, cities, ports/rail/interstates, buyer table linking real items, climate, road rules, FAQ (FAQPage), Service + BreadcrumbList schema, nearby-state links. No prices invented, no local branch claimed.
+- Competitor pattern checked (Comvoy, MyLittleSalesman, Penske Used Trucks, Purple Wave, BoxHub, Eveon, Container One, Conexwest): they rank with "[category] for sale in [state/city]" listing pages; ours answer the buying questions those pages don't.
+- Footer "Areas we serve" link; /delivery links to /locations. Sitemap includes all location URLs (lastmod LOC_UPDATED).
+- Fix Queue: http:// and www now 301 in one hop to https apex; Product JSON-LD only on items with a set price ("Price on request" items keep FAQ + breadcrumbs).
