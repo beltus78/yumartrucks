@@ -34,3 +34,7 @@
 - Guides cross-link to state/province pages and real items; all internal links checked (200).
 - Home: new "Areas we serve" section linking /locations, USA, Canada and all 64 regions.
 - Not done on purpose: separate city/town pages (the site has no town target list, and near-identical city pages risk being treated as doorway pages). Major cities are covered inside each state/province page.
+
+## 2026-12-10 — submissions
+- Google Search Console (domain property): sitemap resubmitted — read successfully, 144 pages discovered. Indexing requested for /locations; Google's daily URL-inspection quota was then hit, so other pages rely on the sitemap.
+- IndexNow: all 144 sitemap URLs POSTed to api.indexnow.org with key d67aa540798fe8de731f5668dc900f07 (key file live at /d67aa540798fe8de731f5668dc900f07.txt) — HTTP 200.
