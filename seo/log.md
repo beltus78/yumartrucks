@@ -21,3 +21,6 @@
 ## 2026-12-10 — location pages, batches 2–3
 - West & Mountain (13): CA (CARB Truck & Bus / Clean Truck Check note), OR (weight-mile tax), WA (chain requirement), NV, AZ, NM (weight-distance tax), CO (I-70 chain law, rainwater limits), UT, ID, MT, WY (I-80 wind closures), AK (Port of Alaska / Alaska Highway), HI (inter-island barge).
 - Midwest & Plains (12): OH, IN, IL, MI (164,000 lb, frost laws), WI, MN, IA, MO, KS, NE, SD, ND.
+
+## 2026-12-10 — location pages, batch 4
+- Northeast & Mid-Atlantic (12): PA (posted & bonded roads), NY (NYC DOT container permit, Thruway, border crossings), NJ (Port Newark–Elizabeth, GSP truck ban), DE, MD (Port of Baltimore ro-ro, harbor tunnel hazmat), DC (DDOT public space permit), CT (parkway truck ban), RI, MA, VT (mud season postings), NH, ME. All 50 states + DC now covered.
