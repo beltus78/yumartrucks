@@ -47,3 +47,5 @@
 - Next ideas: 40 ft high cube item page could get a door-opening + tare spec row and an FAQ ("how much room for delivery?"); guide "one-trip vs used container grades"; "container delivery in [state]" sections already exist on location pages — link this guide from /locations hub.
 
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
+
+- 2026-12-11: Added the uptime monitor for all 13 sites (src/monitor.ts, cron every 5 min, alerts to beltusngwese@gmail.com after 2 failed checks, and when back up). No change to the Yumar pages.

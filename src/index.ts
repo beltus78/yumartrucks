@@ -6,6 +6,7 @@ import * as P from "./pages";
 import * as L from "./locpages";
 import { COUNTRIES, LOC_UPDATED, REGIONS } from "./locations";
 import { oldPath } from "./redirects";
+import { runMonitor } from "./monitor";
 import { BUYER, PAY, PAY_LABEL, PROMISES, REGION_CODES, SITE, TIMING, addressLine, isCanada, type PayMethod } from "./site";
 
 export interface Env {
@@ -14,6 +15,7 @@ export interface Env {
   EMAIL?: SendEmail; // Cloudflare Email Sending binding (optional)
   SALES_EMAIL: string;
   EMAIL_FROM: string;
+  ALERT_EMAIL?: string; // uptime monitor alerts (src/monitor.ts)
   GOOGLE_SITE_VERIFICATION?: string;
   BING_SITE_VERIFICATION?: string;
 }
@@ -29,6 +31,10 @@ const json = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 const go = (to: string) => new Response(null, { status: 301, headers: { location: to, "cache-control": "public, max-age=86400" } });
 
 export default {
+  // Uptime monitor for all of Beltus's sites, every 5 minutes (src/monitor.ts).
+  async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(runMonitor(env, (to, subject, html) => sendEmail(env, to, subject, html), new URL(SITE.url).hostname));
+  },
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     const path = url.pathname;

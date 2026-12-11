@@ -10,7 +10,9 @@
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     "SALES_EMAIL": "info@yumartrucksconstructionequipment.us",
-    "EMAIL_FROM": "Yumar Trucks <quotes@yumartrucksconstructionequipment.us>"
+    "EMAIL_FROM": "Yumar Trucks <quotes@yumartrucksconstructionequipment.us>",
+    "ALERT_EMAIL": "beltusngwese@gmail.com"
   },
+  "triggers": { "crons": ["*/5 * * * *"] },
   "observability": { "enabled": true }
 }
