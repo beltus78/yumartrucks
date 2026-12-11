@@ -619,4 +619,100 @@ Undercarriage is often the most expensive wear item on a tracked machine.
 Most machines travel on a [step deck or lowboy](/guides/step-deck-vs-flatbed-vs-lowboy). We quote transport with the machine. Send us the machine type, size class, year range, hours limit and attachments on the [quote form](/quote); see our [heavy equipment buying guide](/guides/heavy-equipment-buying-guide) and [services](/services).
 `,
   },
+  {
+    slug: "20ft-vs-40ft-vs-high-cube-container",
+    title: "20ft vs 40ft vs 40ft High Cube Shipping Containers: Which to Buy",
+    description: "20ft vs 40ft vs 40ft high cube containers compared: inside dimensions, door openings, weights, site space, delivery prep and how to get a delivered quote.",
+    published: "2026-12-11", img: "c-40ft-red",
+    body: `
+Most buyers end up choosing between three boxes: the **20 ft standard**, the **40 ft standard** and the **40 ft high cube**. They share the same 8 ft width and the same steel construction, so the decision comes down to floor space, height, how much room your site has for delivery, and what you'll put inside. This guide walks through each of those so you can request a quote for the right unit the first time.
+
+## The three sizes side by side
+These are typical ISO dimensions for dry containers. Inside measurements vary slightly by builder and by floor and wall type, so the exact unit's spec is confirmed in your quote.
+
+| | 20 ft standard | 40 ft standard | 40 ft high cube |
+|---|---|---|---|
+| Outside (L × W × H) | 20' × 8' × 8'6" | 40' × 8' × 8'6" | 40' × 8' × 9'6" |
+| Inside (approx.) | 19'4" × 7'8" × 7'10" | 39'5" × 7'8" × 7'10" | 39'5" × 7'8" × 8'10" |
+| Door opening (approx.) | 7'8" W × 7'5" H | 7'8" W × 7'5" H | 7'8" W × 8'6" H |
+| Floor area (approx.) | ≈150 sq ft | ≈300 sq ft | ≈300 sq ft |
+| Volume (approx.) | ≈1,170 cu ft (33 m³) | ≈2,390 cu ft (67 m³) | ≈2,700 cu ft (76 m³) |
+| Empty (tare) weight | roughly 4,800–5,100 lb | roughly 8,000–8,800 lb | roughly 8,500–9,200 lb |
+
+Listings: [20 ft standard](/item/20ft-shipping-container) · [40 ft standard](/item/40ft-shipping-container) · [40 ft high cube](/item/high-cube-shipping-container). There is also a [20 ft high cube](/item/20ft-high-cube-container) if you want the extra height in the short length.
+
+## When a 20 ft is the right buy
+The 20 ft is the easiest container to place. It fits in about one parking space and needs the shortest delivery run, which matters on tight job sites, behind shops, in backyards and on farms with narrow lanes.
+
+Choose a 20 ft when:
+- You're storing tools, materials, seasonal stock, files or household goods — loads that fill a room, not a warehouse.
+- Site space is limited or the spot is between buildings, fences or trees.
+- You want one unit per crew or per job and plan to move it later.
+- You're starting a small conversion such as a tool crib, pump house or ticket booth.
+
+A 20 ft is also lighter, so it's easier on soft ground and simpler to reposition with the right equipment.
+
+## When a 40 ft makes more sense
+A 40 ft gives you twice the floor area in one footprint, one set of doors to secure and one delivery to arrange. If you'd otherwise buy two 20 ft containers, compare the delivered quotes for both options — the single 40 ft often works out better per square foot of storage, but it depends on your location and the units available.
+
+Choose a 40 ft standard when:
+- You're storing vehicles, trailers, equipment, pallets or large inventory.
+- Your site has room for the longer delivery run (see below).
+- Your cargo is mostly at floor level and doesn't need extra headroom.
+
+If you need to reach the back of a 40 ft often, look at the [40 ft double-door container](/item/40ft-double-door-container) — doors at both ends mean nothing gets buried.
+
+## When to pay for the high cube
+The 40 ft high cube is a foot taller than the standard 40 ft — about 8'10" of clear height inside instead of 7'10", and a taller door opening. That extra foot is what most conversion and racking projects need.
+
+Choose a high cube when:
+- You're putting in **shelving or pallet racking** and want another tier.
+- You're **stacking pallets** two high, or storing tall machinery, ladders or equipment that won't clear a standard door.
+- You're building an **office, workshop, studio or living space**. Insulation, flooring and a ceiling take several inches of height; a high cube leaves you comfortable headroom after the build-out.
+- You want the **most volume per delivery** — a high cube holds roughly an eighth more than a standard 40 ft in the same footprint.
+
+For plain storage of items that sit on the floor, the standard height is usually enough, and it keeps the overall height down where low branches, carports or overhead lines are close.
+
+## Cold storage: the reefer option
+If you need a walk-in cooler or freezer, the size question changes. Refrigerated containers have thicker insulated walls, so they hold less than a dry box of the same length, and they need a power supply — usually three-phase. We offer a [20 ft reefer](/item/20ft-refrigerated-container) and a [40 ft high cube reefer](/item/40ft-reefer-container); the [refrigerated container guide](/guides/refrigerated-container-guide) explains power and temperature ranges.
+
+## New (one-trip) or used?
+Each size comes in different grades, and the grade affects both looks and lifespan:
+- **New / one-trip** — made overseas and shipped once with cargo. Clean paint, straight panels, tight doors. Best for offices, conversions and visible locations.
+- **Cargo-worthy used** — retired from shipping service but structurally sound for transport.
+- **Wind and watertight used** — keeps weather out but may show dents, rust patches and faded paint. Fine for farm, yard and job-site storage.
+
+Tell us how you'll use the container and we'll quote the grade that fits. The condition of the actual unit, with photos, is confirmed in writing before you pay.
+
+## Delivery prep for each size
+Containers are usually delivered on a tilt-bed truck that slides the box off where you want it. The longer the container, the more straight-line room the truck needs.
+
+| | 20 ft | 40 ft / 40 ft high cube |
+|---|---|---|
+| Clear width for the truck | about 12 ft | about 12 ft |
+| Overhead clearance | about 14 ft | about 14 ft — more is better for a high cube |
+| Straight run to unload | roughly 40–60 ft | roughly 80–100 ft |
+| Base | level, firm, support at all four corners | level, firm, four corners plus mid-length support recommended |
+
+Before delivery day:
+- Pick the spot and **decide which way the doors face** — turning a container after it's down is hard.
+- Make sure the ground is **firm enough for a loaded truck**; soft lawns and fresh fill can bog it down.
+- Check local **permits, setbacks or HOA rules** for container placement.
+- Leave room to swing both doors fully open.
+
+Our [foundation and site prep guide](/guides/shipping-container-foundation-site-prep) covers base options in detail, and [delivery](/delivery) explains how transport is arranged across the USA and Canada.
+
+## How to get a delivered quote
+We don't publish delivery prices because they depend on your exact location and site access. Delivery is quoted for your ZIP or postal code:
+
+- **Step 1.** Browse [shipping containers](/inventory/shipping-containers) and add the size you want to your quote list — or add two sizes if you're still deciding.
+- **Step 2.** On the [quote form](/quote), give your ZIP or postal code, the access to your site (width, any slopes, gates or overhead lines) and which way the doors should face.
+- **Step 3.** We reply with a written quote: the exact unit and grade, current photos, the delivery price and the total.
+- **Step 4.** If you accept, we email an invoice. Payment is by bank wire / ACH, Zelle, Chime, Apple Pay or Cash App, and you only pay to the details in that invoice.
+
+Still unsure between sizes? Measure what you plan to store, note the tallest item, and send both numbers with your request — we'll tell you which container fits. For a broader look at every size we carry, including 10 ft units, see our [shipping container sizes guide](/guides/shipping-container-sizes).
+
+[Request a container quote](/quote) — delivery quoted to your ZIP or postal code anywhere in the USA and Canada.
+`,
+  },
 ];
