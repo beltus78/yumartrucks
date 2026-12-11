@@ -45,3 +45,5 @@
 - New item pages: none needed — the 40 ft high cube (/item/high-cube-shipping-container), 20 ft high cube and 20/40 ft reefers already exist with dimensions and "quoted to your ZIP" delivery wording. Did not add other container types (none supplied per the repo).
 - Search Console: not used (sheet row). Competitors: Conexwest frames 20 vs 40 by cubic volume/break-even; BoxHub ranks with location-priced "delivered" 40 ft listing pages. Gap vs them: no per-location delivered pricing (by design — quoted).
 - Next ideas: 40 ft high cube item page could get a door-opening + tare spec row and an FAQ ("how much room for delivery?"); guide "one-trip vs used container grades"; "container delivery in [state]" sections already exist on location pages — link this guide from /locations hub.
+
+- 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
