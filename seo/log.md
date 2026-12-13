@@ -49,3 +49,7 @@
 - 2026-12-11: GA4 lead events added — successful quote/order/contact/wholesale forms send generate_lead, account sign-ups send sign_up. GA tag and consent setup unchanged.
 
 - 2026-12-11: Added the uptime monitor for all 13 sites (src/monitor.ts, cron every 5 min, alerts to beltusngwese@gmail.com after 2 failed checks, and when back up). No change to the Yumar pages.
+
+## 2026-12-14 — deep check
+- Local build (tsc) passes; all 145 sitemap URLs crawled locally and live: 200, one h1, unique titles/descriptions, canonicals, OG tags, JSON-LD valid (Product only with offers), no broken links/images. http/www → https apex in one 301; HSTS, nosniff, X-Frame-Options present; GA4 and lead events intact; uptime monitor cron intact. No fixes needed.
+- IndexNow: full sitemap submitted 2026-12-14 (145 URLs, HTTP 200).
