@@ -53,3 +53,10 @@
 ## 2026-12-14 — deep check
 - Local build (tsc) passes; all 145 sitemap URLs crawled locally and live: 200, one h1, unique titles/descriptions, canonicals, OG tags, JSON-LD valid (Product only with offers), no broken links/images. http/www → https apex in one 301; HSTS, nosniff, X-Frame-Options present; GA4 and lead events intact; uptime monitor cron intact. No fixes needed.
 - IndexNow: full sitemap submitted 2026-12-14 (145 URLs, HTTP 200).
+
+## 2026-12-15 — Kenworth T880 Dump Truck Buyer's Guide: Used & New
+- Keyword: "used Kenworth T880 dump truck for sale" (research angle: "Kenworth T880 dump truck buyer's guide"). Source: Competitor Watch sheet, row 35 (Medium). URL: /guides/kenworth-t880-dump-truck-buyers-guide.
+- Content: T880 vs T880S hood/front-axle (116.5"/122.5" BBC; T880S 114" BBC, 14,600–22,800 lb set-forward front axle, 28/29.5/31.5" bumpers), axle layouts (tandem, tri-axle, quad, twin steer), engines by year (MX-13 standard; Cummins ISX15/X15 incl. 2025 T880S performance hood up to 605 hp; MX-11; PX-9; ISX12N 2018, X15N 2024), TX-12 / TX-12 PRO / TX-18 transmissions, body types, used dump inspection (frame, PTO/hoist, floor, suspension/lift axles, tires, DPF/emissions, records), general federal/state/provincial weight-law note. Facts checked against Kenworth news pages and trade press (Trucking Info, TT News). No prices, stats or financing.
+- Links: /brands/kenworth, /item/2026-kenworth-t880-day-cab, /item/2026-kenworth-t480-dump-chassis, /inventory/trucks-equipment, /how-to-buy, /quote, /item/315-80r22-5-truck-tires, guides t680-vs-t880, dump-truck-chassis, used-semi inspection, import-to-Canada — all 200 locally.
+- Search Console: not used (sheet row). Competitors: listing aggregators win on listing volume (hundreds of T880 dump units, filters by axle count); they don't explain specs or inspection. Product gap: no T880 dump-body unit in ITEMS (only a T880 day cab and T380/T480 dump chassis) — a real T880 tri-axle/quad dump listing from the owner would help this query.
+- Next ideas: "tri-axle vs quad-axle dump truck" guide; "dump body types: steel vs aluminum"; Peterbilt 567 dump truck buyer's guide.

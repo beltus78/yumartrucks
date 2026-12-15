@@ -715,4 +715,73 @@ Still unsure between sizes? Measure what you plan to store, note the tallest ite
 [Request a container quote](/quote) — delivery quoted to your ZIP or postal code anywhere in the USA and Canada.
 `,
   },
+  {
+    slug: "kenworth-t880-dump-truck-buyers-guide",
+    title: "Kenworth T880 Dump Truck Buyer's Guide: Used & New",
+    description: "Kenworth T880 dump truck buyer's guide: axle setups, engines and transmissions by year, body types and what to inspect on a used T880 dump truck before you buy.",
+    published: "2026-12-15", img: "x-dump-truck",
+    body: `
+The **Kenworth T880** has been Kenworth's vocational flagship since it was unveiled in March 2013, and it's a familiar chassis under dump bodies across the USA and Canada. That's good news for buyers — there are plenty of trucks to compare — but it also means two T880 dump trucks of the same year can be very different machines. This guide explains the specs that separate them and what to inspect on a used one, so you can compare units on facts instead of photos.
+
+If you're still deciding between Kenworth's highway and vocational trucks, start with our [T680 vs T880 comparison](/guides/kenworth-t680-vs-t880). For general chassis basics (single axle vs tandem, wheelbase and body fit), see the [dump truck chassis buying guide](/guides/dump-truck-chassis-buying-guide).
+
+## Hood and front axle: T880 or T880S?
+The standard T880 was launched with two hood lengths, a 116.5-inch and a 122.5-inch bumper-to-back-of-cab (BBC). In 2016 Kenworth added the **T880S**, a set-forward front axle version with a 114-inch BBC, front axle ratings from 14,600 to 22,800 lb and bumper settings of 28, 29.5 and 31.5 inches. Kenworth pitched it at ready-mix, dump and crane work, where moving the steer axle forward helps meet the Federal Bridge Formula and carry more legal weight on the front.
+
+For a dump truck this matters more than it sounds. A set-forward axle shifts weight distribution and turning behavior; a set-back axle can give a tighter turning circle and easier entry. Neither is "better" — the right choice depends on the body length, the material you haul and the roads you run.
+
+## Axle configurations you'll see
+T880 dump trucks are built in several common layouts. The names vary by region, but these are the main ones:
+
+| Configuration | What it is | Typical work |
+|---|---|---|
+| Tandem (6×4) | Steer axle plus two drive axles | General aggregate, site work, demolition |
+| Tri-axle | Tandem plus one lift (pusher) axle ahead of the drives | More payload where state rules allow |
+| Quad / "super dump" style | Tandem plus two lift axles, or a lift axle and a trailing (strong) axle behind the body | Maximum legal payload in states that allow it |
+| Twin steer | Two steer axles up front | Mostly ready-mix and pump trucks, sometimes heavy dump |
+
+Lift axles only add payload if they're **set and loaded correctly** — the air pressure, axle spacing and tire size all have to work together, and the rules for using them change from state to state. More axles also mean more tires, brakes and air lines to maintain, so don't pay for a quad if your loads and routes only need a tandem.
+
+## Engines offered over the years
+The engine in a used T880 depends on its build year and the original buyer's spec. From Kenworth and trade-press announcements:
+- **PACCAR MX-13** (12.9 L) — the standard engine since launch, rated up to about 500–510 hp and 1,850 lb-ft depending on the year.
+- **Cummins ISX15 / X15** — offered from launch, up to 600 hp at the time. In 2025 Kenworth added a longer T880S "performance hood" that takes the X15 at up to 605 hp for high-GCWR work.
+- **PACCAR MX-11** (10.8 L) — added for weight-sensitive work; Kenworth said it saves about 400 lb against a 13-liter engine, with up to 430 hp.
+- **PACCAR PX-9** — offered on T880 vocational models, mostly lighter vocational specs.
+- **Natural gas** — the Cummins Westport ISX12N (from 2018) and Cummins X15N (production from 2024) on some T880 and T880S builds.
+
+For heavy tri-axle and quad work, most buyers look for 13- or 15-liter power. A lighter engine can make sense where every pound of payload counts and the route is mostly flat.
+
+## Transmissions
+Newer T880s are often built with **PACCAR's TX-12 automated manual**, and Kenworth has since added the heavier **TX-12 PRO** and **TX-18 / TX-18 PRO** automated transmissions for vocational duty. On used trucks you'll also find manual gearboxes and fully automatic transmissions, depending on what the first owner ordered. Ask which unit is fitted, whether it has had software updates, and how it behaves when starting loaded on a grade or in soft ground.
+
+## Body types
+The body is a separate purchase from the chassis, and it often decides the price of a used truck as much as the truck itself:
+- **Steel square or half-round bodies** — tough, the usual choice for rock, demolition and rough loading.
+- **Aluminum bodies** — lighter, so more legal payload; better for asphalt, sand and gravel than for big rock.
+- **Wear liners and heated bodies** — liners protect the floor; heated (exhaust or hydraulic) bodies stop asphalt sticking.
+- **Tailgate style** — standard, high-lift or air-operated; check it matches how you spread or dump.
+
+## What to inspect on a used T880 dump truck
+Use our [used semi truck inspection checklist](/guides/used-semi-truck-inspection-checklist) for the cab and drivetrain, then add these dump-specific checks:
+- **Frame** — look for cracks, welds, fishplates and twisting behind the cab and at the hoist mounts. A frame that has been overloaded often shows it first at the body mounts.
+- **PTO, pump and hoist** — run the hoist through a full cycle loaded if possible. Look for leaks at the cylinder seals and lines, slow raise, drift down, and a noisy pump.
+- **Body floor and sides** — measure floor thickness if you can, check for patches, bulges and cracked welds, and look at the hinge pins and tailgate latches.
+- **Suspension** — vocational walking-beam and rubber suspensions take a beating; check bushings, spring packs and torque rods. On lift axles, check air bags, valves and that the axle lifts and lowers properly.
+- **Tires** — uneven wear on steers can point to alignment or bent components. Heavy steer positions often run wide sizes such as [315/80R22.5](/item/315-80r22-5-truck-tires).
+- **Emissions history** — ask for DPF cleaning or replacement dates, any DEF/SCR faults and derate history. Short-haul, stop-start dump work is hard on aftertreatment.
+- **Records** — service records, ECM reports showing hours and idle time, and any body or hoist repairs. A dump truck's hours often say more than its miles.
+
+## Weight and bridge laws
+Federal rules govern the Interstate system, including the Federal Bridge Formula, but each state sets its own limits and permits for other roads, and lift-axle rules differ widely. Canadian provinces have their own rules again. Before you choose an axle configuration, check what your state or province actually allows for the loads you plan to haul — a truck that's legal and productive in one state may need different axles in the next. Buyers in Canada should also read our [guide to importing a truck from the USA](/guides/import-truck-from-usa-to-canada).
+
+## Our T880 and dump listings
+Our [2026 Kenworth T880 day cab](/item/2026-kenworth-t880-day-cab) shows the heavy end of the spec: PACCAR MX-13, TX-12 automated transmission, a 14,600 lb front axle and 46,000 lb rears. It's listed as a day cab, so for dump work we'd source a body-ready chassis or a truck with the body already fitted. For a ready dump spec, see the [2026 Kenworth T480 dump chassis](/item/2026-kenworth-t480-dump-chassis), and browse everything in [trucks & heavy equipment](/inventory/trucks-equipment) or on our [Kenworth page](/brands/kenworth).
+
+## Get a T880 dump truck sourced
+We can't promise a particular truck is available — the market moves fast — but we can look for one that fits your work. Send us on the [quote form](/quote): axle configuration, preferred engine and transmission, body type and length, year and mileage range, and your state or province. We reply with real units, current photos and the condition in writing. See [how to buy](/how-to-buy) for the steps and payment methods; we sell in the USA and Canada only, with no financing.
+
+Kenworth, T880 and PACCAR are trademarks of their owners; Yumar Trucks is an independent seller, not a Kenworth dealer.
+`,
+  },
 ];
