@@ -92,14 +92,16 @@ function route(path: string, url: URL): Page | null {
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-09";
+const CATALOG_UPDATED = "2026-12-15"; // inventory, category and brand pages — bump when listings are added
 function sitemap() {
   const u = (p: string, d = CONTENT_UPDATED) => [p, d] as [string, string];
   const pages: [string, string][] = [
-    ...["/", "/inventory", "/quote", "/how-to-buy", "/delivery", "/services", "/about", "/contact", "/faq"].map((p) => u(p)),
-    ...CATS.map((c) => u(`/inventory/${c.slug}`)),
-    ...ITEMS.map((i) => u(`/item/${i.slug}`)),
+    u("/inventory", CATALOG_UPDATED),
+    ...["/", "/quote", "/how-to-buy", "/delivery", "/services", "/about", "/contact", "/faq"].map((p) => u(p)),
+    ...CATS.map((c) => u(`/inventory/${c.slug}`, CATALOG_UPDATED)),
+    ...ITEMS.map((i) => u(`/item/${i.slug}`, i.added)),
     u("/brands"),
-    ...BRANDS.map((b) => u(`/brands/${b.slug}`)),
+    ...BRANDS.map((b) => u(`/brands/${b.slug}`, b.inventory ? CATALOG_UPDATED : CONTENT_UPDATED)),
     u("/locations", LOC_UPDATED),
     ...COUNTRIES.map((c) => u(`/locations/${c.slug}`, LOC_UPDATED)),
     ...REGIONS.map((r) => u(`/locations/${r.slug}`, LOC_UPDATED)),

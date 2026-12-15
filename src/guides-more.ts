@@ -164,7 +164,7 @@ Ready to compare? Browse [trucks](/inventory/trucks-equipment), read [T680 vs T8
     slug: "box-truck-buying-guide",
     title: "Box Truck Buying Guide: Sizes, CDL Rules and What to Check",
     description: "How to buy a box truck: Class 6 vs Class 7, body length, liftgates, when a CDL is needed (26,001 lb GVWR), diesel vs electric and used-truck checks.",
-    published: "2026-12-10", img: "x-container-truck",
+    published: "2026-12-10", updated: "2026-12-15", img: "x-container-truck",
     body: `
 Box trucks (straight trucks, cube trucks) do the work between a van and a tractor-trailer: furniture and appliance delivery, moving, food distribution, rental fleets and last-mile freight.
 
@@ -175,7 +175,7 @@ Box trucks (straight trucks, cube trucks) do the work between a van and a tracto
 | Class 7 | 26,001–33,000 lb | 24–28 ft | Heavier freight, beverage, appliances |
 
 ## Do you need a CDL?
-In the US, a **Class B CDL** is required to drive a single vehicle with a **GVWR of 26,001 lb or more** (or one carrying placarded hazardous materials). That's why so many rental and delivery box trucks are rated at 26,000 lb — anyone with a regular license can drive them. A Class 7 box truck, like the used [2019 Kenworth T370](/item/2019-kenworth-t370-box-truck), needs a CDL driver. In Canada, licence classes are set by each province, so check yours.
+In the US, a **Class B CDL** is required to drive a single vehicle with a **GVWR of 26,001 lb or more** (or one carrying placarded hazardous materials). That's why so many rental and delivery box trucks are rated at 26,000 lb — anyone with a regular license can drive them. A Class 7 box truck, like the used [2019 Kenworth T370](/item/2019-kenworth-t370-box-truck), needs a CDL driver. For a non-CDL truck, see our [26 ft box truck](/item/26ft-box-truck) listing. In Canada, licence classes are set by each province, so check yours.
 
 ## Body choices
 - **Length** — measure your typical load; a body that's too long costs maneuverability.
@@ -198,7 +198,7 @@ See [trucks & heavy equipment](/inventory/trucks-equipment) or [request a box tr
     slug: "step-deck-vs-flatbed-vs-lowboy",
     title: "Step Deck vs Flatbed vs Lowboy Trailer: Which Do You Need?",
     description: "Compare step deck (drop deck), flatbed and lowboy trailers: deck heights, legal freight height, ramps, typical loads and when each one makes sense.",
-    published: "2026-12-10", img: "x-excavator",
+    published: "2026-12-10", updated: "2026-12-15", img: "x-excavator",
     body: `
 Open-deck trailers carry what won't fit in a van: machinery, steel, lumber, building materials and oversized loads. The main question is how tall your freight is.
 
@@ -224,7 +224,7 @@ Simple, versatile and easy to load from the side or rear with a forklift. Best w
 For heavy machinery. A removable gooseneck lets equipment drive onto the low well. Heavier, slower to load and usually needs permits for the loads it carries — but nothing else moves a large dozer.
 
 ## Choosing a tractor to match
-Heavy equipment hauling needs a tractor with the axle ratings and gearing for it — see [T680 vs T880](/guides/kenworth-t680-vs-t880). Browse [trucks & trailers](/inventory/trucks-equipment) or [request a trailer](/quote).
+Heavy equipment hauling needs a tractor with the axle ratings and gearing for it — see [T680 vs T880](/guides/kenworth-t680-vs-t880). Browse [trucks & trailers](/inventory/trucks-equipment), see our [RGN lowboy trailer](/item/lowboy-trailer-rgn) listing, or [request a trailer](/quote).
 `,
   },
   {
@@ -580,7 +580,7 @@ Read [how to buy](/how-to-buy), our [terms of sale](/terms), or [contact us](/co
     slug: "used-construction-equipment-inspection-checklist",
     title: "Used Excavator, Loader & Dozer Inspection Checklist",
     description: "What to check on used excavators, loaders and dozers: hours, records, undercarriage, hydraulics, pins and bushings, engine and structure.",
-    published: "2026-12-10", img: "x-excavator",
+    published: "2026-12-10", updated: "2026-12-15", img: "x-excavator",
     body: `
 Used heavy machinery can save a lot compared with new — if you know what to look for. We source excavators, wheel loaders, dozers, backhoes, skid steers, graders, articulated dump trucks and compactors on request, and this is the checklist we suggest every buyer uses.
 
@@ -616,7 +616,7 @@ Undercarriage is often the most expensive wear item on a tracked machine.
 - ROPS/FOPS undamaged, seat belt, gauges, lights, backup alarm, HVAC.
 
 ## Moving it home
-Most machines travel on a [step deck or lowboy](/guides/step-deck-vs-flatbed-vs-lowboy). We quote transport with the machine. Send us the machine type, size class, year range, hours limit and attachments on the [quote form](/quote); see our [heavy equipment buying guide](/guides/heavy-equipment-buying-guide) and [services](/services).
+Most machines travel on a [step deck or lowboy](/guides/step-deck-vs-flatbed-vs-lowboy). We quote transport with the machine. Popular requests include the [CAT 320 excavator](/item/cat-320-excavator), [CAT D6 dozer](/item/cat-d6-dozer), [John Deere 310 backhoe](/item/john-deere-310-backhoe), [Bobcat skid steers](/item/bobcat-skid-steer-loader) and [mid-size wheel loaders](/item/wheel-loader). Send us the machine type, size class, year range, hours limit and attachments on the [quote form](/quote); see our [heavy equipment buying guide](/guides/heavy-equipment-buying-guide) and [services](/services).
 `,
   },
   {
@@ -777,6 +777,8 @@ Federal rules govern the Interstate system, including the Federal Bridge Formula
 
 ## Our T880 and dump listings
 Our [2026 Kenworth T880 day cab](/item/2026-kenworth-t880-day-cab) shows the heavy end of the spec: PACCAR MX-13, TX-12 automated transmission, a 14,600 lb front axle and 46,000 lb rears. It's listed as a day cab, so for dump work we'd source a body-ready chassis or a truck with the body already fitted. For a ready dump spec, see the [2026 Kenworth T480 dump chassis](/item/2026-kenworth-t480-dump-chassis), and browse everything in [trucks & heavy equipment](/inventory/trucks-equipment) or on our [Kenworth page](/brands/kenworth).
+
+If you want a T880 that's already a dump truck, our [Kenworth T880 tri-axle and quad-axle dump truck](/item/kenworth-t880-dump-truck) listing is the place to start — we source units to the axle layout, engine and body you pick. Comparing makes? We source the [Peterbilt 567 dump truck](/item/peterbilt-567-dump-truck), [Mack Granite dump truck](/item/mack-granite-dump-truck), [International HX dump truck](/item/international-hx-dump-truck) and [Western Star 49X](/item/western-star-49x) the same way.
 
 ## Get a T880 dump truck sourced
 We can't promise a particular truck is available — the market moves fast — but we can look for one that fits your work. Send us on the [quote form](/quote): axle configuration, preferred engine and transmission, body type and length, year and mileage range, and your state or province. We reply with real units, current photos and the condition in writing. See [how to buy](/how-to-buy) for the steps and payment methods; we sell in the USA and Canada only, with no financing.

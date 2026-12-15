@@ -17,10 +17,15 @@ export const MARK = `<svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rec
 export const LOGO = `<span class="logo">${MARK}<span class="logo-t"><b>YUMAR</b><i>Trucks &amp; Construction Equipment</i></span></span>`;
 export const HAZ = `<div class="haz" aria-hidden="true" data-haz></div>`;
 
+const ART_LABEL: Partial<Record<Art, string>> = { trailer: "a trailer", lowboy: "a lowboy trailer", tank: "a water transport tank", excavator: "an excavator", dozer: "a bulldozer", backhoe: "a backhoe loader", skidsteer: "a skid steer loader", loader: "a wheel loader" };
+
 /** Vector side-view drawings for truck listings (no dealer photos). */
 export function truckArt(kind: Art, color = "#E9ECEF") {
   const wheel = (x: number, r = 22) => `<g transform="translate(${x} 214)"><g class="wh"><circle r="${r}" fill="#16181B"/><circle r="${r * 0.55}" fill="#5C636A"/><circle r="${r * 0.18}" fill="#ADB5BD"/><path d="M0 -${r * 0.45}V${r * 0.45}M-${r * 0.45} 0H${r * 0.45}" stroke="#343A40" stroke-width="2"/></g></g>`;
   const grid = `<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern></defs><rect width="400" height="260" fill="url(#g)"/><path d="M10 236H390" stroke="#FFC20E" stroke-width="3"/>`;
+  const wheelAt = (x: number, r: number) => `<g transform="translate(${x} ${236 - r})"><g class="wh"><circle r="${r}" fill="#16181B"/><circle r="${r * 0.55}" fill="#5C636A"/><circle r="${r * 0.18}" fill="#ADB5BD"/></g></g>`;
+  const tracks = (x1: number, x2: number) => `<rect x="${x1}" y="196" width="${x2 - x1}" height="38" rx="19" fill="#343A40" stroke="#16181B" stroke-width="2.5"/>` +
+    Array.from({ length: 6 }, (_, n) => `<circle cx="${x1 + 22 + (n * (x2 - x1 - 44)) / 5}" cy="215" r="9" fill="#5C636A" stroke="#16181B" stroke-width="1.5"/>`).join("");
   const frame = (x1: number, x2: number) => `<rect x="${x1}" y="180" width="${x2 - x1}" height="10" rx="2" fill="#343A40"/>`;
   const conventionalCab = (x: number, sleeper = 0, hood = 64) =>
     `<path d="M${x} 186V146q0-8 8-10l${hood - 10}-6h6V96q0-10 10-10h46q10 0 12 10l4 40v50z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
@@ -42,12 +47,49 @@ export function truckArt(kind: Art, color = "#E9ECEF") {
     case "box":
       body = frame(30, 350) + conventionalCab(30, 0, 52) + `<rect x="168" y="64" width="190" height="118" fill="#F8F9FA" stroke="#16181B" stroke-width="2.5"/><path d="M178 78h170" stroke="#FFC20E" stroke-width="6"/><path d="M340 70v108" stroke="#16181B" stroke-opacity=".3" stroke-width="2"/>` + wheel(80) + wheel(316);
       break;
+    case "lowboy":
+      body = `<path d="M20 132h96v18H20z" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M116 132l26 54h176l8-14h56v16l-6 8H136l-30-46z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><rect x="40" y="150" width="8" height="58" fill="#495057"/><path d="M34 208h20" stroke="#16181B" stroke-width="4"/>` +
+        `<path d="M146 192h168" stroke="#FFC20E" stroke-width="3" stroke-dasharray="10 8"/>` + wheelAt(336, 16) + wheelAt(370, 16);
+      break;
+    case "tank":
+      body = `<rect x="40" y="206" width="320" height="10" rx="2" fill="#343A40"/><path d="M60 206V118q0-30 30-30h220q30 0 30 30v88z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
+        `<path d="M110 92v114M200 88v118M290 92v114" stroke="#16181B" stroke-opacity=".18" stroke-width="3"/><rect x="180" y="74" width="40" height="14" rx="4" fill="#ADB5BD" stroke="#16181B" stroke-width="2"/><path d="M340 190h22v10h-22" fill="#ADB5BD" stroke="#16181B" stroke-width="2"/>` +
+        `<rect x="70" y="216" width="14" height="20" fill="#495057"/><rect x="316" y="216" width="14" height="20" fill="#495057"/>`;
+      break;
+    case "excavator":
+      body = tracks(50, 270) + `<path d="M66 192v-46h184v46z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M56 150h20v42H56z" fill="#495057" stroke="#16181B" stroke-width="2"/>` +
+        `<path d="M176 146V96q0-8 8-8h40q8 0 10 8l6 50z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M188 100h38l4 30h-42z" fill="#9EC5FE" stroke="#16181B" stroke-width="2"/>` +
+        `<path d="M236 150l34-96 16 4-30 98z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M272 56l78 70-12 12-76-66z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
+        `<path d="M340 128l26 22-6 40-30-14z" fill="#5C636A" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M252 120l30-48" stroke="#ADB5BD" stroke-width="5"/>`;
+      break;
+    case "dozer":
+      body = tracks(70, 300) + `<path d="M150 194v-52l16-12h120l10 20v44z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M90 194V96h70v98" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M100 106h50v42h-50z" fill="#9EC5FE" stroke="#16181B" stroke-width="2"/><path d="M84 92h82" stroke="#16181B" stroke-width="5"/>` +
+        `<path d="M250 112v-12" stroke="#343A40" stroke-width="6"/><path d="M280 196l50 6" stroke="#343A40" stroke-width="8"/><path d="M326 140q22 46 6 96h-14q12-48-6-96z" fill="#5C636A" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
+        `<path d="M70 190l-30 8 6 30" fill="none" stroke="#343A40" stroke-width="7" stroke-linejoin="round"/>`;
+      break;
+    case "backhoe":
+      body = `<path d="M90 200v-40h210v40z" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M226 162v-26h70l8 26z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M126 160V90h82v70" fill="none" stroke="#16181B" stroke-width="4"/><path d="M132 96h70v58h-70z" fill="#9EC5FE" fill-opacity=".7" stroke="#16181B" stroke-width="1.5"/><path d="M120 88h94" stroke="#16181B" stroke-width="5"/>` +
+        `<path d="M250 150l70 40" stroke="#343A40" stroke-width="8"/><path d="M312 178h34l-6 46h-34z" fill="#5C636A" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
+        `<path d="M96 170L56 74l-14 4 40 96z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 76L24 176l12 4 26-100z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 172l26 4-6 26-22-10z" fill="#5C636A" stroke="#16181B" stroke-width="2"/>` +
+        wheelAt(150, 30) + wheelAt(270, 22);
+      break;
+    case "skidsteer":
+      body = `<path d="M140 212v-84h120v84z" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M160 170V96h60v74" fill="none" stroke="#16181B" stroke-width="4"/><path d="M166 102h48v62h-48z" fill="#9EC5FE" fill-opacity=".7" stroke="#16181B" stroke-width="1.5"/><path d="M154 94h72" stroke="#16181B" stroke-width="5"/>` +
+        `<path d="M246 116l64 66" stroke="#343A40" stroke-width="10" stroke-linecap="round"/><path d="M300 168h40l-4 64h-46z" fill="#5C636A" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
+        wheelAt(172, 22) + wheelAt(232, 22);
+      break;
+    case "loader":
+      body = `<path d="M50 200v-58h130v58z" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M50 150h-10v44h10" fill="#495057" stroke="#16181B" stroke-width="2"/><path d="M90 142v-16M110 142v-22" stroke="#343A40" stroke-width="5"/>` +
+        `<path d="M160 150V70h66v80" fill="none" stroke="#16181B" stroke-width="4"/><path d="M166 76h54v68h-54z" fill="#9EC5FE" fill-opacity=".7" stroke="#16181B" stroke-width="1.5"/><path d="M154 68h78" stroke="#16181B" stroke-width="5"/>` +
+        `<path d="M180 200v-50h100v50z" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M236 150l84 34" stroke="#343A40" stroke-width="10" stroke-linecap="round"/><path d="M312 150q34 0 52 26l-6 56h-56z" fill="#5C636A" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
+        wheelAt(104, 30) + wheelAt(256, 30);
+      break;
     case "trailer":
       body = `<path d="M20 150h110v18H20z" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M130 150l14 22h236v16H118l-6-20z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><rect x="40" y="168" width="8" height="40" fill="#495057"/><path d="M34 208h20" stroke="#16181B" stroke-width="4"/>` +
         `<path d="M150 172h220" stroke="#FFC20E" stroke-width="3" stroke-dasharray="10 8"/>` + wheel(292) + wheel(344);
       break;
   }
-  return `<svg class="art" viewBox="0 0 400 260" role="img" aria-label="Illustration of a ${kind === "trailer" ? "trailer" : "truck"}">${grid}${body}</svg>`;
+  return `<svg class="art" viewBox="0 0 400 260" role="img" aria-label="Illustration of ${ART_LABEL[kind] ?? "a truck"}">${grid}${body}</svg>`;
 }
 
 export const itemImg = (i: Item, cls = "", eager = false) =>

@@ -12,7 +12,7 @@ export const CATS: Cat[] = [
     title: "Commercial Trucks & Heavy Equipment for Sale — USA & Canada",
     h1: "Trucks & heavy equipment",
     intro: "Class 6–8 Kenworth day cabs, dump trucks, box trucks, custom sleepers and drop-deck trailers — plus excavators, loaders and dozers sourced on request.",
-    body: "Every unit is listed with its real build: engine, horsepower, transmission, axle ratings, wheelbase and tires. Pick a truck, send a quote request, and we confirm availability, condition photos and delivery to your yard in the US or Canada before you pay anything.",
+    body: "Units on our lot are listed with their real build: engine, horsepower, transmission, axle ratings, wheelbase and tires. Sourced-to-order listings (Peterbilt, Mack, Freightliner, Western Star, International and machinery) show the model's typical specs. Pick a truck, send a quote request, and we confirm availability, condition photos and delivery to your yard in the US or Canada before you pay anything.",
   },
   {
     slug: "shipping-containers", line: "10–40 ft, reefers, offices & hazmat", name: "Shipping containers", short: "Containers", img: "c-40ft-blue", unit: "container",
@@ -38,7 +38,7 @@ export const CATS: Cat[] = [
 ];
 export const CAT_BY = new Map(CATS.map((c) => [c.slug, c]));
 
-export type Art = "daycab" | "dump" | "box" | "sleeper" | "trailer";
+export type Art = "daycab" | "dump" | "box" | "sleeper" | "trailer" | "lowboy" | "tank" | "excavator" | "dozer" | "backhoe" | "skidsteer" | "loader";
 export type Item = {
   slug: string; name: string; cat: string; cond: string;
   price?: number; // USD — leave out when the owner hasn't set one
@@ -50,6 +50,12 @@ export type Item = {
   key: [string, string][]; // 3 headline figures for the card / hero strip
   specs: [string, string][];
   old?: string[]; // old WordPress product slugs that redirect here
+  // Sourced-to-order listings (no specific unit on the lot): specs are typical/model-level, never a unit's year,
+  // mileage, VIN or price. Shown as "Sourced to order"; quote only.
+  sourced?: boolean;
+  seoTitle?: string; // ≤ 65 chars; defaults to the name (+ price)
+  seoDesc?: string; // 140–160 chars; defaults to name + blurb
+  added?: string; // YYYY-MM-DD, sitemap lastmod for listings added after launch
 };
 
 const I = (i: Item) => i;
@@ -135,6 +141,188 @@ Odometer about 261,300 miles. Ask for current photos, maintenance records and a 
 Tandem axle on 22.5-inch low-profile tires. Ask for the deck lengths, ramps, tie-down layout and current photos with your quote.`,
     specs: [["Year", "2024"], ["Make / model", "Extreme XS"], ["Condition", "New"], ["Type", "Drop-deck (step-deck) trailer"], ["Axles", "Tandem"], ["Tires", "22.5 low profile"]],
     old: ["2024-extreme-xs"],
+  }),
+
+  // ---------------- sourced to order (added 2026-12-15) ----------------
+  // Model-level listings for trucks and machines buyers search for. No unit year, mileage, VIN or price —
+  // specs are the model's published options; each real unit is confirmed in the quote.
+  I({
+    slug: "kenworth-t880-dump-truck", name: "Kenworth T880 Dump Truck — Tri-Axle & Quad-Axle", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "dump", color: "#C1121F", tag: "Dump",
+    seoTitle: "Kenworth T880 Dump Truck for Sale — Tri-Axle & Quad-Axle",
+    seoDesc: "Kenworth T880 tri-axle and quad-axle dump trucks sourced to order for US and Canadian buyers: MX-13 or X15 power, steel or aluminum bodies. Request a quote.",
+    blurb: "Kenworth's vocational Class 8 under a dump body — tandem, tri-axle or quad, sourced new or used to your spec.",
+    key: [["Tri / quad", "axle"], ["MX-13", "or X15"], ["Class 8", "vocational"]],
+    about: `The **Kenworth T880** is one of the most common dump truck chassis in the USA and Canada, and buyers usually search for it by axle count: a **tri-axle** (tandem drives plus one lift axle) or a **quad-axle** (tandem plus two lift axles, or a lift and a trailing axle). Hoods come in 116.5- and 122.5-inch BBC versions, plus the set-forward-axle T880S.
+
+Most units run a PACCAR MX-13 or a Cummins X15, with a TX-12 automated, manual or Allison transmission. We don't keep a T880 dump on the lot — we find units that match your work. Tell us the axle layout, engine, body (steel or aluminum, length, tailgate), year and mileage range, and the state or province where it will be plated.
+
+Before you choose, read our [Kenworth T880 dump truck buyer's guide](/guides/kenworth-t880-dump-truck-buyers-guide) and the [dump truck chassis guide](/guides/dump-truck-chassis-buying-guide).`,
+    specs: [["Make / model", "Kenworth T880 / T880S"], ["Type", "Class 8 vocational dump truck"], ["Axle layouts", "Tandem, tri-axle (1 lift), quad-axle (2 lifts or lift + trailing axle)"], ["Hood (BBC)", "116.5 in or 122.5 in; T880S set-forward axle 114 in"], ["Engines", "PACCAR MX-13, Cummins X15 (MX-11 on lighter specs)"], ["Transmissions", "PACCAR TX-12 / TX-18 automated, Eaton manual or Allison automatic"], ["Bodies", "Steel or aluminum, square or half-round"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "kenworth-w990", name: "Kenworth W990 Long-Hood Tractor", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "sleeper", color: "#212529", tag: "Long hood",
+    seoTitle: "Kenworth W990 for Sale — Long-Hood Sleeper & Day Cab",
+    seoDesc: "Kenworth W990 long-hood tractors sourced to order: 131.5-inch BBC, day cab or 40, 52 and 76-inch sleepers, MX-13 power. Delivered in the USA and Canada.",
+    blurb: "Kenworth's modern long-hood highway tractor — day cab or sleeper, sourced new or used to your spec.",
+    key: [["131.5\"", "BBC"], ["76\"", "max sleeper"], ["MX-13", "510 hp at launch"]],
+    about: `Launched in 2018, the **Kenworth W990** brings the long-hood look of the W900 to Kenworth's modern 2.1-meter cab. Its 131.5-inch BBC is 1.5 inches longer than the W900L, and it was offered as a day cab and with 40-inch flat-top, 52-inch and 76-inch mid-roof sleepers. At launch it ran the PACCAR MX-13 at 510 hp and 1,850 lb-ft through a 12-speed automated transmission.
+
+It suits owner-operators and fleets who want a classic long hood with current cab comfort, aerodynamics and driver-assistance systems. Tell us the sleeper size, engine, transmission, rear ratio, year and mileage range you want — we send matching units with photos and the delivered price. Compare it with the [W900 buyer's guide](/guides/kenworth-w900-buyers-guide) and our [2025 W900 custom sleeper](/item/2025-kenworth-w900-custom-sleeper).`,
+    specs: [["Make / model", "Kenworth W990"], ["Type", "Class 8 long-hood highway tractor"], ["Introduced", "2018"], ["BBC", "131.5 in"], ["Cab options", "Day cab; 40 in flat-top, 52 in and 76 in mid-roof sleepers"], ["Engine (at launch)", "PACCAR MX-13, 510 hp, 1,850 lb-ft"], ["Transmission", "12-speed automated; other options by build"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "kenworth-t680-sleeper", name: "Kenworth T680 Sleeper Tractor", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "sleeper", color: "#E9ECEF", tag: "Long haul",
+    seoTitle: "Kenworth T680 Sleeper for Sale — 52\" & 76\" Mid/High Roof",
+    seoDesc: "Kenworth T680 sleeper tractors sourced to order: 52-inch, 76-inch mid-roof and high-roof sleepers, PACCAR MX-13 or MX-11 and TX-12. USA and Canada buyers.",
+    blurb: "Kenworth's aerodynamic long-haul tractor with a 52-inch or 76-inch sleeper, sourced new or used.",
+    key: [["52\" / 76\"", "sleeper"], ["510", "hp max MX-13"], ["TX-12", "automated"]],
+    about: `The **Kenworth T680** is Kenworth's flagship on-highway tractor. Besides the [day cab we list](/item/2026-kenworth-t680-day-cab), it is built with a **52-inch** regional sleeper and **76-inch mid-roof and high-roof** sleepers for long haul. Current trucks run the PACCAR MX-13 (405–510 hp, 1,550–1,850 lb-ft) or the lighter MX-11 (355–445 hp), usually with the PACCAR TX-12 automated transmission and DX-40 tandem.
+
+Fleets and owner-operators buy it for fuel economy, a quiet cab and strong resale. Tell us the sleeper size and roof, engine, rear ratio, year and mileage range, and whether you need APU or inverter options. See [T680 vs T880](/guides/kenworth-t680-vs-t880) and [day cab vs sleeper](/guides/day-cab-vs-sleeper-truck) before you choose.`,
+    specs: [["Make / model", "Kenworth T680"], ["Type", "Class 8 on-highway sleeper tractor"], ["Sleepers", "52 in; 76 in mid-roof; 76 in high-roof"], ["Engines", "PACCAR MX-13 (405–510 hp), PACCAR MX-11 (355–445 hp)"], ["Transmission", "PACCAR TX-12 automated (others by build)"], ["Rear axles", "PACCAR DX-40 tandem typical"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "peterbilt-389", name: "Peterbilt 389 (and Model 589)", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "sleeper", color: "#7A1F2B", tag: "Long hood",
+    seoTitle: "Peterbilt 389 for Sale — Used 389s & the New Model 589",
+    seoDesc: "Used Peterbilt 389 long-hood trucks and the Model 589 that replaced it, sourced to order with photos and a delivered price for buyers in the USA and Canada.",
+    blurb: "The classic long-hood Peterbilt — used 389s and the Model 589 that replaced it in 2024, sourced to your spec.",
+    key: [["2007–2024", "389 years"], ["MX-13", "or Cummins 15L"], ["589", "successor"]],
+    about: `The **Peterbilt 389** was built from the 2007 model year until Peterbilt replaced it with the wider-cab **Model 589**, which entered production in January 2024 — around 110,000 389s were built. That makes the 389 a used-market truck today, and one of the most searched by owner-operators, heavy haulers and car haulers.
+
+389s were built with the PACCAR MX-13 and TX-12 automated transmission or, very commonly, a 15-liter Cummins with a manual gearbox. Tell us the sleeper or day cab you want, engine and transmission, rear ratio, wheelbase, year and mileage range. If you'd rather have a new long hood, we can quote a Model 589 instead. Use our [used semi truck inspection checklist](/guides/used-semi-truck-inspection-checklist) when comparing units.`,
+    specs: [["Make / model", "Peterbilt 389; successor Peterbilt 589"], ["Type", "Class 8 long-hood conventional"], ["389 production", "2007 model year to early 2024"], ["Engines", "PACCAR MX-13 or 15-liter Cummins"], ["Transmissions", "PACCAR TX-12 automated or manual (by build)"], ["Cab", "Day cab or sleeper — tell us your size"], ["Condition", "Used (389) or new (589) — sourced to order"]],
+  }),
+  I({
+    slug: "peterbilt-567-dump-truck", name: "Peterbilt 567 Dump Truck", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "dump", color: "#1D3557", tag: "Dump",
+    seoTitle: "Peterbilt 567 Dump Truck for Sale — Tri-Axle, Quad & Tandem",
+    seoDesc: "Peterbilt 567 dump trucks sourced to order: 115 or 121-inch hood, set-forward or set-back front axle, MX-13 or X15. Quoted with photos for the USA and Canada.",
+    blurb: "Peterbilt's vocational Class 8 under a dump body — set-forward or set-back axle, sourced new or used.",
+    key: [["115\" / 121\"", "BBC"], ["SFFA", "or set-back"], ["MX-13", "up to 500 hp"]],
+    about: `The **Peterbilt Model 567** is Peterbilt's heavy vocational truck and a popular dump chassis. It comes with a **115-inch or 121-inch BBC** hood and either a **set-forward or set-back front axle** — the set-forward version helps meet bridge-law limits on heavy dump and mixer work, the set-back version turns tighter on tight sites.
+
+The PACCAR MX-13 (up to 500 hp and 1,850 lb-ft) is the standard engine, with Cummins options on many builds. We source tandem, tri-axle and quad-axle 567 dumps with steel or aluminum bodies. Tell us axle layout, body, engine, transmission, year and mileage range, and your state or province. Read the [dump truck chassis guide](/guides/dump-truck-chassis-buying-guide) first.`,
+    specs: [["Make / model", "Peterbilt Model 567"], ["Type", "Class 8 vocational dump truck"], ["Hood (BBC)", "115 in or 121 in"], ["Front axle position", "Set-forward or set-back"], ["Engine", "PACCAR MX-13 (up to 500 hp, 1,850 lb-ft); Cummins options by build"], ["Axle layouts", "Tandem, tri-axle, quad-axle"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "mack-granite-dump-truck", name: "Mack Granite Dump Truck", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "dump", color: "#495057", tag: "Dump",
+    seoTitle: "Mack Granite Dump Truck for Sale — New & Used, USA & Canada",
+    seoDesc: "Mack Granite dump trucks sourced to order: 325–505 hp Mack engines, mDRIVE, manual or Allison, set-forward or set-back axle. Photos and delivered price quoted.",
+    blurb: "Mack's best-selling vocational truck, built for dump work — tandem, tri-axle or quad, sourced to order.",
+    key: [["325–505", "hp"], ["1,860", "lb-ft max"], ["mDRIVE", "automated"]],
+    about: `The **Mack Granite** is Mack's vocational workhorse and one of the most common dump trucks on North American job sites. Current Granites are rated from **325 to 505 hp** and up to 1,860 lb-ft, with Mack's own MP-series engines, and come with an Eaton-Fuller manual, Mack mDRIVE automated manual or Allison automatic. Set-forward and set-back front axle positions are both offered.
+
+We source new and used Granite dump trucks with tandem, tri-axle or quad layouts and steel or aluminum bodies. Tell us the axle layout, transmission, body, year and mileage range, and where it will be registered. See the [Mack brand page](/brands/mack) and our [used semi truck inspection checklist](/guides/used-semi-truck-inspection-checklist).`,
+    specs: [["Make / model", "Mack Granite"], ["Type", "Class 8 vocational dump truck"], ["Power range", "325–505 hp, 1,260–1,860 lb-ft"], ["Engines", "Mack MP-series (MP7 / MP8)"], ["Transmissions", "Eaton-Fuller manual, Mack mDRIVE automated, Allison automatic"], ["Front axle position", "Set-forward or set-back"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "western-star-49x", name: "Western Star 49X", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "dump", color: "#6C757D", tag: "Severe duty",
+    seoTitle: "Western Star 49X for Sale — Dump, Heavy Haul & Vocational",
+    seoDesc: "Western Star 49X severe-duty trucks sourced to order: Detroit DD15/DD16 or Cummins X12/X15 up to 605 hp, DT12 or Allison. Quoted for buyers in USA and Canada.",
+    blurb: "Western Star's severe-duty Class 8 for dump, heavy haul, logging and construction — sourced to your spec.",
+    key: [["605", "hp max"], ["DD16", "or X15"], ["2020", "launched"]],
+    about: `The **Western Star 49X** replaced the long-running 4900 in 2020 as Western Star's flagship vocational truck. It is spec'd for dump, heavy haul, logging and construction, with an aluminum cab and a wide engine choice: **Detroit DD15** (400–505 hp), **DD16** (500–600 hp), **Cummins X12** (350–500 hp) or **Cummins X15** (400–605 hp).
+
+Transmissions include the Detroit DT12-V and DT12-VX, Allison 4000-series automatics, Eaton manuals and Endurant automated gearboxes. Front axles run up to 23,000 lb. Tell us the job, engine, transmission, axle ratings, body or fifth wheel, year and mileage range. Used 4900s are also available — see the [Western Star page](/brands/western-star).`,
+    specs: [["Make / model", "Western Star 49X"], ["Type", "Class 8 severe-duty vocational"], ["Introduced", "2020 (replaced the 4900)"], ["Engines", "Detroit DD15 / DD16; Cummins X12 / X15 (350–605 hp)"], ["Transmissions", "Detroit DT12-V / DT12-VX, Allison 4000 series, Eaton manual and Endurant"], ["Front axles", "Up to 23,000 lb"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "freightliner-cascadia", name: "Freightliner Cascadia", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "sleeper", color: "#DEE2E6", tag: "Fleet favorite",
+    seoTitle: "Freightliner Cascadia for Sale — Sleeper & Day Cab Tractors",
+    seoDesc: "Freightliner Cascadia sleeper and day cab tractors sourced to order: Detroit DD13/DD15 or Cummins X15, DT12 automated. Quoted for buyers in the USA and Canada.",
+    blurb: "North America's best-known fleet tractor — day cab or sleeper, sourced new or used to your spec.",
+    key: [["DD13 / DD15", "or X15"], ["DT12", "automated"], ["Day cab", "or sleeper"]],
+    about: `The **Freightliner Cascadia** is the most common highway tractor in North American fleets, so there's a deep supply of used units and a full order book for new ones. The fifth-generation Cascadia was unveiled in October 2024 with Detroit DD13 and DD15 engines up to 505 hp and 1,850 lb-ft, and Cummins X15 power (400–605 hp) added from 2025. The Detroit DT12 automated transmission is the usual pairing.
+
+It is built as a day cab and with 48-, 60- and 72-inch sleepers. Tell us the cab, engine, transmission, rear ratio, year and mileage range — and for used trucks, whether you need a clean emissions history. Compare cabs in [day cab vs sleeper](/guides/day-cab-vs-sleeper-truck) and inspect with our [used semi truck checklist](/guides/used-semi-truck-inspection-checklist).`,
+    specs: [["Make / model", "Freightliner Cascadia"], ["Type", "Class 8 on-highway tractor"], ["Cabs", "Day cab; 48, 60 and 72 in sleepers"], ["Engines", "Detroit DD13 / DD15 (up to 505 hp); Cummins X15 (400–605 hp)"], ["Transmission", "Detroit DT12 automated (others by build)"], ["Current generation", "Fifth generation, unveiled October 2024"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "international-hx-dump-truck", name: "International HX Dump Truck", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "dump", color: "#E9ECEF", tag: "Dump",
+    seoTitle: "International HX Dump Truck for Sale — HX520 & HX620",
+    seoDesc: "International HX520 and HX620 dump trucks sourced to order: S13 or Cummins X15 up to 605 hp, T14 automated, Allison or Eaton. For USA and Canadian buyers.",
+    blurb: "International's severe-duty HX520 and HX620 under a dump body — sourced new or used to your spec.",
+    key: [["HX520", "/ HX620"], ["605", "hp max X15"], ["T14", "automated"]],
+    about: `The **International HX Series** is International's severe-duty Class 8 for construction, dump, ready-mix, heavy haul and logging. The **HX520** has a 120-inch BBC and a set-forward front axle (Meritor 12,000–20,000 lb); the **HX620** has a 119-inch BBC and a set-back front axle (up to 22,000 lb). Earlier HX515 and HX615 versions are common on the used market.
+
+Engines are the International **S13** (400–515 hp) or the **Cummins X15** (430–605 hp). Transmissions include International's T14 14-speed automated manual with crawler gears, Allison 4000-series automatics and Eaton manuals or Endurant automated gearboxes. Tell us model, axle layout, body, year and mileage range. For highway tractors, ask about the LT Series — see the [International page](/brands/international).`,
+    specs: [["Make / model", "International HX520 / HX620"], ["Type", "Class 8 severe-duty dump truck"], ["Hood (BBC)", "HX520 120 in (set-forward axle); HX620 119 in (set-back axle)"], ["Engines", "International S13 (400–515 hp); Cummins X15 (430–605 hp)"], ["Transmissions", "International T14 automated, Allison 4000 / 4500 / 4700, Eaton manual or Endurant"], ["Front axles", "HX520 12,000–20,000 lb; HX620 up to 22,000 lb"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "26ft-box-truck", name: "26 ft Box Truck (Non-CDL)", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "box", color: "#F8F9FA", tag: "Non-CDL",
+    seoTitle: "26 ft Box Truck for Sale — Non-CDL, With or Without Liftgate",
+    seoDesc: "26 ft box trucks sourced to order for USA and Canada: non-CDL specs under 26,001 lb GVWR on Freightliner, International, Isuzu or Hino chassis. Request a quote.",
+    blurb: "The largest common straight truck — 26 ft dry van body, non-CDL GVWR, sourced new or used.",
+    key: [["26", "ft body"], ["<26,001", "lb GVWR"], ["Liftgate", "optional"]],
+    about: `A **26 ft box truck** is the biggest straight truck most moving, furniture, appliance and freight businesses run. Spec'd at **25,999 lb GVWR or less**, it stays under the 26,001 lb line where a commercial driver's license is required in the US — so you can hire drivers without a CDL. (Canadian licence classes differ by province; check before you buy.)
+
+Common chassis are the Freightliner M2 106, International MV, Isuzu FTR and Hino medium-duty trucks, with diesel or gas engines and automatic transmissions. Tell us the body length and height, door type (roll-up or swing), liftgate, GVWR, year and mileage range. Read our [box truck buying guide](/guides/box-truck-buying-guide), or see the [2019 Kenworth T370 box truck](/item/2019-kenworth-t370-box-truck) we list.`,
+    specs: [["Type", "Class 6 straight truck with 26 ft dry van body"], ["GVWR", "25,999 lb or less for non-CDL (US)"], ["Common chassis", "Freightliner M2 106, International MV, Isuzu FTR, Hino"], ["Body options", "Roll-up or swing doors, E-track, ramp or liftgate"], ["Transmission", "Automatic (most units)"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "lowboy-trailer-rgn", name: "Lowboy Trailer — Removable Gooseneck (RGN)", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "lowboy", color: "#343A40", tag: "Trailer",
+    seoTitle: "Lowboy Trailer for Sale — RGN Removable Gooseneck, 35–55 Ton",
+    seoDesc: "Removable gooseneck (RGN) lowboy trailers sourced to order for moving excavators, dozers and loaders. 35 to 55-ton capacities, USA and Canada. Request a quote.",
+    blurb: "Detachable-gooseneck lowboy for hauling excavators, dozers and loaders — sourced new or used to your load.",
+    key: [["RGN", "drive-on"], ["35–55", "ton common"], ["Low", "deck height"]],
+    about: `A **removable gooseneck (RGN) lowboy** drops its front neck to the ground so machines drive straight onto a low deck. The low deck height keeps tall equipment — excavators, dozers, loaders, cranes — under height limits where a [step-deck trailer](/item/2024-extreme-xs-drop-deck-trailer) can't.
+
+Common ratings are 35, 40, 50 and 55 tons, with hydraulic or mechanical necks, two to three axles plus optional flip or jeep axles, and outriggers for wide loads. Tell us the heaviest and tallest machine you haul, the tractor you'll pull with, and the states or provinces you run in. Our [step deck vs flatbed vs lowboy guide](/guides/step-deck-vs-flatbed-vs-lowboy) explains when each one fits; pair it with a heavy-haul tractor like the [Kenworth T880](/item/2026-kenworth-t880-day-cab).`,
+    specs: [["Type", "Removable gooseneck (RGN) lowboy trailer"], ["Common capacities", "35, 40, 50 and 55 tons"], ["Neck", "Hydraulic or mechanical detachable"], ["Axles", "2–3 main axles; flip / jeep axles optional"], ["Uses", "Excavators, dozers, loaders, cranes, oversized machinery"], ["Condition", "New or used — sourced to order"]],
+  }),
+  I({
+    slug: "cat-320-excavator", name: "CAT 320 Excavator", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "excavator", color: "#F2B705", tag: "Machinery",
+    seoTitle: "CAT 320 Excavator for Sale — New & Used, USA & Canada",
+    seoDesc: "Caterpillar 320 excavators sourced to order: about 49,800 lb, Cat C4.4 engine, 22 ft max dig depth. Used and new units quoted with photos for USA and Canada.",
+    blurb: "The 20-ton class Caterpillar excavator contractors buy most — sourced new or used with hours and photos.",
+    key: [["49,800", "lb"], ["172", "hp net"], ["22 ft", "dig depth"]],
+    about: `The **Caterpillar 320** is the benchmark 20-ton excavator for site work, utilities, demolition and quarry support. The current model runs a **Cat C4.4** engine at **172 hp net**, weighs about **49,800 lb**, digs to about **22 ft** and carries a standard 1.56 yd³ bucket. On the used market you'll find the 320 GC, 320 and older 320D and 320E.
+
+Tell us the year range, maximum hours, undercarriage condition you'll accept, stick length, couplers and attachments (thumb, hammer lines), and where the machine will work. Read our [used excavator, loader and dozer checklist](/guides/used-construction-equipment-inspection-checklist) and plan transport on an [RGN lowboy](/item/lowboy-trailer-rgn).`,
+    specs: [["Make / model", "Caterpillar 320 (also 320 GC, 320D, 320E used)"], ["Class", "20-ton hydraulic excavator"], ["Engine", "Cat C4.4 (current model)"], ["Net power", "172 hp (current model)"], ["Operating weight", "≈49,800 lb"], ["Max digging depth", "≈22 ft"], ["Bucket", "1.56 yd³ standard"], ["Condition", "New or used — hours confirmed in your quote"]],
+  }),
+  I({
+    slug: "cat-d6-dozer", name: "CAT D6 Dozer", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "dozer", color: "#F2B705", tag: "Machinery",
+    seoTitle: "CAT D6 Dozer for Sale — D6, D6 XE & Used D6T",
+    seoDesc: "Caterpillar D6 bulldozers sourced to order: 215 hp Cat C9.3B, about 48,800–52,700 lb, SU, straight or VPAT blades. Used D6T and D6N too, USA and Canada.",
+    blurb: "Caterpillar's medium dozer for site prep, roads and land clearing — new D6 / D6 XE or used D6T, sourced to order.",
+    key: [["215", "hp net"], ["≈49K", "lb"], ["SU / VPAT", "blades"]],
+    about: `The **Caterpillar D6** is the medium dozer most earthmoving contractors measure others against. The current D6 uses a **Cat C9.3B** engine at **215 hp net** with a fully automatic 4-speed powershift; the **D6 XE** has the same power with electric drive. Operating weight runs from about 48,800 to 52,700 lb depending on blade and tracks, and blades include semi-universal, straight and VPAT.
+
+Used buyers mostly look at the D6T and D6N. Tell us the model and year range, hours, blade type, ripper or winch, undercarriage percentage you'll accept, and the job. Use our [used heavy equipment checklist](/guides/used-construction-equipment-inspection-checklist) and plan transport on an [RGN lowboy](/item/lowboy-trailer-rgn).`,
+    specs: [["Make / model", "Caterpillar D6 / D6 XE (used D6T, D6N)"], ["Class", "Medium crawler dozer"], ["Engine", "Cat C9.3B (current model)"], ["Net power", "215 hp"], ["Operating weight", "≈48,800–52,700 lb by configuration"], ["Drive", "4-speed powershift (D6) or electric drive (D6 XE)"], ["Blades", "Semi-universal, straight, VPAT"], ["Condition", "New or used — hours confirmed in your quote"]],
+  }),
+  I({
+    slug: "john-deere-310-backhoe", name: "John Deere 310 Backhoe Loader", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "backhoe", color: "#367C2B", tag: "Machinery",
+    seoTitle: "John Deere 310 Backhoe for Sale — 310 P-Tier, 310L & Used",
+    seoDesc: "John Deere 310 backhoe loaders sourced to order: 94 hp net, about 13.7 ft dig depth, 16,200 lb. New 310 P-Tier and used 310L, 310SL and 310K for USA and Canada.",
+    blurb: "The best-known backhoe on North American job sites — new 310 P-Tier or a used 310, sourced to order.",
+    key: [["94", "hp net"], ["13.7 ft", "dig depth"], ["≈16,200", "lb"]],
+    about: `The **John Deere 310** backhoe loader is a staple for utility contractors, municipalities, farms and small excavating firms: one machine to dig trenches, load trucks and backfill. The current **310 P-Tier** makes **94 hp net** from a 4.5-liter engine, weighs about **16,200 lb** and digs to about **13.7 ft** with the standard dipper, with a loader breakout force of about 9,400 lb.
+
+Used buyers often look at the 310L, 310SL, 310K and 310J. Tell us the model and year range, hours, 2WD or 4WD, extendable dipper, pilot controls, quick coupler and buckets you need. Check our [used heavy equipment checklist](/guides/used-construction-equipment-inspection-checklist) before buying.`,
+    specs: [["Make / model", "John Deere 310 P-Tier (used 310L, 310SL, 310K, 310J)"], ["Type", "Backhoe loader"], ["Net power", "94 hp (310 P-Tier)"], ["Engine", "4.5 L, 4-cylinder diesel"], ["Operating weight", "≈16,200 lb"], ["Max digging depth", "≈13.7 ft (standard dipper)"], ["Loader breakout force", "≈9,400 lb"], ["Condition", "New or used — hours confirmed in your quote"]],
+  }),
+  I({
+    slug: "bobcat-skid-steer-loader", name: "Bobcat Skid Steer Loader", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "skidsteer", color: "#F8F9FA", tag: "Machinery",
+    seoTitle: "Bobcat Skid Steer for Sale — S770, S76, S66 & Track Loaders",
+    seoDesc: "Bobcat skid steer loaders sourced to order: S770 with 92 hp and 3,350 lb rated capacity, R-Series S66 and S76, plus compact track loaders. USA and Canada.",
+    blurb: "Compact Bobcat skid steers and track loaders for landscaping, construction and farms — sourced to order.",
+    key: [["3,350", "lb ROC (S770)"], ["92", "hp (S770)"], ["Wheel", "or track"]],
+    about: `**Bobcat** invented the skid steer loader and its machines are still the most asked-for. A popular large-frame model, the **S770**, has a **92 hp** engine, a **3,350 lb rated operating capacity** and an operating weight of about 9,150 lb. Bobcat's newer R-Series models (such as the S66 and S76) and its compact track loaders (T-models) are sourced the same way.
+
+Tell us wheel or track, the rated operating capacity you need, lift path (radial or vertical), cab (open or enclosed with heat and A/C), high-flow hydraulics, hours and the attachments you'll run. Other brands — CAT, Deere, Kubota, Case — can be quoted too. See our [used heavy equipment checklist](/guides/used-construction-equipment-inspection-checklist).`,
+    specs: [["Make", "Bobcat"], ["Type", "Skid steer loader / compact track loader"], ["Example model", "S770 — 92 hp, 3,350 lb rated operating capacity, ≈9,150 lb"], ["Other models", "R-Series S66, S76; T-model compact track loaders"], ["Options", "Enclosed cab, heat / A/C, high-flow, attachments"], ["Condition", "New or used — hours confirmed in your quote"]],
+  }),
+  I({
+    slug: "wheel-loader", name: "Wheel Loader (Mid-Size)", cat: "trucks-equipment", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "loader", color: "#F2B705", tag: "Machinery",
+    seoTitle: "Wheel Loader for Sale — CAT 950, Deere 644, Komatsu, Volvo",
+    seoDesc: "Mid-size wheel loaders sourced to order — CAT 950, John Deere 644, Komatsu WA380, Volvo L120 and more — for quarries, yards and sites in the USA and Canada.",
+    blurb: "Mid-size wheel loaders for aggregate yards, quarries, snow and site work — sourced new or used by make and model.",
+    key: [["950 / 644", "class"], ["Bucket", "or forks"], ["New", "or used"]],
+    about: `A **mid-size wheel loader** is the workhorse of aggregate yards, asphalt plants, farms, snow removal and site work. The most-searched models in this class are the **Caterpillar 950**, **John Deere 644**, **Komatsu WA380** and **Volvo L120** — machines sized to load highway dump trucks efficiently.
+
+We source new and used loaders by make and model. Tell us the job and material, bucket size or forks, coupler, tire size and condition, ride control, scale system, year range and maximum hours. For smaller jobs a [skid steer](/item/bobcat-skid-steer-loader) or [backhoe](/item/john-deere-310-backhoe) may fit better. Inspect with our [used heavy equipment checklist](/guides/used-construction-equipment-inspection-checklist).`,
+    specs: [["Type", "Mid-size wheel loader"], ["Popular models", "Caterpillar 950, John Deere 644, Komatsu WA380, Volvo L120"], ["Options", "General purpose or rock bucket, forks, coupler, ride control, scales"], ["Uses", "Aggregate, asphalt, farms, snow, site work"], ["Condition", "New or used — hours confirmed in your quote"]],
   }),
 
   // ---------------- shipping containers ----------------
@@ -307,6 +495,17 @@ Set it on a level, compacted base. Ask for fitting sizes and dimensions with you
     about: `A **thermocline tank** stores hot and cold water in the same vessel, separated by a thin temperature layer, so you lose less energy. Stainless steel (304 or 316) resists corrosion and keeps water clean — used for solar water heating, chilled-water HVAC storage and process plants.`,
     specs: [["Material", "Stainless steel 304 / 316"], ["Uses", "Solar hot water, chilled-water HVAC, process water"], ["Sizing", "Quoted to your system"]],
     old: ["thermocline-storage-water-tanks-usa"],
+  }),
+  I({
+    slug: "water-transport-tank", name: "Water Transport Tank (Leg Tank)", cat: "water-tanks", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "tank", color: "#F8F9FA", tag: "Water hauling",
+    seoTitle: "Water Transport Tanks for Sale — Poly Leg & Hauling Tanks",
+    seoDesc: "Poly water transport and leg tanks sourced to order for pickups, trailers and flatbeds — water hauling for farms, sites and dust control in the USA and Canada.",
+    blurb: "Poly leg and transport tanks for hauling water on a pickup, trailer or flatbed — sourced to your size.",
+    key: [["Leg", "tank"], ["Baffles", "available"], ["8.34", "lb per gal"]],
+    about: `A **water transport tank** (often called a **leg tank**) is a horizontal poly tank with molded legs that sits on a pickup bed, trailer or flatbed. Farms, ranches, landscapers, contractors and dust-control crews use them to haul water to livestock, crops, job sites and remote cabins.
+
+Size it against your truck or trailer first: water weighs about **8.34 lb per US gallon**, so a full tank adds a lot to your GVWR and axle loads. Larger tanks should have **baffles** to cut sloshing and keep the truck stable when braking and turning, and tanks must be strapped down. Tell us the capacity, the vehicle it goes on, potable or non-potable use and the outlet size you need. See our [water storage tank guide](/guides/choosing-a-water-storage-tank) and [livestock water sizing](/guides/livestock-water-tank-sizing).`,
+    specs: [["Type", "Horizontal poly leg / transport tank"], ["Material", "UV-stabilized polyethylene"], ["Mounting", "Pickup bed, trailer or flatbed — strapped down"], ["Baffles", "Recommended on larger tanks"], ["Weight of water", "≈8.34 lb per US gallon"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
   }),
 
   // ---------------- truck tires ----------------

@@ -164,7 +164,7 @@ export function item(slug: string): Page | null {
   const related = inCat(i.cat).filter((x) => x.slug !== slug).slice(0, 4);
   const pics = i.img ?? [];
   const gallery = i.art
-    ? `<div class="gal gal-art" data-reveal>${truckArt(i.art, i.color)}<p class="small muted">Illustration — current photos and a walk-around video of this unit are sent with your quote.</p></div>`
+    ? `<div class="gal gal-art" data-reveal>${truckArt(i.art, i.color)}<p class="small muted">${i.sourced ? "Illustration only — we source this to order. Current photos and a walk-around video of each available unit are sent with your quote." : "Illustration — current photos and a walk-around video of this unit are sent with your quote."}</p></div>`
     : `<div class="gal" data-gal data-reveal><div class="gal-main"><img src="${img(pics[0]!)}" alt="${esc(i.name)}" width="900" height="675" fetchpriority="high" data-gal-main></div>${pics.length > 1 ? `<div class="gal-th">${pics.map((p, n) => `<button type="button" data-gal-src="${img(p)}"${n ? "" : ' aria-current="true"'} aria-label="Photo ${n + 1}"><img src="${img(p)}" alt="" width="120" height="90" loading="lazy"></button>`).join("")}</div>` : ""}</div>`;
   const isTruck = i.cat === "trucks-equipment";
   const brand = isTruck ? i.specs.find(([k]) => k === "Make / model")?.[1].split(" ")[0] : undefined;
@@ -176,7 +176,9 @@ export function item(slug: string): Page | null {
     ...(i.price ? { offers: { "@type": "Offer", url: abs(`/item/${slug}`), price: i.price, priceCurrency: "USD", itemCondition: i.cond === "Used" ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition", seller: { "@id": `${SITE.url}/#org` }, areaServed: ["US", "CA"] } } : {}),
   };
   const qs: [string, string][] = [
-    [`Is the ${i.name} available now?`, `Availability is confirmed in your written quote, together with current photos${isTruck ? " and a walk-around video" : ""}. We reply within ${PROMISES.replyHours}.`],
+    i.sourced
+      ? [`Do you have a ${i.name} on the lot?`, `We source this to order rather than keep one on the lot. Tell us the spec, year range and budget you have in mind and we reply within ${PROMISES.replyHours} with the units we can find, current photos${isTruck ? ", a walk-around video" : ""} and the delivered price.`]
+      : [`Is the ${i.name} available now?`, `Availability is confirmed in your written quote, together with current photos${isTruck ? " and a walk-around video" : ""}. We reply within ${PROMISES.replyHours}.`],
     ["How much is delivery?", `Delivery depends on your ZIP or postal code and access at your site. Send your location on the quote form and the delivery price is included in your quote. We deliver across the USA and Canada.`],
     ["How do I pay?", `After you accept the quote we email an invoice. We accept bank wire / ACH, Zelle, Chime, Apple Pay and Cash App. We don't offer financing.`],
   ];
@@ -199,14 +201,14 @@ ${HAZ}
 <section class="sec"><div class="wrap item-d">
 <div class="prose" data-reveal><h2>About this ${esc(c.unit)}</h2>${md(i.about)}<h2>Questions</h2>${faqHtml(qs)}</div>
 <aside data-reveal><h2>Specifications</h2><table class="specs">${i.specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>
-${isTruck ? `<p class="small muted">Specifications as built. Brand names are trademarks of their owners; Yumar is an independent seller.</p>` : `<p class="small muted">Dimensions are approximate; your quote confirms the exact unit.</p>`}</aside>
+${i.sourced ? `<p class="small muted">Typical model specifications — the exact build, year, hours or mileage of each available unit is confirmed in your quote. Brand names are trademarks of their owners; Yumar is an independent seller, not a dealer for any brand.</p>` : isTruck ? `<p class="small muted">Specifications as built. Brand names are trademarks of their owners; Yumar is an independent seller.</p>` : `<p class="small muted">Dimensions are approximate; your quote confirms the exact unit.</p>`}</aside>
 </div></section>
 ${related.length ? `<section class="sec sec-steel"><div class="wrap"><div class="sec-h row"><h2>More ${esc(c.name.toLowerCase())}</h2><a class="link" href="/inventory/${c.slug}">See all →</a></div><div class="grid g4">${related.map((r) => card(r)).join("")}</div></div></section>` : ""}
 ${cta(`Want the ${i.name}?`, "Add it to your list and request a quote — we reply with photos, availability and the delivered price.")}`;
   return {
     path: `/item/${slug}`, ogType: "product",
-    title: `${i.name}${i.price ? ` — ${money(i.price)}` : ""}`,
-    description: `${i.name}: ${i.blurb} ${i.price ? `${money(i.price)} USD.` : "Price on request."} Delivery across the USA and Canada.`,
+    title: i.seoTitle ?? `${i.name}${i.price ? ` — ${money(i.price)}` : ""}`,
+    description: i.seoDesc ?? `${i.name}: ${i.blurb} ${i.price ? `${money(i.price)} USD.` : "Price on request."} Delivery across the USA and Canada.`,
     image: i.img ? ogImg(i.img[0]!) : undefined, body,
     // Product markup only when the owner set a price (Offer); "Price on request" items keep FAQ + breadcrumbs.
     jsonLd: [...(i.price ? [product] : []), faqLd(qs), crumbLd([["/inventory", "Inventory"], [`/inventory/${c.slug}`, c.name], [`/item/${slug}`, i.name]])],
@@ -465,7 +467,7 @@ export function brand(slug: string): Page | null {
 <p class="small muted">${esc(b.name)} and its model names are trademarks of their owner. Yumar Trucks is an independent seller, not affiliated with or authorized by ${esc(b.name)}.</p>
 <a class="btn btn-y" href="/quote?brand=${b.slug}#other">Request a ${esc(b.short)}</a></aside>
 </div></section>
-${listed.length ? `<section class="sec sec-steel"><div class="wrap"><div class="sec-h row"><h2>${esc(b.short)} trucks on our lot</h2><a class="link" href="/inventory/trucks-equipment">All trucks →</a></div><div class="grid g4">${listed.map((i) => card(i)).join("")}</div></div></section>` : ""}
+${listed.length ? `<section class="sec sec-steel"><div class="wrap"><div class="sec-h row"><h2>${esc(b.short)} trucks we list &amp; source</h2><a class="link" href="/inventory/trucks-equipment">All trucks →</a></div><div class="grid g4">${listed.map((i) => card(i)).join("")}</div></div></section>` : ""}
 <section class="sec"><div class="wrap"><div class="sec-h"><h2>Other truck brands</h2></div><div class="grid g4 bgrid">${others.slice(0, 8).map(brandCard).join("")}</div></div></section>
 ${cta(`Need a ${b.short}?`, "Tell us the model and spec — we reply with available units, photos and the delivered price.")}`;
   return {

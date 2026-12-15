@@ -46,6 +46,7 @@ export const BRANDS: Brand[] = [
       ["579EV / 567EV / 220EV", "Battery electric", "Drayage, regional and urban routes"],
     ],
     known: ["Classic long-hood styling and strong resale", "PACCAR MX-13 or Cummins X15 power", "Vocational chassis ready for body upfit"],
+    inventory: "Peterbilt",
   },
   {
     slug: "mack", name: "Mack Trucks", short: "Mack", parent: "Volvo Group", base: "Greensboro, North Carolina",
@@ -61,6 +62,7 @@ export const BRANDS: Brand[] = [
       ["LR / LR Electric", "Low-entry cab-over", "Refuse and recycling"],
     ],
     known: ["Mack MP engines and mDRIVE automated transmissions", "Tough vocational chassis", "Strong in construction and refuse"],
+    inventory: "Mack",
   },
   {
     slug: "freightliner", name: "Freightliner", short: "Freightliner", parent: "Daimler Truck North America", base: "Portland, Oregon",
@@ -76,6 +78,7 @@ export const BRANDS: Brand[] = [
       ["eM2", "Battery electric medium duty", "Urban delivery and pickup routes"],
     ],
     known: ["Detroit DD13/DD15 engines and DT12 automated transmissions", "Easy parts and service availability nationwide", "Huge used-truck market"],
+    inventory: "Freightliner",
   },
   {
     slug: "international", name: "International Trucks", short: "International", parent: "Traton Group", base: "Lisle, Illinois",
@@ -91,6 +94,7 @@ export const BRANDS: Brand[] = [
       ["CV Series", "Class 4–5", "Landscaping, service and light dump bodies"],
     ],
     known: ["S13 Integrated Powertrain and T14 transmission", "Full range from Class 4 to Class 8", "Popular with municipal and construction fleets"],
+    inventory: "International",
   },
   {
     slug: "western-star", name: "Western Star", short: "Western Star", parent: "Daimler Truck North America", base: "Portland, Oregon (built in Cleveland, North Carolina)",
@@ -105,6 +109,7 @@ export const BRANDS: Brand[] = [
       ["5700XE (previous gen)", "Class 8 on-highway", "Available used"],
     ],
     known: ["Rugged frames and twin-steer options", "Detroit engines and Allison or DT12 transmissions", "Strong resale in heavy haul and logging"],
+    inventory: "Western Star",
   },
   {
     slug: "autocar", name: "Autocar", short: "Autocar", parent: "Autocar LLC (privately owned)", base: "Hagerstown, Indiana",
