@@ -18,6 +18,7 @@ export const MONITORED: { name: string; url: string }[] = [
   { name: "Eastern Tires", url: "https://easterntiresco.com/" },
   { name: "Gallium Global", url: "https://galliumglobalbv.com/en/" },
   { name: "Yumar Trucks", url: "https://yumartrucksconstructionequipment.us/" },
+  { name: "JIDA Mines", url: "https://jidamines.com/en/" },
 ];
 
 const FAILS_FOR_DOWN = 2;
