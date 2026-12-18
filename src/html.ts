@@ -17,7 +17,7 @@ export const MARK = `<svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rec
 export const LOGO = `<span class="logo">${MARK}<span class="logo-t"><b>YUMAR</b><i>Trucks &amp; Construction Equipment</i></span></span>`;
 export const HAZ = `<div class="haz" aria-hidden="true" data-haz></div>`;
 
-const ART_LABEL: Partial<Record<Art, string>> = { trailer: "a trailer", lowboy: "a lowboy trailer", tank: "a water transport tank", excavator: "an excavator", dozer: "a bulldozer", backhoe: "a backhoe loader", skidsteer: "a skid steer loader", loader: "a wheel loader" };
+const ART_LABEL: Partial<Record<Art, string>> = { trailer: "a trailer", lowboy: "a lowboy trailer", tank: "a water transport tank", excavator: "an excavator", dozer: "a bulldozer", backhoe: "a backhoe loader", skidsteer: "a skid steer loader", loader: "a wheel loader", vtank: "a vertical water storage tank" };
 
 /** Vector side-view drawings for truck listings (no dealer photos). */
 export function truckArt(kind: Art, color = "#E9ECEF") {
@@ -55,6 +55,11 @@ export function truckArt(kind: Art, color = "#E9ECEF") {
       body = `<rect x="40" y="206" width="320" height="10" rx="2" fill="#343A40"/><path d="M60 206V118q0-30 30-30h220q30 0 30 30v88z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
         `<path d="M110 92v114M200 88v118M290 92v114" stroke="#16181B" stroke-opacity=".18" stroke-width="3"/><rect x="180" y="74" width="40" height="14" rx="4" fill="#ADB5BD" stroke="#16181B" stroke-width="2"/><path d="M340 190h22v10h-22" fill="#ADB5BD" stroke="#16181B" stroke-width="2"/>` +
         `<rect x="70" y="216" width="14" height="20" fill="#495057"/><rect x="316" y="216" width="14" height="20" fill="#495057"/>`;
+      break;
+    case "vtank":
+      body = `<rect x="110" y="222" width="180" height="14" rx="2" fill="#ADB5BD" stroke="#16181B" stroke-width="2"/><path d="M130 222V92q0-6 6-8q64-22 128 0q6 2 6 8v130z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
+        `<path d="M130 120h140M130 156h140M130 192h140" stroke="#F8F9FA" stroke-opacity=".18" stroke-width="3"/><rect x="186" y="62" width="28" height="12" rx="3" fill="#ADB5BD" stroke="#16181B" stroke-width="2"/><path d="M200 74v8" stroke="#16181B" stroke-width="2"/>` +
+        `<path d="M270 206h26v10h-26" fill="#ADB5BD" stroke="#16181B" stroke-width="2"/><path d="M296 202v18" stroke="#16181B" stroke-width="3"/><path d="M118 100v116" stroke="#FFC20E" stroke-width="2" stroke-dasharray="6 6"/>`;
       break;
     case "excavator":
       body = tracks(50, 270) + `<path d="M66 192v-46h184v46z" fill="${color}" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/><path d="M56 150h20v42H56z" fill="#495057" stroke="#16181B" stroke-width="2"/>` +

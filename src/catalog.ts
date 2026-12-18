@@ -5,7 +5,7 @@
 
 export const img = (name: string) => `/img/${name}.webp`;
 
-export type Cat = { slug: string; name: string; short: string; line: string; title: string; h1: string; intro: string; img: string; body: string; unit: string };
+export type Cat = { slug: string; name: string; short: string; line: string; title: string; h1: string; intro: string; img: string; body: string; unit: string; extra?: string /* mini-markdown shown under the listings */ };
 export const CATS: Cat[] = [
   {
     slug: "trucks-equipment", line: "Kenworth trucks, dump chassis & trailers", name: "Trucks & heavy equipment", short: "Trucks", img: "x-dump-truck", unit: "unit",
@@ -25,8 +25,26 @@ export const CATS: Cat[] = [
     slug: "water-tanks", line: "Poly, fiberglass & stainless tanks", name: "Water tanks", short: "Tanks", img: "t-10000-yard", unit: "tank",
     title: "Water Storage Tanks — Poly, Fiberglass & Stainless Steel",
     h1: "Water storage tanks",
-    intro: "Vertical poly tanks, rotomolded collection tanks, fiberglass and chemical-resistant tanks and stainless steel thermocline tanks for farms, sites and plants.",
+    intro: "Vertical poly water tanks from 2,640 to 10,000 gallons, transport water tanks for trucks and trailers, plus fiberglass, chemical and stainless tanks.",
     body: "Tanks for rainwater collection, irrigation, livestock, fire reserve, construction water and process water. Tell us the capacity, the liquid you're storing and where the tank will sit — we confirm the right material and fittings before you order.",
+    extra: `
+## Water tank sizes in gallons
+Most US and Canadian buyers think in US gallons, while some tanks are sold in liters. One US gallon is about 3.785 liters, so a 10,000-liter tank holds about 2,640 gallons. Here is how our listings compare.
+
+| Tank | US gallons | Liters | Typical size |
+|---|---|---|---|
+| [10,000-liter vertical water tank](/item/10000-liter-water-tank) | ≈2,640 | 10,000 | Vertical poly, top manway, bottom outlet |
+| [5,500-gallon vertical water tank](/item/5500-gallon-water-tank) | 5,500 | ≈20,800 | About 102 in wide × 160–166 in tall |
+| [10,000-gallon vertical water tank](/item/10000-gallon-water-tank) | 10,000 | ≈37,850 | About 140 in wide × 160 in tall |
+| [Water transport (leg) tank](/item/water-transport-tank) | Sized to your truck or trailer | — | Horizontal, baffled on larger sizes |
+| [Rotomolded collection tank](/item/rotomolded-water-collection-tank) | Range of sizes | — | One-piece poly |
+
+Exact dimensions vary by manufacturer, so your quote confirms the tank, its fittings and delivery. Water weighs about 8.34 lb per gallon — a full 5,500-gallon tank weighs over 45,000 lb, so it needs a level, compacted pad larger than the tank.
+
+## Transport water tanks for trucks and trailers
+Hauling water to livestock, crops, job sites or dust control? A [water transport tank](/item/water-transport-tank) (leg tank) sits on a pickup bed, trailer or flatbed. Size it against your vehicle's GVWR and axle ratings first.
+
+Read our [5,500 and 10,000 gallon tank guide](/guides/5500-10000-gallon-water-tank-guide) or [request a quote](/quote) with the capacity, use and your ZIP or postal code.`,
   },
   {
     slug: "truck-tires", line: "11R22.5 · 295/75 · 295/80 · 315/80", name: "Truck tires", short: "Tires", img: "x-truck-tires-stacked", unit: "tire",
@@ -38,7 +56,7 @@ export const CATS: Cat[] = [
 ];
 export const CAT_BY = new Map(CATS.map((c) => [c.slug, c]));
 
-export type Art = "daycab" | "dump" | "box" | "sleeper" | "trailer" | "lowboy" | "tank" | "excavator" | "dozer" | "backhoe" | "skidsteer" | "loader";
+export type Art = "daycab" | "dump" | "box" | "sleeper" | "trailer" | "lowboy" | "tank" | "excavator" | "dozer" | "backhoe" | "skidsteer" | "loader" | "vtank";
 export type Item = {
   slug: string; name: string; cat: string; cond: string;
   price?: number; // USD — leave out when the owner hasn't set one
@@ -456,13 +474,49 @@ Tell us your daily load and peak power and we confirm the right system size with
   // ---------------- water tanks ----------------
   I({
     slug: "10000-liter-water-tank", name: "10,000-Liter Vertical Water Tank", cat: "water-tanks", cond: "New", price: 2109, img: ["t-10000", "t-10000-yard", "t-10000-side", "t-10000-top", "t-10000-outlet"], tag: "Bulk storage",
+    seoTitle: "10,000-Liter (2,640-Gallon) Vertical Water Tank — $2,109",
+    seoDesc: "10,000-liter (about 2,640-gallon) vertical poly water tank with manway lid and bottom outlet for farm, site and rainwater storage. $2,109 USD, USA & Canada.",
     blurb: "Large UV-stabilized poly tank with a manway lid and bottom outlet for farm, site and rainwater storage.",
     key: [["10,000", "liters"], ["≈2,640", "US gal"], ["UV", "stabilized"]],
     about: `A **10,000-liter (about 2,640-gallon) vertical tank** in UV-stabilized polyethylene, with a screw-on manway lid on top and a threaded bottom outlet. A good all-round size for rainwater harvesting, irrigation, livestock water, construction water and backup supply.
 
-Set it on a level, compacted base. Ask for fitting sizes and dimensions with your quote.`,
+Set it on a level, compacted base. Ask for fitting sizes and dimensions with your quote.
+
+Need more storage in one tank? We also source a [5,500-gallon vertical tank](/item/5500-gallon-water-tank) and a [10,000-gallon vertical tank](/item/10000-gallon-water-tank) — about two and almost four times this capacity.`,
     specs: [["Capacity", "10,000 L (≈2,640 US gal)"], ["Material", "UV-stabilized polyethylene"], ["Fittings", "Top manway lid, threaded bottom outlet"], ["Color", "Black"], ["Base", "Level compacted pad or concrete"]],
     old: ["water-tank-10000l-gallon"],
+  }),
+  I({
+    slug: "5500-gallon-water-tank", name: "5,500-Gallon Vertical Poly Water Tank", cat: "water-tanks", cond: "Sourced to order", sourced: true, added: "2026-12-18", art: "vtank", color: "#343A40", tag: "Large storage",
+    seoTitle: "5,500 Gallon Water Tank — Vertical Poly Storage Tank",
+    seoDesc: "5,500 gallon vertical poly water tank sourced to order for farms, rainwater, livestock and fire reserve. Size, fittings and delivery quoted for USA and Canada.",
+    blurb: "Large vertical poly tank for rainwater, livestock, irrigation and fire reserve — about 20,800 liters in one tank.",
+    key: [["5,500", "US gal"], ["≈20,800", "liters"], ["≈102\"", "wide"]],
+    about: `A **5,500-gallon vertical water tank** is one of the most popular large poly sizes in North America: big enough for a real reserve, and typically built about **102 inches (8.5 ft) in diameter**, which is the standard legal width for a load on US highways. That makes it far easier to deliver than larger tanks.
+
+Typical uses: rainwater harvesting from a barn or shop roof, livestock and irrigation reserve, a rural fire-protection supply, construction and dust-control water, and backup water for a home or cabin on a well.
+
+**Weight and base:** water weighs about 8.34 lb per US gallon, so a full 5,500-gallon tank holds roughly 45,900 lb of water. Set it on a level, compacted gravel or concrete pad a little wider than the tank, never on loose fill or a slope.
+
+Tell us the use (potable or non-potable), the color you prefer (black or dark green limit algae), the fittings you need and your ZIP or postal code. See our [5,500 vs 10,000 gallon tank guide](/guides/5500-10000-gallon-water-tank-guide) and [how to choose a water storage tank](/guides/choosing-a-water-storage-tank).`,
+    specs: [["Capacity", "5,500 US gal (≈20,800 L)"], ["Type", "Vertical, flat bottom"], ["Material", "UV-stabilized polyethylene, rotationally molded"], ["Typical size", "≈102 in diameter × 160–166 in tall (varies by maker)"], ["Typical fittings", "Threaded vented top manway, 2 in bottom outlet — confirmed in quote"], ["Weight of water", "≈45,900 lb when full"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "10000-gallon-water-tank", name: "10,000-Gallon Vertical Poly Water Tank", cat: "water-tanks", cond: "Sourced to order", sourced: true, added: "2026-12-18", art: "vtank", color: "#495057", tag: "Bulk storage",
+    seoTitle: "10,000 Gallon Water Tank — Vertical Poly Storage Tank",
+    seoDesc: "10,000 gallon vertical poly water tank sourced to order for fire reserve, farms, rainwater and job sites. Size, fittings and delivery quoted for USA and Canada.",
+    blurb: "Very large vertical poly tank — about 37,850 liters — for fire reserve, farm, rainwater and site water storage.",
+    key: [["10,000", "US gal"], ["≈37,850", "liters"], ["≈140\"", "wide"]],
+    about: `A **10,000-gallon vertical water tank** is the biggest single poly tank most buyers put on a farm, ranch, rural home or job site. It's often chosen for a **fire-protection reserve**, large rainwater systems, livestock water and irrigation, or as construction and process water storage.
+
+Not to be confused with our [10,000-liter tank](/item/10000-liter-water-tank), which holds about 2,640 gallons — this one holds almost four times as much.
+
+**Size and delivery:** typical 10,000-gallon poly tanks are about **140 inches (11.7 ft) across** and around 160 inches tall. That is wider than a standard legal load, so the tank moves as an over-dimensional shipment and the route and drop-off need planning — your quote includes delivery to your ZIP or postal code and tells you what access the truck needs.
+
+**Weight and base:** a full tank holds roughly 83,400 lb of water (8.34 lb per gallon). It needs a level, compacted pad or concrete slab larger than the tank. In windy areas, anchor it or keep some water in it.
+
+Tell us the use (potable, fire reserve, irrigation), color, fittings and your location. Compare sizes in our [5,500 vs 10,000 gallon tank guide](/guides/5500-10000-gallon-water-tank-guide) and read the [rural fire water tank guide](/guides/fire-protection-water-tank-rural).`,
+    specs: [["Capacity", "10,000 US gal (≈37,850 L)"], ["Type", "Vertical, flat bottom"], ["Material", "UV-stabilized polyethylene, rotationally molded"], ["Typical size", "≈140 in diameter × ≈160 in tall (varies by maker)"], ["Typical fittings", "Threaded vented top manway, 2 in bottom outlet — confirmed in quote"], ["Weight of water", "≈83,400 lb when full"], ["Shipping", "Over-dimensional load — access confirmed in quote"], ["Condition", "New — sourced to order"]],
   }),
   I({
     slug: "rotomolded-water-collection-tank", name: "Rotomolded Water Collection Tank", cat: "water-tanks", cond: "New", img: ["t-rotomolded"], tag: "Rainwater",

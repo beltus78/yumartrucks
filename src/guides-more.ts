@@ -786,4 +786,80 @@ We can't promise a particular truck is available — the market moves fast — b
 Kenworth, T880 and PACCAR are trademarks of their owners; Yumar Trucks is an independent seller, not a Kenworth dealer.
 `,
   },
+  {
+    slug: "5500-10000-gallon-water-tank-guide",
+    title: "5,500 vs 10,000 Gallon Water Tanks: Sizes & Buying Guide",
+    description: "5,500 gallon vs 10,000 gallon water tanks: typical dimensions, weight when full, pad, delivery, fittings, potable ratings and how to pick the right size.",
+    published: "2026-12-18", img: "t-10000-yard",
+    body: `
+When a farm, ranch, rural home or job site outgrows a couple of small tanks, the next question is usually: **one 5,500 gallon water tank, one 10,000 gallon tank, or several smaller ones?** The answer depends on how much water you really need, how the tank will reach your site, and what it will sit on. This guide walks through each point so you can ask for the right tank the first time.
+
+One quick note on units, because it trips up a lot of buyers: tanks sold in liters look bigger than they are. Our [10,000-liter tank](/item/10000-liter-water-tank) holds about **2,640 US gallons** — a 10,000-gallon tank holds almost four times as much. One US gallon is about 3.785 liters.
+
+## Typical sizes at a glance
+Dimensions vary by manufacturer and model, but vertical poly tanks in these sizes usually fall close to the figures below.
+
+| | 5,500 gallon tank | 10,000 gallon tank |
+|---|---|---|
+| Capacity in liters | ≈20,800 L | ≈37,850 L |
+| Typical diameter | ≈102 in (8.5 ft) | ≈140 in (11.7 ft) |
+| Typical height | ≈160–166 in | ≈160 in |
+| Water weight when full | ≈45,900 lb | ≈83,400 lb |
+| Delivery | Usually within legal load width | Over-dimensional load |
+| Common uses | Rainwater, livestock, irrigation, home backup | Fire reserve, large rainwater systems, farm and site supply |
+
+The water-weight figures use 8.34 lb per US gallon. The tank itself adds its own empty weight on top of that.
+
+## Why 5,500 gallons is such a popular size
+Many 5,500-gallon vertical tanks are built about **102 inches in diameter** — the standard maximum width for a load on US highways. That's not a coincidence: it lets the tank travel on a regular truck or trailer without wide-load permits in most situations, which keeps delivery simpler. Taller tanks in the same width mean a lot of capacity on a small footprint, which helps on tight yards and next to barns and shops.
+
+A 5,500-gallon tank suits:
+- **Rainwater harvesting** from a barn, shop or house roof. Using the common rule of 0.623 gallons per square foot of roof per inch of rain, a 2,000 sq ft roof collects about 1,250 gallons per inch — so roughly 4.5 inches of rain fills the tank, before losses. See [rainwater tank sizing](/guides/rainwater-harvesting-tank-sizing).
+- **Livestock reserve** where water is hauled or the well is slow — work out daily use × days of reserve with our [livestock water tank sizing guide](/guides/livestock-water-tank-sizing).
+- **Home or cabin backup** on a well, and construction or dust-control water.
+
+## When a 10,000 gallon tank makes sense
+A 10,000-gallon tank is the step up when you need a large single reserve, most often for **fire protection** on rural property, large rainwater systems, irrigation buffers or site and process water. One big tank means one pad, one set of fittings and one level to check.
+
+The trade-off is size. At roughly 140 inches across, it is **wider than a standard legal load**, so it ships as an over-dimensional load. The route, the truck and the drop-off spot need planning, and the site needs a clear, firm path wide enough for the tank. If your local fire department has a water-supply requirement, ask them for the volume and connection type before you order — read our [rural fire protection water tank guide](/guides/fire-protection-water-tank-rural) for the questions to ask.
+
+## One big tank or two smaller ones?
+Two 5,500-gallon tanks give you 11,000 gallons — slightly more than one 10,000-gallon tank — and they have real advantages:
+- **Easier delivery** on tight roads and gates.
+- **Redundancy** — if one tank needs cleaning or a fitting repair, you still have water.
+- **Flexible placement** — one by the barn, one by the house, or side by side.
+
+Joined with a pipe between the bottom outlets, they fill and drain together. The downsides: two pads (or one larger pad), more fittings and a little more plumbing. A single 10,000-gallon tank wins when space for a wide footprint is available and you want the simplest setup, or when a fire department asks for a single connection point.
+
+## The pad: don't skip it
+A full tank puts roughly **800 lb on every square foot** of its base — about the same for both sizes, because the bigger tank also has a bigger footprint. That load is why the base matters more than the tank:
+- **Level** within the manufacturer's tolerance — a tank on a slope stresses its walls.
+- **Compacted** crushed stone or a concrete slab, a little larger than the tank's diameter.
+- **No sharp rocks**, roots or loose fill under the floor.
+- In windy areas, **anchor the tank** or keep water in it; an empty large poly tank can move in a strong wind.
+
+## Fittings and options to ask for
+- **Manway:** a threaded, vented manway on top for access and cleaning.
+- **Outlet:** a bottom outlet (often 2 inches) — ask for a larger one if you need high flow for fire or irrigation pumps.
+- **Overflow and inlet:** needed for rainwater systems; add a first-flush diverter on the gutter side.
+- **Level gauge** so you can read the volume from the ground.
+- **Color:** black or dark green blocks more light and limits algae growth outdoors.
+- **Potable use:** if people will drink the water, ask for a tank and fittings certified for drinking water (NSF/ANSI 61 is the standard most buyers look for).
+- **Liquids other than water:** standard water tanks are rated for a specific gravity of about 1.0. Fertilizers and brines are heavier and need a heavier-wall tank — tell us exactly what you'll store. See our [chemical-resistant tank](/item/chemical-resistant-tank).
+
+## Hauling water instead of storing it?
+If you need to move water to cattle, crops or a job site, a storage tank isn't the right product. A [water transport (leg) tank](/item/water-transport-tank) is built for a pickup bed, trailer or flatbed, with baffles on larger sizes. Always size it against your vehicle's GVWR and axle ratings — 8.34 lb per gallon adds up fast.
+
+## How to get a quote
+We don't publish prices for these sizes because they depend on the maker, color, fittings and, above all, delivery to your site. Send us on the [quote form](/quote):
+- Capacity (5,500 or 10,000 gallons, or "help me size it").
+- Use: potable, fire reserve, rainwater, livestock or irrigation.
+- Color and fittings you need.
+- Your ZIP or postal code and a note on site access (gates, slopes, overhead lines).
+
+We reply with a written quote that names the tank, its dimensions and fittings, and the delivered price. Browse the [5,500-gallon vertical tank](/item/5500-gallon-water-tank), the [10,000-gallon vertical tank](/item/10000-gallon-water-tank) and all [water storage tanks](/inventory/water-tanks), or see [how to buy](/how-to-buy) for payment methods. We sell to buyers in the USA and Canada.
+
+[Request a water tank quote](/quote) — delivery quoted to your ZIP or postal code.
+`,
+  },
 ];

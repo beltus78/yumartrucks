@@ -146,6 +146,7 @@ export function category(slug: string): Page | null {
   const body = `${head(c.short, c.h1, c.intro, `<p class="ph-meta">${items.length} listed · ${esc(c.body)}</p>`)}
 <section class="sec"><div class="wrap">${crumbs([["/inventory", "Inventory"], [`/inventory/${slug}`, c.name]])}${filters(false)}
 <div class="grid g4" data-list>${items.map((i, n) => card(i, n < 4)).join("")}</div><p class="empty" data-empty hidden>Nothing matches. <a href="/quote#other">Ask us to source it →</a></p>
+${c.extra ? `<div class="prose" data-reveal>${md(c.extra)}</div>` : ""}
 ${slug === "trucks-equipment" ? `<div class="note" data-reveal><h3>Shop by truck brand</h3>${brandStrip()}</div><div class="note" data-reveal><h3>Machinery sourced on request</h3><p>${MACHINERY.map(esc).join(" · ")}</p><a class="btn btn-dark" href="/quote#other">Ask for a machine</a></div><p class="small muted">Truck listings show the build specification of each unit. Availability, current photos and condition are confirmed in your written quote. Vehicle drawings are illustrations.</p>` : ""}
 </div></section>
 ${guides.length ? `<section class="sec sec-steel"><div class="wrap"><div class="sec-h"><p class="eyebrow" data-hook>Read first</p><h2>Buying guides</h2></div><div class="grid g3">${guides.map(guideCard).join("")}</div></div></section>` : ""}
