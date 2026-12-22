@@ -92,7 +92,7 @@ function route(path: string, url: URL): Page | null {
 
 // ---------- sitemap ----------
 const CONTENT_UPDATED = "2026-12-09";
-const CATALOG_UPDATED = "2026-12-18"; // inventory, category and brand pages — bump when listings are added
+const CATALOG_UPDATED = "2026-12-22"; // inventory, category and brand pages — bump when listings are added
 function sitemap() {
   const u = (p: string, d = CONTENT_UPDATED) => [p, d] as [string, string];
   const pages: [string, string][] = [

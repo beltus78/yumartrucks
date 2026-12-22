@@ -424,13 +424,43 @@ Tell us the temperature you need and your power supply — reefers normally run 
   }),
   I({
     slug: "20ft-hazmat-storage-container", name: "20′ Hazmat Storage Container", cat: "shipping-containers", cond: "New", price: 3400, img: ["c-hazmat"], tag: "Chemical storage",
+    seoTitle: "20ft Hazmat Storage Container for Sale — $3,400",
+    seoDesc: "20 ft hazmat storage container for chemicals, fuels and paints: spill containment sump, vents, lockable doors. $3,400 USD, delivered in the USA and Canada.",
     blurb: "Steel storage unit for flammable and hazardous materials with spill containment and ventilation.",
     key: [["Spill", "sump"], ["Vented", "walls"], ["Lockable", "doors"]],
     about: `A **hazmat storage container** keeps fuels, solvents, paints and chemicals separate from your other stock. Typical features: a built-in spill containment sump under a grated floor, passive or powered ventilation, lockable doors and optional shelving.
 
+## Drum capacity and sump size
+How many 55-gallon drums fit depends on the layout: four drums sit on a standard 48 × 40 in pallet, and you need a clear aisle from the doors. Tell us your drum and pallet count and we confirm the layout. The sump should hold at least 10% of the total volume stored or the largest single container, whichever is greater (the US EPA rule for hazardous waste storage, 40 CFR 264.175) — see our [hazmat storage container guide](/guides/hazmat-chemical-storage-container-guide) for a worked example.
+
+Need a smaller or bigger unit? We also source [10 ft and 40 ft hazmat storage containers](/item/10ft-40ft-hazmat-storage-container).
+
 Storage rules depend on what you store and your local fire code — tell us the materials and quantities and we confirm the right build before you order.`,
     specs: [["Length", "20 ft"], ["Spill containment", "Integrated sump with grated floor"], ["Ventilation", "Vents; powered options on request"], ["Options", "Shelving, explosion-proof lighting, fire rating — on request"], ["Condition", "New"]],
     old: ["20%e2%80%b2-hazmat-storage-container", "hazmat-storage-container"],
+  }),
+  I({
+    slug: "10ft-40ft-hazmat-storage-container", name: "10′ & 40′ Hazmat Storage Containers", cat: "shipping-containers", cond: "Sourced to order", sourced: true, added: "2026-12-22", img: ["c-hazmat"], tag: "Chemical storage",
+    seoTitle: "Hazmat Storage Containers — 10 ft & 40 ft, Sourced to Order",
+    seoDesc: "10 ft and 40 ft hazardous material storage containers with spill sump, ventilation and a drum layout built to your needs. Price on request; USA and Canada.",
+    blurb: "Hazardous material storage in a compact 10 ft or a large 40 ft steel unit — spill sump, ventilation and layout built around your drums.",
+    key: [["10 or 40", "ft long"], ["Spill", "sump"], ["Vented", "steel"]],
+    about: `Our [20 ft hazmat storage container](/item/20ft-hazmat-storage-container) is the size most buyers pick, but some sites need less or more room. We source **hazmat storage containers in 10 ft and 40 ft lengths** for buyers in the USA and Canada (the photo shows our 20 ft unit).
+
+- **10 ft** — about 10' × 8' × 8'6" outside. For a few drums, pallets of paint, oil and fuel cans, or chemicals kept apart from your main storage on a small site, farm or shop.
+- **40 ft** — about 40' × 8' × 8'6" outside (9'6" on a high cube). For larger chemical inventories, or one unit split into separate rooms for incompatible materials.
+
+## How we size it
+Hazmat units are built in several configurations, so we quote the build that matches what you store rather than a fixed drum number. Tell us:
+- What you store (product names or classes) and the largest container — drum, tote or pail.
+- How many drums, pallets or totes, and whether you use a forklift or drum truck.
+- What your fire marshal, environmental agency or insurer requires: sump capacity, fire rating, ventilation, explosion-proof electrical, separation distances.
+
+A common sizing rule for the spill sump is 10% of the total volume stored or the largest container, whichever is greater — see the [hazmat storage container guide](/guides/hazmat-chemical-storage-container-guide) for drum math and a worked example.
+
+## Delivery
+Both sizes are delivered by truck to your ZIP or postal code; a 40 ft unit needs a longer straight run for the truck. Prepare a level base first — see [container site prep](/guides/shipping-container-foundation-site-prep).`,
+    specs: [["Lengths", "10 ft or 40 ft (standard container footprint)"], ["Outside width × height", "About 8 ft × 8 ft 6 in (40 ft high cube 9 ft 6 in)"], ["Spill containment", "Sump with grated floor, sized to your storage"], ["Drum capacity", "Depends on layout and racking — confirmed in your quote"], ["Ventilation", "Passive vents; powered exhaust on request"], ["Options", "Shelving, partitions, fire rating, explosion-proof lighting, insulation — on request"]],
   }),
   I({
     slug: "20ft-mobile-office-container-trailer", name: "20′ Mobile Office Container with Trailer", cat: "shipping-containers", cond: "New", price: 5600, img: ["c-office-trailer", "c-office-40"], tag: "Site office",

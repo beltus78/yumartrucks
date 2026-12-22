@@ -370,33 +370,76 @@ Offices are delivered like any container (see [site prep](/guides/shipping-conta
   },
   {
     slug: "hazmat-chemical-storage-container-guide",
-    title: "Hazmat Storage Containers: Chemical & Flammable Storage Guide",
-    description: "What to look for in a hazmat storage container: spill sumps, ventilation, shelving, segregation and the fire-code questions to ask your local authority.",
-    published: "2026-12-10", img: "c-hazmat",
+    title: "Hazmat Storage Containers: Sizes, Drum Capacity & Buying Guide",
+    description: "Hazmat storage container sizes (10, 20 and 40 ft), how many 55-gallon drums fit, how to size the spill sump, ventilation options and fire-code questions.",
+    published: "2026-12-10", updated: "2026-12-22", img: "c-hazmat",
     body: `
-Paints, fuels, solvents, pesticides, fertilizers, cleaning chemicals and lab supplies all need safer storage than a plain shed. A **hazmat storage container** is a steel unit built to hold them, with containment and ventilation features that a standard shipping container doesn't have.
+Paints, fuels, solvents, pesticides, fertilizers, cleaning chemicals and lab supplies need safer storage than a plain shed or a standard steel box. A **hazmat storage container** (also sold as a hazardous material storage container, chemical storage container or flammable storage building) is a steel unit built to hold them, with spill containment, ventilation and options that a standard shipping container doesn't have.
 
-## Key features
-- **Spill containment sump** — a sealed pan under a grated floor that holds leaks and spills. Ask for the sump capacity.
-- **Ventilation** — vents to prevent vapor build-up; some units add powered exhaust.
-- **Shelving and grating** — keeps drums and containers off the sump floor.
-- **Segregation** — partitions or separate units for incompatible chemicals (for example, oxidizers away from flammables).
-- **Signage and grounding** — placards and grounding points where required.
+This guide covers the questions buyers ask most: which size to choose, how many drums fit, how big the spill sump must be, and what to check with your fire marshal before you order.
 
-See our [20 ft hazmat storage container](/item/20ft-hazmat-storage-container).
+## Hazmat storage container sizes
+Container-based hazmat units follow the standard shipping container footprints, so they are easy to deliver on a tilt-bed or flatbed truck and set on a prepared pad.
 
-## Who uses them
-- Farms and co-ops storing pesticides and fertilizers.
-- Contractors and oilfield crews storing fuels, oils and solvents.
-- Plants, labs, schools and municipalities.
+| Size | Outside footprint (approx.) | Typical use |
+|---|---|---|
+| 10 ft | 10' × 8' × 8'6" | A few drums or pallets of paint, oil and fuel cans on a small site, farm or shop |
+| 20 ft | 20' × 8' × 8'6" | The most common size for contractors, co-ops, plants and municipal yards |
+| 40 ft | 40' × 8' × 8'6" (9'6" high cube) | Larger chemical inventories, or one unit split into segregated rooms |
+
+Smaller prefabricated **hazmat lockers** (built for a handful of drums) are another option when you only store a few containers. Inside dimensions of a hazmat container are smaller than a plain container because of the sump, grating and any insulation, so always check the usable floor area in your quote.
+
+Our listings: the [20 ft hazmat storage container](/item/20ft-hazmat-storage-container) and [10 ft and 40 ft hazmat storage containers](/item/10ft-40ft-hazmat-storage-container) sourced to order.
+
+## How many 55-gallon drums fit?
+Drum capacity is the number most buyers compare, but it depends on layout more than on the box itself. Work it out like this:
+
+- **Drum size.** A standard 55-gallon steel drum is roughly 23 in across and about 35 in tall.
+- **Pallets.** Four drums fit on a standard 48 × 40 in pallet. Count pallet positions along the walls, leaving an aisle so drums can be moved with a drum truck or forklift.
+- **Racking.** Drum racks or shelving add a second level, but only if the unit's height, floor rating and your handling equipment allow it. Many sites store drums one high.
+- **Aisle and door.** Keep a clear path from the door to every drum. Double doors at one end, or doors on the long side, make loading easier on bigger units.
+- **Smaller containers.** Paint cans, pails and jugs go on shelving above the sump instead of on pallets.
+
+Tell us your drum count, pallet count and how you handle them, and we confirm a layout and unit size that fits before you order — rather than relying on a headline drum number.
+
+## Sizing the spill containment sump
+The sump is the sealed pan under the grated floor that catches leaks and spills. Its capacity matters more than any other feature.
+
+For hazardous waste storage, the US EPA rule at 40 CFR 264.175 asks for containment that holds **10% of the total volume of the containers or the volume of the largest container, whichever is greater**. Many buyers use the same rule of thumb for product storage, but your requirement depends on what you store and your local rules.
+
+Example: 16 drums × 55 gallons = 880 gallons stored. 10% of that is 88 gallons, which is more than the largest single drum (55 gallons), so the sump should hold at least 88 gallons. If you store a 275-gallon tote, the sump must hold at least the tote's full volume.
+
+Oil storage can also fall under the EPA's SPCC rule (40 CFR 112) once your aboveground oil capacity passes the federal threshold. In Canada, check provincial environmental rules and the National Fire Code of Canada. Ask your regulator which rules apply to you.
+
+## Ventilation, fire rating and other options
+- **Ventilation** — passive vents prevent vapor build-up; powered exhaust fans are added for flammable liquids or where your fire marshal asks for them.
+- **Fire rating** — some units are built with fire-rated walls for storage close to buildings or property lines.
+- **Explosion relief and electrical** — explosion-relief panels, explosion-proof lighting and switches for flammable vapors.
+- **Grounding and bonding** — grounding points for dispensing flammable liquids.
+- **Segregation** — partitions or separate units keep incompatible chemicals apart (for example, oxidizers away from flammables, acids away from bases).
+- **Climate** — insulation and heating or cooling where products must not freeze or overheat.
+- **Security** — lockable doors and lock boxes, signage and placards where required.
+
+## Who uses hazmat storage containers
+- Farms and co-ops storing pesticides, herbicides and fertilizers.
+- Contractors, oilfield and pipeline crews storing fuels, oils, solvents and paints.
+- Manufacturing plants, labs, schools, utilities and municipal public works yards.
+- Fleet shops storing used oil, antifreeze, DEF and parts-washer solvent.
 
 ## Questions to ask your local authority
-Requirements for storing hazardous materials come from fire codes, environmental rules and your insurer, and they vary by place and by what you store. Before you buy, ask your fire marshal or environmental agency:
-- Which classes and quantities of material you plan to store, and what that requires.
+Requirements for storing hazardous materials come from fire codes (NFPA 30 and the International Fire Code are widely adopted in the US), environmental rules, OSHA and your insurer — and they vary by place and by what you store. Before you buy, ask your fire marshal or environmental agency:
+- Which classes and quantities you plan to store, and what that requires.
 - Required separation distances from buildings and property lines.
-- Whether a fire-rated unit, explosion-proof electrical or fire suppression is required.
+- Whether a fire-rated unit, powered ventilation, explosion-proof electrical or fire suppression is required.
+- Whether the unit needs a permit or inspection once it is placed.
 
-We can quote options to match the requirements you're given. For liquid bulk storage, see [chemical-resistant tanks](/item/chemical-resistant-tank). [Request a quote](/quote).
+Bring their answers to your quote and we match the build to them. This guide is general information, not legal or compliance advice.
+
+## Delivery and site prep
+A hazmat container is heavier than a plain box once racking and a steel sump are added, so set it on a level, compacted base with room for the delivery truck to back in. See our [container foundation and site prep guide](/guides/shipping-container-foundation-site-prep) and [delivery](/delivery) page. Delivery is quoted to your ZIP or postal code in the USA and Canada.
+
+## Bulk liquids instead of drums?
+If you store one liquid in volume rather than many drums, a [chemical-resistant storage tank](/item/chemical-resistant-tank) can be the better fit. Browse all [shipping containers](/inventory/shipping-containers), or [request a quote](/quote) with what you store, the quantities, your local requirements and your ZIP or postal code — we reply with the unit, options and delivered price.
 `,
   },
   {
