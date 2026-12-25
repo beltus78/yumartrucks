@@ -101,7 +101,7 @@ function sitemap() {
     ...CATS.map((c) => u(`/inventory/${c.slug}`, CATALOG_UPDATED)),
     ...ITEMS.map((i) => u(`/item/${i.slug}`, i.added)),
     u("/brands"),
-    ...BRANDS.map((b) => u(`/brands/${b.slug}`, b.inventory ? CATALOG_UPDATED : CONTENT_UPDATED)),
+    ...BRANDS.map((b) => u(`/brands/${b.slug}`, [b.inventory ? CATALOG_UPDATED : CONTENT_UPDATED, b.updated ?? ""].sort().at(-1)!)),
     u("/locations", LOC_UPDATED),
     ...COUNTRIES.map((c) => u(`/locations/${c.slug}`, LOC_UPDATED)),
     ...REGIONS.map((r) => u(`/locations/${r.slug}`, LOC_UPDATED)),

@@ -448,16 +448,18 @@ export function brand(slug: string): Page | null {
   const listed = b.inventory ? ITEMS.filter((i) => i.name.includes(b.inventory!)) : [];
   const others = BRANDS.filter((x) => x.slug !== slug);
   const qs: [string, string][] = [
+    ...(b.faq ?? []),
     [`Do you sell new or used ${b.short} trucks?`, `Both. We quote new and used ${b.short} trucks to your spec — model, year range, engine, transmission, axles and body — with current photos and the delivered price.`],
     [`Are you a ${b.short} dealer?`, `No. Yumar is an independent seller, not a franchised ${b.short} dealer. Manufacturer warranty coverage depends on the individual truck and is confirmed in your quote.`],
     [`Can you deliver a ${b.short} truck to Canada?`, `Yes. We deliver across the USA and Canada. Prices are in US dollars; import duties, GST/HST and provincial registration are stated in your quote where they apply.`],
   ];
-  const body = `<section class="ph ph-img"><img src="${img(b.img)}" alt="" width="1400" height="1000" class="kb on" fetchpriority="high"><span class="hero-shade"></span><div class="wrap"><p class="eyebrow" data-hook>Truck brands · ${esc(b.parent)}</p><h1 data-split>${esc(b.name)} trucks for sale</h1><p class="lead">${esc(b.tagline)}</p><div class="hero-b"><a class="btn btn-y" href="/quote?brand=${b.slug}#other">Request a ${esc(b.short)}</a><a class="btn btn-ghost" href="${waLink(`Hello Yumar, I'm looking for a ${b.short} truck: `)}">WhatsApp us</a></div></div>${HAZ}</section>
+  const body = `<section class="ph ph-img"><img src="${img(b.img)}" alt="" width="1400" height="1000" class="kb on" fetchpriority="high"><span class="hero-shade"></span><div class="wrap"><p class="eyebrow" data-hook>Truck brands · ${esc(b.parent)}</p><h1 data-split>${esc(b.h1 ?? `${b.name} trucks for sale`)}</h1><p class="lead">${esc(b.tagline)}</p><div class="hero-b"><a class="btn btn-y" href="/quote?brand=${b.slug}#other">Request a ${esc(b.short)}</a><a class="btn btn-ghost" href="${waLink(`Hello Yumar, I'm looking for a ${b.short} truck: `)}">WhatsApp us</a></div></div>${HAZ}</section>
 <section class="sec"><div class="wrap item-d">
 <div class="prose" data-reveal>${crumbs([["/brands", "Truck brands"], [`/brands/${slug}`, b.name]])}
 <h2>About ${esc(b.name)}</h2><p>${esc(b.intro)}</p>
 <h2>Popular ${esc(b.short)} models</h2>
 <div class="tbl"><table><thead><tr><th>Model</th><th>Type</th><th>Typical work</th></tr></thead><tbody>${b.models.map(([m, t, u]) => `<tr><td><strong>${esc(m)}</strong></td><td>${esc(t)}</td><td>${esc(u)}</td></tr>`).join("")}</tbody></table></div>
+${b.more ? md(b.more) : ""}
 <h2>Why buyers choose ${esc(b.short)}</h2><ul class="ticks">${b.known.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
 <h2>How we source a ${esc(b.short)} for you</h2>
 <ol><li>Send the model, year range, engine, transmission, axles, mileage limit and body you need.</li><li>We find matching units and send current photos, a walk-around video and the delivered price.</li><li>You approve the written quote and pay the invoice by bank wire / ACH, Zelle, Chime, Apple Pay or Cash App.</li><li>We arrange delivery to your yard anywhere in the USA or Canada.</li></ol>
@@ -472,8 +474,8 @@ ${listed.length ? `<section class="sec sec-steel"><div class="wrap"><div class="
 <section class="sec"><div class="wrap"><div class="sec-h"><h2>Other truck brands</h2></div><div class="grid g4 bgrid">${others.slice(0, 8).map(brandCard).join("")}</div></div></section>
 ${cta(`Need a ${b.short}?`, "Tell us the model and spec — we reply with available units, photos and the delivered price.")}`;
   return {
-    path: `/brands/${slug}`, title: `${b.name} Trucks for Sale — New & Used`,
-    description: `${b.name} trucks for sale: ${b.models.slice(0, 4).map((m) => m[0]).join(", ")} and more. New and used, sourced and delivered across the USA and Canada.`,
+    path: `/brands/${slug}`, title: b.seoTitle ?? `${b.name} Trucks for Sale — New & Used`,
+    description: b.seoDesc ?? `${b.name} trucks for sale: ${b.models.slice(0, 4).map((m) => m[0]).join(", ")} and more. New and used, sourced and delivered across the USA and Canada.`,
     image: ogImg(b.img), body,
     jsonLd: [{ "@context": "https://schema.org", "@type": "Brand", name: b.name, image: ogImg(b.img) }, faqLd(qs), crumbLd([["/brands", "Truck brands"], [`/brands/${slug}`, b.name]])],
     scriptData: { items: quoteData() },

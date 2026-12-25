@@ -9,6 +9,12 @@ export type Brand = {
   models: [string, string, string][]; // model, class/type, typical work
   known: string[]; // what the brand is known for
   inventory?: string; // prefix used to find matching listings by name
+  seoTitle?: string; // <title> override (≤ 65 chars)
+  seoDesc?: string; // meta description override (140–160 chars)
+  h1?: string; // H1 override (default "<name> trucks for sale")
+  more?: string; // extra sections (mini markdown, see content.ts md) shown after the models table
+  faq?: [string, string][]; // extra FAQ entries, shown before the shared ones
+  updated?: string; // YYYY-MM-DD, sitemap lastmod when the brand copy changes
 };
 
 const SA4 = "https://creativecommons.org/licenses/by-sa/4.0/";
@@ -79,6 +85,46 @@ export const BRANDS: Brand[] = [
     ],
     known: ["Detroit DD13/DD15 engines and DT12 automated transmissions", "Easy parts and service availability nationwide", "Huge used-truck market"],
     inventory: "Freightliner",
+    seoTitle: "Freightliner Trucks for Sale — Cascadia, M2 106, 114SD",
+    seoDesc: "Freightliner trucks for sale, new and used: Cascadia tractors, M2 106 box trucks, 108SD and 114SD dump and mixer chassis. Delivered across the USA and Canada.",
+    h1: "Freightliner trucks for sale — Cascadia, M2 106, 114SD",
+    updated: "2026-12-25",
+    more: `## Freightliner models we source on request
+Freightliner trucks are built by Daimler Truck North America, so you will also see them searched as "Daimler Freightliner trucks". We are an independent seller: we don't hold a franchise, we find the unit that matches your spec. The [Freightliner Cascadia](/item/freightliner-cascadia) has its own listing; every other model below is sourced on request through the [quote form](/quote?brand=freightliner#other), with current photos and a delivered price before you commit.
+
+| Model | Cabs (BBC) | Engines (by build) | Typical bodies and work |
+|---|---|---|---|
+| Cascadia | Day cab; 48, 60 and 72 in sleepers | Detroit DD13 / DD15; Cummins X15 | Highway and regional tractors, drayage |
+| M2 106 Plus | Day 106 in, extended 132 in, crew 154 in | Cummins B6.7 or L9 (200–360 hp) | Box, flatbed, stake, tow, utility, refuse, light dump |
+| 108SD Plus | Day 108 in, extended 134 in, crew 156 in | Cummins B6.7 or L9 (220–380 hp) | Dump, plow, crane, utility, municipal |
+| 114SD Plus | Day 114 in, extended 140 in, crew 162 in | Detroit DD13; Cummins X12 or L9 (260–525 hp) | Mixer, dump, roll-off, heavy haul |
+
+Cab and engine figures are from Freightliner's current model specifications; older used trucks may have different engines (for example earlier Detroit or Cummins families). Every unit we quote comes with its own build sheet, so you see the exact engine, transmission, axle ratings and wheelbase of the truck you are buying.
+
+### Freightliner Cascadia: day cab or sleeper
+The Cascadia is the fleet tractor most buyers ask about. Day cabs suit local and regional runs where the driver is home each night; the 48, 60 and 72 in sleepers are for over-the-road work. Most late-model units pair a Detroit DD13 or DD15 with the Detroit DT12 automated transmission. Not sure which cab you need? Read our [day cab vs sleeper guide](/guides/day-cab-vs-sleeper-truck).
+
+### Freightliner M2 106: the medium-duty workhorse
+The M2 106 Plus is rated from Class 6 to Class 8 (up to 66,000 lb GVWR, depending on build), with Allison automatic or Eaton manual transmissions. The most requested build is a 26 ft box truck under 26,001 lb GVWR, which a driver without a CDL can operate in the US — see our [26 ft box truck listing](/item/26ft-box-truck) and the [box truck buying guide](/guides/box-truck-buying-guide). Tell us the body length, door type, liftgate and GVWR you need.
+
+### Freightliner 108SD and 114SD: severe-duty chassis
+The SD trucks are Freightliner's vocational range. The 108SD Plus is the lighter one (up to 69,000 lb GVWR, depending on build) and is common as a single-axle dump, plow or crane truck. The 114SD Plus is the heavy one: Detroit DD13 power with the DT12-V automated transmission or Allison and Eaton options, tandem drives up to 58,000 lb, a tridem drive option and a front axle that can be set forward or set back to suit bridge-law weight on your route. It is the usual Freightliner for a concrete mixer, tandem or tri-axle dump, or a heavy-haul tractor. Our [dump truck chassis buying guide](/guides/dump-truck-chassis-buying-guide) explains which axle layout and ratings fit your loads.
+
+## What to check on a used Freightliner
+We send condition photos and a walk-around video for every unit we quote. Before you approve one, ask for (or let us check):
+
+- **Engine records** — oil analysis if available, overhead adjustment, and any aftertreatment (DPF, SCR, EGR) repairs with dates.
+- **Transmission** — on DT12 trucks, a clean shift log and no stored fault codes; on manual trucks, clutch condition.
+- **Frame and suspension** — cracks or welds near spring hangers and crossmembers, especially on dump and mixer chassis.
+- **PTO and hydraulics** on vocational trucks — hoist, pump and lines.
+- **Tires and brakes** — tread depth on steer and drive positions; see our guide to [steer, drive and trailer tire positions](/guides/steer-drive-trailer-tire-positions).
+- **Paperwork** — title, maintenance history and the emission label matching the engine.
+
+Our full [used semi truck inspection checklist](/guides/used-semi-truck-inspection-checklist) covers each step. Buying for Canada? Read [importing a truck from the USA to Canada](/guides/import-truck-from-usa-to-canada) before you sign.`,
+    faq: [
+      ["Which Freightliner trucks can you get?", "We source the Cascadia (day cab and sleeper), M2 106 and M2 112, 108SD and 114SD, new or used. Send the model, year range, engine, transmission, axles and body you need, and we quote available units with photos and the delivered price."],
+      ["Do you have Freightliner trucks on your lot?", "Freightliner trucks are sourced to order: we find a unit that matches your spec instead of selling only what is parked on a lot. Availability, condition photos and the delivered price are confirmed in your written quote."],
+    ],
   },
   {
     slug: "international", name: "International Trucks", short: "International", parent: "Traton Group", base: "Lisle, Illinois",
