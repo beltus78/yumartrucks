@@ -6,7 +6,12 @@ export function md(src: string) {
   const inline = (s: string) =>
     esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, t, h) => `<a href="${h}">${t}</a>`);
   const out: string[] = [];
-  for (const block of src.trim().split(/\n\s*\n/)) {
+  // A table may start or end without a blank line (e.g. right under a heading): split table runs into their own blocks.
+  const norm = src.trim().split("\n").map((l, i, a) => {
+    const isT = (s?: string) => !!s && s.trim().startsWith("|");
+    return isT(l) !== isT(a[i - 1]) && i > 0 && a[i - 1]!.trim() ? `\n${l}` : l;
+  }).join("\n");
+  for (const block of norm.split(/\n\s*\n/)) {
     const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
     if (lines.length && lines.every((l) => l.startsWith("|"))) {
       const rows = lines.filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map((l) => l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
