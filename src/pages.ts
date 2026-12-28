@@ -143,7 +143,7 @@ export function category(slug: string): Page | null {
   const items = inCat(slug);
   const others = CATS.filter((x) => x.slug !== slug);
   const guides = GUIDES.filter((g) => g.body.includes(`/inventory/${slug}`)).slice(0, 3);
-  const body = `${head(c.short, c.h1, c.intro, `<p class="ph-meta">${items.length} listed · ${esc(c.body)}</p>`)}
+  const body = `${head(c.short, c.h1, c.intro, `<p class="ph-meta">${items.length} listed · ${esc(c.body)}</p><div class="hero-b"><a class="btn btn-y" href="/quote?cat=${slug}">Request a quote</a><a class="btn btn-ghost" href="${waLink(`Hello Yumar, I'd like a quote for ${c.name.toLowerCase()}: `)}">WhatsApp us</a></div>`)}
 <section class="sec"><div class="wrap">${crumbs([["/inventory", "Inventory"], [`/inventory/${slug}`, c.name]])}${filters(false)}
 <div class="grid g4" data-list>${items.map((i, n) => card(i, n < 4)).join("")}</div><p class="empty" data-empty hidden>Nothing matches. <a href="/quote#other">Ask us to source it →</a></p>
 ${c.extra ? `<div class="prose" data-reveal>${md(c.extra)}</div>` : ""}
@@ -153,7 +153,7 @@ ${guides.length ? `<section class="sec sec-steel"><div class="wrap"><div class="
 <section class="sec"><div class="wrap"><div class="sec-h"><h2>More from Yumar</h2></div><div class="tiles t3">${others.map((o) => `<a class="tile" href="/inventory/${o.slug}" data-reveal><img src="${img(o.img)}" alt="" width="600" height="420" loading="lazy"><span class="tile-t"><b>${esc(o.name)}</b><small>${inCat(o.slug).length} listed</small></span><i class="tile-a" aria-hidden="true">→</i></a>`).join("")}</div></div></section>
 ${cta()}`;
   return {
-    path: `/inventory/${slug}`, title: c.title, description: `${c.intro}`.slice(0, 160),
+    path: `/inventory/${slug}`, title: c.title, bar: { quote: `/quote?cat=${slug}`, wa: `Hello Yumar, I'd like a quote for ${c.name.toLowerCase()}: ` }, description: `${c.intro}`.slice(0, 160),
     image: ogImg(c.img), body, jsonLd: [listLd(items, c.name), crumbLd([["/inventory", "Inventory"], [`/inventory/${slug}`, c.name]])], scriptData: { items: quoteData() },
   };
 }
@@ -194,7 +194,7 @@ ${gallery}
 <p class="lead">${esc(i.blurb)}</p>
 <ul class="kstrip">${i.key.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
 <div class="buy"><label class="qty"><span>Qty</span><button type="button" data-q="-1" aria-label="Less">−</button><input type="number" min="1" max="500" value="1" data-qty aria-label="Quantity"><button type="button" data-q="1" aria-label="More">+</button></label>
-<button class="btn btn-y add" type="button" data-add="${slug}" data-withqty>Add to quote list</button></div>
+<button class="btn btn-y add" type="button" data-add="${slug}" data-withqty>Add to quote list</button><a class="btn btn-dark" href="/quote?item=${slug}">Request a quote</a></div>
 <p class="buy-alt"><a href="/quote" class="link">Go to quote list →</a>${brand ? (() => { const bb = BRANDS.find((x) => x.short === brand || x.name.startsWith(brand)); return bb ? ` <a class="link" href="/brands/${bb.slug}">More ${esc(bb.short)} trucks →</a>` : ""; })() : ""} <a class="link" href="${waLink(`Hello Yumar, I'm interested in: ${i.name} (${abs(`/item/${slug}`)})`)}">Ask on WhatsApp →</a></p>
 <ul class="ticks small"><li>Written quote with delivery to your ZIP / postal code</li><li>Current photos${isTruck ? " and video" : ""} before you pay</li><li>Pay by wire / ACH, Zelle, Chime, Apple Pay or Cash App</li></ul>
 </div></div></div></section>
@@ -207,7 +207,7 @@ ${i.sourced ? `<p class="small muted">Typical model specifications — the exact
 ${related.length ? `<section class="sec sec-steel"><div class="wrap"><div class="sec-h row"><h2>More ${esc(c.name.toLowerCase())}</h2><a class="link" href="/inventory/${c.slug}">See all →</a></div><div class="grid g4">${related.map((r) => card(r)).join("")}</div></div></section>` : ""}
 ${cta(`Want the ${i.name}?`, "Add it to your list and request a quote — we reply with photos, availability and the delivered price.")}`;
   return {
-    path: `/item/${slug}`, ogType: "product",
+    path: `/item/${slug}`, ogType: "product", bar: { quote: `/quote?item=${slug}`, wa: `Hello Yumar, I'm interested in: ${i.name} (${abs(`/item/${slug}`)})` },
     title: i.seoTitle ?? `${i.name}${i.price ? ` — ${money(i.price)}` : ""}`,
     description: i.seoDesc ?? `${i.name}: ${i.blurb} ${i.price ? `${money(i.price)} USD.` : "Price on request."} Delivery across the USA and Canada.`,
     image: i.img ? ogImg(i.img[0]!) : undefined, body,
@@ -224,29 +224,31 @@ export function quote(): Page {
 <section class="sec"><div class="wrap quote-g">
 <div class="qbox" data-reveal><h2>Your quote list</h2><div class="qlist" data-qlist><p class="muted" data-qempty>Your list is empty. <a href="/inventory">Browse inventory</a> and press <b>+ Quote</b>, or describe what you need in the form.</p></div><p class="qtotal" data-qtotal hidden></p><p class="small muted">Listed prices in USD, before delivery and taxes. Your quote confirms the total.</p></div>
 <form class="form" data-quote novalidate>
-<fieldset><legend>Contact</legend>
-<div class="row2"><label>Full name *<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label></div>
-<div class="row2"><label>Email *<input type="email" name="email" required autocomplete="email"></label><label>Phone / WhatsApp *<input type="tel" name="phone" required autocomplete="tel"></label></div>
+<fieldset><legend>Your details</legend>
+<label>Full name *<input name="name" required autocomplete="name"></label>
+<p class="small muted form-note">Email or phone / WhatsApp * — one is enough.</p>
+<div class="row2"><label>Email<input type="email" name="email" autocomplete="email" data-reach></label><label>Phone / WhatsApp<input type="tel" name="phone" autocomplete="tel" data-reach></label></div>
+<label>Deliver to — state / province *<select name="region" required><option value="">Choose…</option><optgroup label="United States">${US_STATES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("")}</optgroup><optgroup label="Canada">${CA_PROVINCES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("")}</optgroup></select></label>
 </fieldset>
-<fieldset><legend>Delivery</legend>
-<div class="row3"><label>State / province *<select name="region" required><option value="">Choose…</option><optgroup label="United States">${US_STATES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("")}</optgroup><optgroup label="Canada">${CA_PROVINCES.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("")}</optgroup></select></label>
-<label>City *<input name="city" required autocomplete="address-level2"></label><label>ZIP / postal code *<input name="zip" required autocomplete="postal-code"></label></div>
+<fieldset><legend>What you need</legend>
+<label id="other">Item, size, quantity or question *<small class="muted"> (not needed if your quote list has items)</small><textarea name="other" rows="3" placeholder="e.g. 2 × 40ft high cube, 8 × 11R22.5 drive tires, a 20-ton excavator…"></textarea></label>
 </fieldset>
-<fieldset><legend>About your order</legend>
-<div class="row3"><label>You are<select name="buyer">${opt(BUYER)}</select></label><label>Timing<select name="timing">${opt(TIMING)}</select></label><label>Preferred payment<select name="payment">${PAY.map((p) => `<option value="${p}">${PAY_LABEL[p]}</option>`).join("")}</select></label></div>
-<label id="other">Anything else to quote? (sizes, machines, quantities)<textarea name="other" rows="3" placeholder="e.g. 2 × 40ft high cube, 8 × 11R22.5 drive tires, a 20-ton excavator…"></textarea></label>
+<details class="opt"><summary>Optional details <span class="muted">(company, city, ZIP, timing, payment, message)</span></summary>
+<div class="row2"><label>Company<input name="company" autocomplete="organization"></label><label>City<input name="city" autocomplete="address-level2"></label></div>
+<div class="row2"><label>ZIP / postal code<input name="zip" autocomplete="postal-code"></label><label>You are<select name="buyer">${opt(BUYER)}</select></label></div>
+<div class="row2"><label>Timing<select name="timing">${opt(TIMING)}</select></label><label>Preferred payment<select name="payment">${PAY.map((p) => `<option value="${p}">${PAY_LABEL[p]}</option>`).join("")}</select></label></div>
 <label>Message<textarea name="message" rows="3"></textarea></label>
+</details>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-</fieldset>
 <p class="err" data-err hidden role="alert"></p>
 <button class="btn btn-y" type="submit">Send quote request</button>
 <p class="small muted">By sending you agree to our <a href="/privacy">privacy notice</a>. We only use your details to answer you.</p>
 </form></div></section>`;
-  return { path: "/quote", title: "Request a Quote", description: "Request a written quote for trucks, shipping containers, water tanks or truck tires with delivery to your ZIP or postal code in the USA or Canada.", body, scriptData: { items: quoteData(), brands: Object.fromEntries(BRANDS.map((b) => [b.slug, b.short])) } };
+  return { path: "/quote", title: "Request a Quote", description: "Request a written quote for trucks, shipping containers, water tanks or truck tires with delivery to your ZIP or postal code in the USA or Canada.", body, scriptData: { items: quoteData(), brands: Object.fromEntries(BRANDS.map((b) => [b.slug, b.short])), cats: Object.fromEntries(CATS.map((c) => [c.slug, c.name])) } };
 }
 
 export function thanks(n: string): Page {
-  const body = `${head("Thank you", "Your request is in.", `Reference <b>${esc(n || "—")}</b>. We'll email your written quote within ${PROMISES.replyHours}. A copy of your request is on its way to your inbox.`, `<div class="hero-b"><a class="btn btn-y" href="/inventory">Keep browsing</a><a class="btn btn-ghost" href="${waLink(`Hello Yumar, about my quote request ${n}`)}">WhatsApp us</a></div>`)}
+  const body = `${head("Thank you", "Your request is in.", `Reference <b>${esc(n || "—")}</b>. We'll send your written quote within ${PROMISES.replyHours}. If you gave an email, a copy of your request is on its way to your inbox.`, `<div class="hero-b"><a class="btn btn-y" href="/inventory">Keep browsing</a><a class="btn btn-ghost" href="${waLink(`Hello Yumar, about my quote request ${n}`)}">WhatsApp us</a></div>`)}
 <section class="sec"><div class="wrap narrow prose"><h2>What happens next</h2><ol><li>We check availability and delivery to your location.</li><li>You get a written quote with photos by email from ${SITE.email}.</li><li>If you accept, we email the invoice. Only pay to details in that invoice.</li></ol></div></section>`;
   return { path: "/thanks", title: "Quote request received", description: "Thank you — your quote request has been received.", body, noindex: true };
 }

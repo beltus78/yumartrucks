@@ -7,6 +7,8 @@ export const esc = (v: unknown) =>
 export type Page = {
   path: string; title: string; description: string; body: string;
   image?: string; jsonLd?: object[]; noindex?: boolean; ogType?: string; rawTitle?: boolean; scriptData?: Record<string, unknown>;
+  /** Mobile sticky CTA bar: quote link (prefilled item/category) and WhatsApp text. */
+  bar?: { quote: string; wa: string };
 };
 export type Verify = { google?: string; bing?: string };
 let VERIFY: Verify = {};
@@ -138,6 +140,7 @@ export function layout(pg: Page) {
   if (d.length > 160) d = d.slice(0, 159).replace(/\s+\S*$/, "") + "…";
   const image = pg.image ?? `${SITE.url}/og-default.jpg`;
   const nav: [string, string][] = [["/inventory", "Inventory"], ["/brands", "Brands"], ...CATS.map((c) => [`/inventory/${c.slug}`, c.short] as [string, string]), ["/guides", "Guides"], ["/contact", "Contact"]];
+  const showBar = !["/quote", "/thanks", "/contact"].includes(pg.path);
   const active = (p: string) => pg.path === p || (p !== "/inventory" && pg.path.startsWith(p + "/"));
   return `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script async src="https://www.googletagmanager.com/gtag/js?id=G-JNV9S5D7CZ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JNV9S5D7CZ');</script>
 <title>${esc(title)}</title><meta name="description" content="${esc(d)}">
@@ -147,9 +150,9 @@ ${pg.noindex ? `<meta name="robots" content="noindex,follow">` : `<link rel="can
 ${VERIFY.google ? `<meta name="google-site-verification" content="${esc(VERIFY.google)}">` : ""}${VERIFY.bing ? `<meta name="msvalidate.01" content="${esc(VERIFY.bing)}">` : ""}
 <script>document.documentElement.classList.add("js")</script><meta name="theme-color" content="#16181B"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/styles.css?v=3">
 ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("")}
-</head><body>
+</head><body${showBar ? ' class="has-mbar"' : ""}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="util"><div class="wrap util-in"><span>Trucks · Containers · Tanks · Tires — delivered across the USA &amp; Canada</span>
 <span class="util-r"><a href="tel:${tel(SITE.phone)}">${esc(SITE.phone)}</a><a href="mailto:${SITE.email}">${SITE.email}</a></span></div></div>
@@ -171,6 +174,7 @@ ${[orgLd(), ...(pg.jsonLd ?? [])].map((j) => `<script type="application/ld+json"
 <p class="small ft-copy">© ${new Date().getUTCFullYear()} ${esc(SITE.company)} · ${esc(addressLine())}</p></div></footer>
 <a class="wa" href="${waLink()}" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 3.9 3.5 1.5.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4Z"/></svg></a>
 ${pg.scriptData ? `<script>window.__D=${JSON.stringify(pg.scriptData).replace(/</g, "\\u003c")};</script>` : ""}
-<script src="/app.js?v=4" defer></script><script src="/motion.js?v=1" defer></script>
+${showBar ? `<nav class="mbar" aria-label="Quick contact"><a class="btn btn-y" href="${esc(pg.bar?.quote ?? "/quote")}">Request a quote</a><a class="btn mbar-wa" href="${waLink(pg.bar?.wa ?? "Hello Yumar, I'd like a quote for: ")}">WhatsApp</a></nav>` : ""}
+<script src="/app.js?v=5" defer></script><script src="/motion.js?v=1" defer></script>
 </body></html>`;
 }

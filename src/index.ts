@@ -151,9 +151,15 @@ async function quoteReq(req: Request, env: Env) {
     const d = (await req.json()) as Record<string, unknown>;
     if (d["website"]) return json({ ok: true, requestNumber: "YT-OK" });
     const c = v();
+    // Only name, one way to reach the buyer (email or phone / WhatsApp), state/province and what they need are required.
+    // Columns that are NOT NULL in the schema (email, phone, city, zip) store "" when left blank.
+    if (!(typeof d["name"] === "string" && d["name"].trim())) c.fail("Please enter your name.");
+    const rawEmail = typeof d["email"] === "string" ? d["email"].trim() : "";
+    const rawPhone = typeof d["phone"] === "string" ? d["phone"].trim() : "";
+    if (!rawEmail && !rawPhone) c.fail("Please add your email or phone / WhatsApp number so we can send your quote.");
     const r = {
-      name: c.str(d["name"], 120), company: c.str(d["company"], 160, false) || null, email: c.email(d["email"]), phone: c.str(d["phone"], 40),
-      region: c.str(d["region"], 2).toUpperCase(), city: c.str(d["city"], 120), zip: c.str(d["zip"], 12),
+      name: c.str(d["name"], 120), company: c.str(d["company"], 160, false) || null, email: rawEmail ? c.email(rawEmail) : "", phone: c.str(d["phone"], 40, false),
+      region: c.str(d["region"], 2, false).toUpperCase(), city: c.str(d["city"], 120, false), zip: c.str(d["zip"], 12, false),
       buyer: one(d["buyer"], BUYER, "Other"), timing: one(d["timing"], TIMING, "As soon as possible"), payment: one(d["payment"], PAY, "wire") as PayMethod,
       other: c.str(d["other"], 3000, false) || null, message: c.str(d["message"], 2000, false) || null,
     };
@@ -164,19 +170,19 @@ async function quoteReq(req: Request, env: Env) {
       if (!t || !(qty >= 1 && qty <= 500)) return null;
       return { slug: t.slug, name: t.name, price: t.price ?? null, qty };
     }).filter((x): x is NonNullable<typeof x> => !!x).slice(0, 60);
-    if (!items.length && !r.other) c.fail("Please add at least one item to your list, or describe what you need.");
+    if (!items.length && !r.other && !r.message) c.fail("Please tell us what you need — add an item to your list or describe it in the box.");
 
     const n = `YT-${ymd()}-${rnd()}`;
     await env.DB.prepare(`INSERT INTO quote_requests (id, request_number, name, company, email, phone, region, city, zip, buyer, timing, payment, items, other, message) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
       .bind(crypto.randomUUID(), n, r.name, r.company, r.email, r.phone, r.region, r.city, r.zip, r.buyer, r.timing, r.payment, JSON.stringify(items), r.other, r.message).run();
 
-    const where = `${r.city}, ${r.region} ${r.zip}${isCanada(r.region) ? ", Canada" : ", USA"}`;
+    const where = `${[r.city, `${r.region} ${r.zip}`.trim()].filter(Boolean).join(", ")}${isCanada(r.region) ? ", Canada" : ", USA"}`;
     const table = items.length ? `<table cellpadding="8" style="border-collapse:collapse;font-size:14px;width:100%">${items.map((i) => `<tr style="border-bottom:1px solid #DEE2E6"><td>${esc(i.name)}</td><td align="right">× <b>${i.qty}</b></td><td align="right">${i.price ? money(i.price) + " ea." : "on request"}</td></tr>`).join("")}</table>` : "";
     await Promise.all([
       sendEmail(env, env.SALES_EMAIL, `Quote request ${n} — ${r.name}${r.company ? ` (${r.company})` : ""} — ${where}`,
         mail("New quote request", fields([["Request", n], ["Name", r.name], ["Company", r.company], ["Email", r.email], ["Phone / WhatsApp", r.phone], ["Deliver to", where], ["Buyer type", r.buyer], ["Timing", r.timing], ["Preferred payment", PAY_LABEL[r.payment]], ["Other items", r.other], ["Message", r.message]]) + table +
-          `<p style="margin-top:16px">Next step: reply with the written quote (unit, condition, photos, delivered price, taxes/fees, payment terms, validity). Reference: ${n}.</p>`), r.email),
-      sendEmail(env, r.email, `We received your quote request ${n} — ${SITE.fullName}`,
+          `<p style="margin-top:16px">Next step: ${r.email ? "reply with" : "contact the buyer by phone / WhatsApp (no email given) and send"} the written quote (unit, condition, photos, delivered price, taxes/fees, payment terms, validity). Reference: ${n}.</p>`), r.email || undefined),
+      r.email && sendEmail(env, r.email, `We received your quote request ${n} — ${SITE.fullName}`,
         mail("Thank you — your quote request is in", `<p>Hello ${esc(r.name.split(" ")[0])},</p><p>Thank you for your quote request <b>${n}</b>.</p>${table}${r.other ? `<p><b>Also requested:</b> ${esc(r.other)}</p>` : ""}
 <p><b>Deliver to:</b> ${esc(where)}</p><p>Within ${PROMISES.replyHours} we'll email your written quote with current photos, availability and the delivered price. Nothing is charged until you accept it.</p>
 <p style="font-size:13px">Only pay to payment details in an invoice sent from ${SITE.email}. We never ask for card numbers, passwords or one-time codes.</p><p>Questions? Reply to this email or WhatsApp ${SITE.whatsapp}.</p>`), env.SALES_EMAIL),

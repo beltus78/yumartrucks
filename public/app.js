@@ -139,17 +139,31 @@
   function valid(form) {
     var bad = $$("[required]", form).filter(function (el) { return !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)); });
     $$("[required]", form).forEach(function (el) { el.classList.toggle("bad", bad.indexOf(el) >= 0); });
-    if (bad.length) { var err = $("[data-err]", form); err.textContent = "Please fill in the highlighted fields."; err.hidden = false; bad[0].focus(); return false; }
+    if (bad.length) { var err = $("[data-err]", form); err.textContent = "Please fill in the highlighted fields" + (bad.some(function (x) { return x.type === "email" && x.value.trim(); }) ? " (check the email address)." : "."); err.hidden = false; bad[0].focus(); return false; }
     return true;
   }
 
   var qf = $("[data-quote]");
-  if (qf) { var bs = new URLSearchParams(location.search).get("brand"), BR = D.brands || {}; if (bs && BR[bs] && !qf.elements.other.value) qf.elements.other.value = "I'm looking for a " + BR[bs] + " truck — model: , year range: , engine: , axles: , body: "; }
+  if (qf) {
+    var qp = new URLSearchParams(location.search), bs = qp.get("brand"), BR = D.brands || {}, it = qp.get("item"), cs = qp.get("cat"), CT = D.cats || {};
+    if (bs && BR[bs] && !qf.elements.other.value) qf.elements.other.value = "I'm looking for a " + BR[bs] + " truck — model: , year range: , engine: , axles: , body: ";
+    // Prefill from "Request a quote" buttons: ?item=<slug> puts the item on the list, ?cat=<slug> starts the description.
+    if (it && ITEMS[it]) { var oi = read(); if (!oi[it]) { oi[it] = 1; try { localStorage.setItem(KEY, JSON.stringify(oi)); } catch (x) {} count(false); renderList(); } }
+    if (cs && CT[cs] && !qf.elements.other.value) qf.elements.other.value = "I'm interested in " + CT[cs].toLowerCase() + ": ";
+  }
   if (qf) qf.addEventListener("submit", function (e) {
-    e.preventDefault(); if (!valid(qf)) return;
+    e.preventDefault();
+    var er = $("[data-err]", qf), reach = $$("[data-reach]", qf), em = qf.elements.email;
+    var okReach = reach.some(function (el) { return el.value.trim(); }), badEmail = em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+    if (!valid(qf)) return;
+    reach.forEach(function (el) { el.classList.toggle("bad", !okReach); }); em.classList.toggle("bad", !!badEmail);
+    if (!okReach) { er.textContent = "Please add your email or phone / WhatsApp number so we can send your quote."; er.hidden = false; reach[0].focus(); return; }
+    if (badEmail) { er.textContent = "Please check your email address (or leave it empty and use phone / WhatsApp)."; er.hidden = false; em.focus(); return; }
     var d = formData(qf); d.items = read();
-    if (!Object.keys(d.items).length && !(d.other || "").trim()) { var er = $("[data-err]", qf); er.textContent = "Please add at least one item to your list, or describe what you need."; er.hidden = false; return; }
-    post(qf, "/api/quote", d, function (j) { try { localStorage.removeItem(KEY); } catch (x) {} location.href = "/thanks?n=" + encodeURIComponent(j.requestNumber || ""); });
+    if (!Object.keys(d.items).length && !(d.other || "").trim() && !(d.message || "").trim()) { er.textContent = "Please tell us what you need — add an item to your list or describe it in the box."; er.hidden = false; qf.elements.other.classList.add("bad"); qf.elements.other.focus(); return; }
+    qf.elements.other.classList.remove("bad");
+    // Short pause before leaving the page so the GA4 lead event can be sent.
+    post(qf, "/api/quote", d, function (j) { try { localStorage.removeItem(KEY); } catch (x) {} setTimeout(function () { location.href = "/thanks?n=" + encodeURIComponent(j.requestNumber || ""); }, 400); });
   });
 
   var cf = $("[data-contact]");

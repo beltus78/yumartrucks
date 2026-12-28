@@ -361,3 +361,17 @@ p{margin:0 0 1em}
 .credit{font-size:.75rem;color:var(--mut);padding:8px 10px}.credit a{color:inherit}
 aside .btn{margin-top:14px}
 .bcard .cc{position:absolute;top:8px;left:8px;font:400 .65rem Archivo,sans-serif;font-style:normal;background:rgba(22,24,27,.6);color:#DEE2E6;padding:3px 6px;border-radius:2px}
+/* Mobile sticky CTA bar (quote + WhatsApp) */
+.mbar{display:none}
+.form-note{margin:0 0 8px}
+.form details.opt{border:2px solid var(--line);border-radius:var(--r);padding:0 14px;margin:0 0 20px}
+.form details.opt summary{cursor:pointer;font-weight:700;padding:14px 0;list-style-position:inside}
+.form details.opt[open]{padding-bottom:4px}
+@media (max-width:700px){
+  .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:61;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--ink);box-shadow:0 -8px 20px -10px rgba(0,0,0,.5)}
+  .mbar .btn{flex:1;justify-content:center;padding:13px 10px;font-size:.9rem}
+  .mbar-wa{background:#25D366;color:#fff}
+  .has-mbar{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .has-mbar .wa{display:none}
+  .has-mbar .toast{bottom:84px}
+}
