@@ -1,6 +1,7 @@
 // Inventory. Slugs are permanent URLs (/inventory/<cat>, /item/<slug>) — never rename one;
 // add a redirect in src/redirects.ts if one must change.
 // Prices are the owner's. Never invent a price: leave `price` out and the item shows "Price on request".
+// The 17 listings added 2026-12-30 have prices the owner asked for, set from US market prices (sources in seo/log.md).
 // Truck listings never carry a dealer name, VIN or stock number (owner's rule, Dec 9, 2026).
 
 export const img = (name: string) => `/img/${name}.webp`;
@@ -11,8 +12,8 @@ export const CATS: Cat[] = [
     slug: "trucks-equipment", line: "Kenworth trucks, dump chassis & trailers", name: "Trucks & heavy equipment", short: "Trucks", img: "x-dump-truck", unit: "unit",
     title: "Commercial Trucks & Heavy Equipment for Sale — USA & Canada",
     h1: "Trucks & heavy equipment",
-    intro: "Class 6–8 Kenworth day cabs, dump trucks, box trucks, custom sleepers and drop-deck trailers — plus excavators, loaders and dozers sourced on request.",
-    body: "Units on our lot are listed with their real build: engine, horsepower, transmission, axle ratings, wheelbase and tires. Sourced-to-order listings (Peterbilt, Mack, Freightliner, Western Star, International and machinery) show the model's typical specs. Pick a truck, send a quote request, and we confirm availability, condition photos and delivery to your yard in the US or Canada before you pay anything.",
+    intro: "Class 6–8 Kenworth day cabs, dump trucks, box trucks, custom sleepers and trailers — plus track loaders, mini excavators, dump trailers and dozers sourced to order.",
+    body: "Units on our lot are listed with their real build: engine, horsepower, transmission, axle ratings, wheelbase and tires. Sourced-to-order listings (Peterbilt, Mack, Freightliner, Western Star, International, machinery and some trailers) show the model's typical specs. Pick a truck, send a quote request, and we confirm availability, condition photos and delivery to your yard in the US or Canada before you pay anything.",
   },
   {
     slug: "shipping-containers", line: "10–40 ft, reefers, offices & hazmat", name: "Shipping containers", short: "Containers", img: "c-40ft-blue", unit: "container",
@@ -25,7 +26,7 @@ export const CATS: Cat[] = [
     slug: "water-tanks", line: "Poly, fiberglass & stainless tanks", name: "Water tanks", short: "Tanks", img: "t-10000-yard", unit: "tank",
     title: "Water Storage Tanks — Poly, Fiberglass & Stainless Steel",
     h1: "Water storage tanks",
-    intro: "Vertical poly water tanks from 2,640 to 10,000 gallons, transport water tanks for trucks and trailers, plus fiberglass, chemical and stainless tanks.",
+    intro: "Vertical poly water tanks from 500 to 10,000 gallons, transport water tanks for trucks and trailers, plus fiberglass, chemical and stainless tanks.",
     body: "Tanks for rainwater collection, irrigation, livestock, fire reserve, construction water and process water. Tell us the capacity, the liquid you're storing and where the tank will sit — we confirm the right material and fittings before you order.",
     extra: `
 ## Water tank sizes in gallons
@@ -33,30 +34,38 @@ Most US and Canadian buyers think in US gallons, while some tanks are sold in li
 
 | Tank | US gallons | Liters | Typical size |
 |---|---|---|---|
+| [500-gallon vertical water tank](/item/500-gallon-water-tank) | 500 | ≈1,890 | About 48 in wide × 73 in tall |
+| [1,000-gallon vertical water tank](/item/1000-gallon-water-tank) | 1,000 | ≈3,790 | About 64 in wide × 80 in tall |
+| [1,500-gallon vertical water tank](/item/1500-gallon-water-tank) | 1,500 | ≈5,680 | About 93 in wide × 60 in tall |
+| [2,500-gallon vertical water tank](/item/2500-gallon-water-tank) | 2,500 | ≈9,460 | About 95 in wide × 90 in tall |
 | [10,000-liter vertical water tank](/item/10000-liter-water-tank) | ≈2,640 | 10,000 | Vertical poly, top manway, bottom outlet |
+| [3,000-gallon vertical water tank](/item/3000-gallon-water-tank) | 3,000 | ≈11,360 | About 95 in wide × 109 in tall |
+| [5,000-gallon vertical water tank](/item/5000-gallon-water-tank) | 5,000 | ≈18,930 | About 102 in wide × 152–158 in tall |
 | [5,500-gallon vertical water tank](/item/5500-gallon-water-tank) | 5,500 | ≈20,800 | About 102 in wide × 160–166 in tall |
 | [10,000-gallon vertical water tank](/item/10000-gallon-water-tank) | 10,000 | ≈37,850 | About 140 in wide × 160 in tall |
+| [525-gallon leg tank](/item/525-gallon-water-transport-tank) | 525 | ≈1,990 | About 71 in long × 49 in wide |
+| [1,025-gallon leg tank](/item/1025-gallon-water-transport-tank) | 1,025 | ≈3,880 | About 139 in long × 49 in wide |
 | [Water transport (leg) tank](/item/water-transport-tank) | Sized to your truck or trailer | — | Horizontal, baffled on larger sizes |
 | [Rotomolded collection tank](/item/rotomolded-water-collection-tank) | Range of sizes | — | One-piece poly |
 
 Exact dimensions vary by manufacturer, so your quote confirms the tank, its fittings and delivery. Water weighs about 8.34 lb per gallon — a full 5,500-gallon tank weighs over 45,000 lb, so it needs a level, compacted pad larger than the tank.
 
 ## Transport water tanks for trucks and trailers
-Hauling water to livestock, crops, job sites or dust control? A [water transport tank](/item/water-transport-tank) (leg tank) sits on a pickup bed, trailer or flatbed. Size it against your vehicle's GVWR and axle ratings first.
+Hauling water to livestock, crops, job sites or dust control? A [water transport tank](/item/water-transport-tank) (leg tank) sits on a pickup bed, trailer or flatbed. The common sizes are [525 gallons](/item/525-gallon-water-transport-tank) and [1,025 gallons](/item/1025-gallon-water-transport-tank). Size it against your vehicle's GVWR and axle ratings first.
 
 Read our [5,500 and 10,000 gallon tank guide](/guides/5500-10000-gallon-water-tank-guide) or [request a quote](/quote) with the capacity, use and your ZIP or postal code.`,
   },
   {
-    slug: "truck-tires", line: "11R22.5 · 295/75 · 295/80 · 315/80", name: "Truck tires", short: "Tires", img: "x-truck-tires-stacked", unit: "tire",
-    title: "Commercial Truck Tires — 11R22.5, 295/75R22.5, 295/80R22.5, 315/80R22.5",
+    slug: "truck-tires", line: "11R22.5 · 295/75 · 11R24.5 · 19.5", name: "Truck tires", short: "Tires", img: "x-truck-tires-stacked", unit: "tire",
+    title: "Commercial Truck Tires — 11R22.5, 295/75R22.5, 11R24.5, 19.5",
     h1: "Commercial truck tires",
-    intro: "Steer, drive and trailer radial tires in the 22.5-inch sizes fleets run most — by the set, the pallet or the trailer load.",
+    intro: "Steer, drive and trailer radial tires in the 22.5, 24.5 and 19.5-inch sizes fleets run most — by the set, the pallet or the trailer load.",
     body: "Tell us the size, axle position, load range and quantity. We quote new DOT-marked tires for US and Canadian roads, by the set or in bulk for fleets and tire shops.",
   },
 ];
 export const CAT_BY = new Map(CATS.map((c) => [c.slug, c]));
 
-export type Art = "daycab" | "dump" | "box" | "sleeper" | "trailer" | "lowboy" | "tank" | "excavator" | "dozer" | "backhoe" | "skidsteer" | "loader" | "vtank";
+export type Art = "daycab" | "dump" | "box" | "sleeper" | "trailer" | "lowboy" | "tank" | "excavator" | "dozer" | "backhoe" | "skidsteer" | "loader" | "vtank" | "trackloader" | "dumptrailer" | "dryvan";
 export type Item = {
   slug: string; name: string; cat: string; cond: string;
   price?: number; // USD — leave out when the owner hasn't set one
@@ -69,10 +78,11 @@ export type Item = {
   specs: [string, string][];
   old?: string[]; // old WordPress product slugs that redirect here
   // Sourced-to-order listings (no specific unit on the lot): specs are typical/model-level, never a unit's year,
-  // mileage, VIN or price. Shown as "Sourced to order"; quote only.
+  // mileage or VIN. Quote only. A price only when the owner asked for one, always with a `priceNote`.
   sourced?: boolean;
   seoTitle?: string; // ≤ 65 chars; defaults to the name (+ price)
   seoDesc?: string; // 140–160 chars; defaults to name + blurb
+  priceNote?: string; // what the price covers — shown under it
   added?: string; // YYYY-MM-DD, sitemap lastmod for listings added after launch
 };
 
@@ -343,6 +353,91 @@ We source new and used loaders by make and model. Tell us the job and material, 
     specs: [["Type", "Mid-size wheel loader"], ["Popular models", "Caterpillar 950, John Deere 644, Komatsu WA380, Volvo L120"], ["Options", "General purpose or rock bucket, forks, coupler, ride control, scales"], ["Uses", "Aggregate, asphalt, farms, snow, site work"], ["Condition", "New or used — hours confirmed in your quote"]],
   }),
 
+  I({
+    slug: "kubota-svl75-3-compact-track-loader", name: "Kubota SVL75-3 Compact Track Loader", cat: "trucks-equipment", cond: "New", price: 77900, sourced: true, added: "2026-12-30", art: "trackloader", color: "#F26A21", tag: "US top seller",
+    seoTitle: "Kubota SVL75-3 Compact Track Loader for Sale — $77,900",
+    seoDesc: "New Kubota SVL75-3 compact track loader with enclosed cab, sourced to order at $77,900. 71.6 hp, 2,490 lb rated capacity. Quote with delivery, USA and Canada.",
+    priceNote: "Price for a new unit in the standard enclosed-cab build described here, before delivery and taxes. Used units and other options are quoted separately.",
+    blurb: "The best-selling new compact track loader model in the US — 71.6 hp, enclosed cab, sourced to order.",
+    key: [["71.6", "hp gross"], ["2,490", "lb ROC"], ["9,420", "lb max weight"]],
+    about: `The **Kubota SVL75-3** is the compact track loader American contractors finance most often. It suits grading, trenching, land clearing and loading on soft or muddy ground where a wheeled machine sinks or leaves ruts.
+
+It makes **71.6 hp gross**, has a **2,490 lb rated operating capacity** and lifts to a hinge pin height of about 122.7 inches. Choose standard 12.6-inch tracks or wide 15.8-inch tracks.
+
+Tell us the track width, hydraulic flow, coupler and attachments you need. If you'd rather have wheels, see the [Bobcat skid steer](/item/bobcat-skid-steer-loader); for the closest Caterpillar model, see the [Cat 255](/item/cat-255-compact-track-loader). Before you compare units, read our [used excavator, loader and dozer checklist](/guides/used-construction-equipment-inspection-checklist).`,
+    specs: [["Make / model", "Kubota SVL75-3"], ["Type", "Compact track loader"], ["Gross power", "71.6 hp"], ["Rated operating capacity", "2,490 lb"], ["Tipping load", "7,112 lb"], ["Operating weight", "9,190–9,420 lb by configuration"], ["Hinge pin height", "122.7 in"], ["Track width", "12.6 in standard or 15.8 in wide"], ["Cab", "Enclosed, heat and A/C"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "cat-255-compact-track-loader", name: "Cat 255 Compact Track Loader", cat: "trucks-equipment", cond: "New", price: 79500, sourced: true, added: "2026-12-30", art: "trackloader", color: "#F2B705", tag: "US top seller",
+    seoTitle: "Cat 255 Compact Track Loader for Sale — $79,500",
+    seoDesc: "New Caterpillar 255 compact track loader with enclosed cab, sourced to order at $79,500. 74.3 hp, 2,499 lb rated capacity. Delivery quoted, USA and Canada.",
+    priceNote: "Price for a new unit in the standard enclosed-cab build described here, before delivery and taxes. Used units and other options are quoted separately.",
+    blurb: "Caterpillar's best-selling compact track loader — 74.3 hp with an enclosed cab, sourced to order.",
+    key: [["74.3", "hp gross"], ["2,499", "lb ROC"], ["124 in", "pin height"]],
+    about: `The **Cat 255** is Caterpillar's best-selling compact track loader in the US and the second best-selling model overall. It makes **74.3 hp gross**, has a **2,499 lb rated operating capacity** at 35% of tipping load and lifts to a 124-inch bucket pin height.
+
+It's a good fit for landscapers, site contractors and farms that need one machine for buckets, forks, augers and brush cutters.
+
+Tell us the hydraulic flow, coupler, track type and attachments you need. Compare it with the [Kubota SVL75-3](/item/kubota-svl75-3-compact-track-loader). Before you compare units, read our [used excavator, loader and dozer checklist](/guides/used-construction-equipment-inspection-checklist).`,
+    specs: [["Make / model", "Caterpillar 255"], ["Type", "Compact track loader"], ["Gross power", "74.3 hp"], ["Rated operating capacity", "2,499 lb (35% of tipping load)"], ["Operating weight", "9,628 lb"], ["Bucket pin height", "124 in"], ["Cab", "Enclosed, heat and A/C"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "kubota-kx040-5-mini-excavator", name: "Kubota KX040-5 Mini Excavator", cat: "trucks-equipment", cond: "New", price: 79900, sourced: true, added: "2026-12-30", art: "excavator", color: "#F26A21", tag: "US top seller",
+    seoTitle: "Kubota KX040-5 Mini Excavator for Sale — $79,900",
+    seoDesc: "New Kubota KX040-5 mini excavator with enclosed cab, sourced to order at $79,900. 40.3 hp and 11 ft 2 in dig depth. Delivery quoted, USA and Canada.",
+    priceNote: "Price for a new unit in the standard enclosed-cab build described here, before delivery and taxes. Used units and other options are quoted separately.",
+    blurb: "The best-selling new mini excavator model in the US — 4-ton class with an 11 ft 2 in dig depth.",
+    key: [["40.3", "hp gross"], ["11 ft 2 in", "dig depth"], ["4-ton", "class"]],
+    about: `The **Kubota KX040-5** is the mini excavator model US buyers finance most. The 4-ton class is popular for utility trenches, footings, drainage and landscaping because it digs deep enough for most residential work and stays narrow enough for tight sites.
+
+It makes **40.3 hp gross** and digs to about **11 ft 2 in**. Weight runs from about 9,182 to 10,417 lb depending on tracks, blade and cab.
+
+Tell us rubber or steel tracks, straight or angle blade, thumb, coupler and bucket sizes. Need more reach? See the [Cat 305 CR](/item/cat-305-cr-mini-excavator). For bigger digs, see the [CAT 320](/item/cat-320-excavator). Before you compare units, read our [used excavator, loader and dozer checklist](/guides/used-construction-equipment-inspection-checklist).`,
+    specs: [["Make / model", "Kubota KX040-5"], ["Class", "4-ton mini excavator"], ["Gross power", "40.3 hp"], ["Max digging depth", "≈11 ft 2 in"], ["Operating weight", "≈9,182–10,417 lb by configuration"], ["Width", "5 ft 6.9 in to 5 ft 10.9 in"], ["Tracks", "Rubber or steel"], ["Cab", "Enclosed"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "cat-305-cr-mini-excavator", name: "Cat 305 CR Mini Excavator", cat: "trucks-equipment", cond: "New", price: 86900, sourced: true, added: "2026-12-30", art: "excavator", color: "#F2B705", tag: "US top seller",
+    seoTitle: "Cat 305 CR Mini Excavator for Sale — $86,900",
+    seoDesc: "New Caterpillar 305 CR mini excavator with enclosed cab, sourced to order at $86,900. 45 hp net, dig depth to 12 ft. Delivery quoted, USA and Canada.",
+    priceNote: "Price for a new unit in the standard enclosed-cab build described here, before delivery and taxes. Used units and other options are quoted separately.",
+    blurb: "Caterpillar's best-selling mini excavator — compact-radius 5-ton class machine with up to 12 ft dig depth.",
+    key: [["45", "hp net"], ["Up to 12 ft", "dig depth"], ["5-ton", "class"]],
+    about: `The **Cat 305 CR** is Caterpillar's best-selling mini excavator in the US and the second best-selling model overall. The compact-radius tail swings close to the tracks, which helps beside walls, fences and traffic.
+
+It makes **45 hp net** and digs to about **11 ft 2 in** with the standard stick or **12 ft** with the long stick. The heaviest cab build weighs about 12,688 lb.
+
+Tell us the stick length, thumb, coupler, bucket sizes and blade you need. For a lighter machine, see the [Kubota KX040-5](/item/kubota-kx040-5-mini-excavator). Before you compare units, read our [used excavator, loader and dozer checklist](/guides/used-construction-equipment-inspection-checklist).`,
+    specs: [["Make / model", "Caterpillar 305 CR"], ["Class", "5-ton compact-radius mini excavator"], ["Net power", "45 hp"], ["Max digging depth", "134.6 in standard stick, 144.5 in long stick"], ["Operating weight", "Up to 12,688 lb with cab"], ["Cab", "Enclosed"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "7x14-dump-trailer-14k", name: "7x14 Dump Trailer — 14,000 lb GVWR", cat: "trucks-equipment", cond: "New", price: 9795, sourced: true, added: "2026-12-30", art: "dumptrailer", color: "#343A40", tag: "US top seller",
+    seoTitle: "7x14 Dump Trailer for Sale — 14K GVWR, $9,795",
+    seoDesc: "New 7x14 dump trailer with 14,000 lb GVWR, tandem 7,000 lb axles and 24 in sides, sourced to order at $9,795. Delivery quoted across the USA and Canada.",
+    priceNote: "Price for a new trailer with 24 in sides, before delivery and taxes. Taller sides, tarps and hoist upgrades are quoted separately.",
+    blurb: "The most popular dump trailer size — 7 × 14 ft bumper pull with tandem 7,000 lb axles.",
+    key: [["7 × 14", "ft bed"], ["14,000", "lb GVWR"], ["Tandem", "7K axles"]],
+    about: `A **7x14 dump trailer** rated at **14,000 lb GVWR** is the size most contractors, landscapers and roofers start with. It hauls gravel, soil, debris and small machines, and dumps the load itself, so you don't need a dump truck for smaller jobs.
+
+Payload is the GVWR minus the empty trailer, so a trailer that weighs about 3,800 lb empty carries roughly 10,200 lb. Your tow vehicle's rating matters as much as the trailer's.
+
+Tell us the side height, hoist type, gate, ramps and tarp you need. Moving more per trip? See the [Kenworth T480 dump chassis](/item/2026-kenworth-t480-dump-chassis).`,
+    specs: [["Bed size", "7 × 14 ft"], ["GVWR", "14,000 lb"], ["Axles", "Tandem 7,000 lb, electric brakes"], ["Hitch", "Bumper pull"], ["Sides", "24 in standard; taller sides quoted"], ["Hoist", "Hydraulic; type confirmed in your quote"], ["Typical empty weight", "≈3,800 lb, varies by maker"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "53ft-dry-van-trailer", name: "53 ft Dry Van Trailer", cat: "trucks-equipment", cond: "New", price: 44900, sourced: true, added: "2026-12-30", art: "dryvan", color: "#F8F9FA", tag: "Most common trailer",
+    seoTitle: "53 ft Dry Van Trailer for Sale — $44,900",
+    seoDesc: "New 53 ft dry van trailer with swing doors, sourced to order at $44,900. Fits 26 pallets single stacked. Delivery quoted across the USA and Canada.",
+    priceNote: "Price for a new dry freight van with swing doors, before delivery, registration and taxes. Premium makes and used trailers are quoted separately.",
+    blurb: "The most common semi-trailer on US roads — new 53 ft dry van with swing doors, sourced to order.",
+    key: [["53 ft", "length"], ["26", "pallets"], ["Swing", "doors"]],
+    about: `The **53 ft dry van** is the most common semi-trailer in the US. It carries boxed and palletized freight out of the weather, and works for owner-operators, fleets and warehouse storage.
+
+A typical unit has about 52 ft 6 in of inside length, takes **26 standard pallets** single stacked and weighs about 15,000 lb empty, which leaves a payload of up to about 44,000 lb depending on the tractor.
+
+Tell us the make, model year, suspension, door type, liner and floor rating you want. Pair it with a [Freightliner Cascadia](/item/freightliner-cascadia) or [Kenworth T680](/item/kenworth-t680-sleeper), and see our [tire positions guide](/guides/steer-drive-trailer-tire-positions).`,
+    specs: [["Length", "53 ft"], ["Inside length", "≈52 ft 6 in"], ["Inside width", "≈99–101 in"], ["Inside height", "≈108–110 in"], ["Pallets", "26 single stacked"], ["Typical empty weight", "≈15,000 lb"], ["Doors", "Swing; roll-up quoted"], ["Condition", "New — sourced to order"]],
+  }),
+
   // ---------------- shipping containers ----------------
   I({
     slug: "10ft-storage-container", name: "10ft Storage Container", cat: "shipping-containers", cond: "New or used", price: 1860, img: ["c-10ft"], tag: "Compact",
@@ -588,8 +683,133 @@ Tell us the use (potable, fire reserve, irrigation), color, fittings and your lo
     key: [["Leg", "tank"], ["Baffles", "available"], ["8.34", "lb per gal"]],
     about: `A **water transport tank** (often called a **leg tank**) is a horizontal poly tank with molded legs that sits on a pickup bed, trailer or flatbed. Farms, ranches, landscapers, contractors and dust-control crews use them to haul water to livestock, crops, job sites and remote cabins.
 
-Size it against your truck or trailer first: water weighs about **8.34 lb per US gallon**, so a full tank adds a lot to your GVWR and axle loads. Larger tanks should have **baffles** to cut sloshing and keep the truck stable when braking and turning, and tanks must be strapped down. Tell us the capacity, the vehicle it goes on, potable or non-potable use and the outlet size you need. See our [water storage tank guide](/guides/choosing-a-water-storage-tank) and [livestock water sizing](/guides/livestock-water-tank-sizing).`,
+Size it against your truck or trailer first: water weighs about **8.34 lb per US gallon**, so a full tank adds a lot to your GVWR and axle loads. Larger tanks should have **baffles** to cut sloshing and keep the truck stable when braking and turning, and tanks must be strapped down. Tell us the capacity, the vehicle it goes on, potable or non-potable use and the outlet size you need. Two common sizes have set prices: the [525-gallon](/item/525-gallon-water-transport-tank) and [1,025-gallon](/item/1025-gallon-water-transport-tank) leg tanks. See our [water storage tank guide](/guides/choosing-a-water-storage-tank) and [livestock water sizing](/guides/livestock-water-tank-sizing).`,
     specs: [["Type", "Horizontal poly leg / transport tank"], ["Material", "UV-stabilized polyethylene"], ["Mounting", "Pickup bed, trailer or flatbed — strapped down"], ["Baffles", "Recommended on larger tanks"], ["Weight of water", "≈8.34 lb per US gallon"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
+  }),
+
+  I({
+    slug: "500-gallon-water-tank", name: "500-Gallon Vertical Poly Water Tank", cat: "water-tanks", cond: "New", price: 1050, sourced: true, added: "2026-12-30", art: "vtank", color: "#495057", tag: "US top seller",
+    seoTitle: "500 Gallon Water Tank for Sale — $1,050",
+    seoDesc: "New 500 gallon vertical poly water tank for homes, cabins, gardens and livestock, sourced to order at $1,050. Delivery quoted to your ZIP or postal code, USA and Canada.",
+    priceNote: "Price for the tank only, before delivery and taxes. Extra fittings are quoted separately.",
+    blurb: "500-gallon vertical poly tank for homes, cabins, gardens and small livestock needs.",
+    key: [["500", "US gal"], ["≈1,890", "liters"], ["48 in", "diameter"]],
+    about: `A **500-gallon vertical water tank** is a frequent choice for homes, cabins, gardens and small livestock needs, and one of the best-selling poly tank sizes.
+
+A tank this size is typically about **48 in diameter × 73 in tall**. Exact dimensions vary by maker, so your quote confirms them before you prepare the base.
+
+**Weight and base:** water weighs about 8.34 lb per US gallon, so this tank holds roughly 4,200 lb of water when full. Set it on a level, compacted gravel or concrete pad that supports the whole bottom.
+
+Tell us the use (potable or non-potable), color, fittings and your ZIP or postal code. Our guide on [how to choose a water storage tank](/guides/choosing-a-water-storage-tank) helps you size it.`,
+    specs: [["Capacity", "500 US gal (≈1,890 L)"], ["Type", "Vertical, flat bottom"], ["Material", "UV-stabilized polyethylene"], ["Typical size", "≈48 in diameter × 73 in tall (varies by maker)"], ["Weight of water", "≈4,200 lb when full"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "1000-gallon-water-tank", name: "1,000-Gallon Vertical Poly Water Tank", cat: "water-tanks", cond: "New", price: 1600, sourced: true, added: "2026-12-30", art: "vtank", color: "#343A40", tag: "US top seller",
+    seoTitle: "1,000 Gallon Water Tank for Sale — $1,600",
+    seoDesc: "New 1,000 gallon vertical poly water tank for homes, wells, irrigation and livestock, sourced to order at $1,600. Delivery quoted to your ZIP or postal code, USA and Canada.",
+    priceNote: "Price for the tank only, before delivery and taxes. Extra fittings are quoted separately.",
+    blurb: "1,000-gallon vertical poly tank for homes, wells, irrigation and livestock.",
+    key: [["1,000", "US gal"], ["≈3,790", "liters"], ["64 in", "diameter"]],
+    about: `A **1,000-gallon vertical water tank** is one of the best-selling poly tank sizes: enough for a household backup, a well buffer or a small irrigation system without a large footprint.
+
+A tank this size is typically about **64 in diameter × 80 in tall**. Exact dimensions vary by maker, so your quote confirms them before you prepare the base.
+
+**Weight and base:** water weighs about 8.34 lb per US gallon, so this tank holds roughly 8,300 lb of water when full. Set it on a level, compacted gravel or concrete pad that supports the whole bottom.
+
+Tell us the use (potable or non-potable), color, fittings and your ZIP or postal code. Our guide on [how to choose a water storage tank](/guides/choosing-a-water-storage-tank) helps you size it.`,
+    specs: [["Capacity", "1,000 US gal (≈3,790 L)"], ["Type", "Vertical, flat bottom"], ["Material", "UV-stabilized polyethylene"], ["Typical size", "≈64 in diameter × 80 in tall (varies by maker)"], ["Weight of water", "≈8,300 lb when full"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "1500-gallon-water-tank", name: "1,500-Gallon Vertical Poly Water Tank", cat: "water-tanks", cond: "New", price: 1850, sourced: true, added: "2026-12-30", art: "vtank", color: "#495057", tag: "Popular",
+    seoTitle: "1,500 Gallon Water Tank for Sale — $1,850",
+    seoDesc: "New 1,500 gallon vertical poly water tank for rainwater, wells and farm use, sourced to order at $1,850. Delivery quoted to your ZIP or postal code, USA and Canada.",
+    priceNote: "Price for the tank only, before delivery and taxes. Extra fittings are quoted separately.",
+    blurb: "1,500-gallon vertical poly tank for rainwater, wells and farm use.",
+    key: [["1,500", "US gal"], ["≈5,680", "liters"], ["93 in", "diameter"]],
+    about: `A **1,500-gallon vertical water tank** is a popular mid-size choice for rainwater collection, well storage and farm use. Its low profile helps where a tall tank won't fit under a roof or gutter.
+
+A tank this size is typically about **93 in diameter × 60 in tall**. Exact dimensions vary by maker, so your quote confirms them before you prepare the base.
+
+**Weight and base:** water weighs about 8.34 lb per US gallon, so this tank holds roughly 12,500 lb of water when full. Set it on a level, compacted gravel or concrete pad that supports the whole bottom.
+
+Tell us the use (potable or non-potable), color, fittings and your ZIP or postal code. Our guide on [how to choose a water storage tank](/guides/choosing-a-water-storage-tank) helps you size it.`,
+    specs: [["Capacity", "1,500 US gal (≈5,680 L)"], ["Type", "Vertical, flat bottom"], ["Material", "UV-stabilized polyethylene"], ["Typical size", "≈93 in diameter × 60 in tall (varies by maker)"], ["Weight of water", "≈12,500 lb when full"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "2500-gallon-water-tank", name: "2,500-Gallon Vertical Poly Water Tank", cat: "water-tanks", cond: "New", price: 2299, sourced: true, added: "2026-12-30", art: "vtank", color: "#343A40", tag: "US top seller",
+    seoTitle: "2,500 Gallon Water Tank for Sale — $2,299",
+    seoDesc: "New 2,500 gallon vertical poly water tank for wells, rainwater, livestock and fire reserve, sourced to order at $2,299. Delivery quoted to your ZIP or postal code, USA and Canada.",
+    priceNote: "Price for the tank only, before delivery and taxes. Extra fittings are quoted separately.",
+    blurb: "2,500-gallon vertical poly tank for wells, rainwater, livestock and fire reserve.",
+    key: [["2,500", "US gal"], ["≈9,460", "liters"], ["95 in", "diameter"]],
+    about: `A **2,500-gallon vertical water tank** is one of the best-selling larger sizes for rural homes and farms, used for well storage, rainwater, livestock and a fire reserve. It ships within the 102-inch legal load width.
+
+A tank this size is typically about **95 in diameter × 90 in tall**. Exact dimensions vary by maker, so your quote confirms them before you prepare the base.
+
+**Weight and base:** water weighs about 8.34 lb per US gallon, so this tank holds roughly 20,800 lb of water when full. Set it on a level, compacted gravel or concrete pad that supports the whole bottom.
+
+Tell us the use (potable or non-potable), color, fittings and your ZIP or postal code. Our guide on [how to choose a water storage tank](/guides/choosing-a-water-storage-tank) helps you size it.`,
+    specs: [["Capacity", "2,500 US gal (≈9,460 L)"], ["Type", "Vertical, flat bottom"], ["Material", "UV-stabilized polyethylene"], ["Typical size", "≈95 in diameter × 90 in tall (varies by maker)"], ["Weight of water", "≈20,800 lb when full"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "3000-gallon-water-tank", name: "3,000-Gallon Vertical Poly Water Tank", cat: "water-tanks", cond: "New", price: 2900, sourced: true, added: "2026-12-30", art: "vtank", color: "#495057", tag: "Popular",
+    seoTitle: "3,000 Gallon Water Tank for Sale — $2,900",
+    seoDesc: "New 3,000 gallon vertical poly water tank for farms, rural homes and irrigation, sourced to order at $2,900. Delivery quoted to your ZIP or postal code, USA and Canada.",
+    priceNote: "Price for the tank only, before delivery and taxes. Extra fittings are quoted separately.",
+    blurb: "3,000-gallon vertical poly tank for farms, rural homes and irrigation.",
+    key: [["3,000", "US gal"], ["≈11,360", "liters"], ["95 in", "diameter"]],
+    about: `A **3,000-gallon vertical water tank** is a popular step up from 2,500 gallons for farms, rural homes and irrigation. It usually keeps the same footprint and adds height.
+
+A tank this size is typically about **95 in diameter × 109 in tall**. Exact dimensions vary by maker, so your quote confirms them before you prepare the base.
+
+**Weight and base:** water weighs about 8.34 lb per US gallon, so this tank holds roughly 25,000 lb of water when full. Set it on a level, compacted gravel or concrete pad that supports the whole bottom.
+
+Tell us the use (potable or non-potable), color, fittings and your ZIP or postal code. Our guide on [how to choose a water storage tank](/guides/choosing-a-water-storage-tank) helps you size it.`,
+    specs: [["Capacity", "3,000 US gal (≈11,360 L)"], ["Type", "Vertical, flat bottom"], ["Material", "UV-stabilized polyethylene"], ["Typical size", "≈95 in diameter × 109 in tall (varies by maker)"], ["Weight of water", "≈25,000 lb when full"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "5000-gallon-water-tank", name: "5,000-Gallon Vertical Poly Water Tank", cat: "water-tanks", cond: "New", price: 5400, sourced: true, added: "2026-12-30", art: "vtank", color: "#343A40", tag: "US top seller",
+    seoTitle: "5,000 Gallon Water Tank for Sale — $5,400",
+    seoDesc: "New 5,000 gallon vertical poly water tank for farms, fire reserve and job sites, sourced to order at $5,400. Delivery quoted to your ZIP or postal code, USA and Canada.",
+    priceNote: "Price for the tank only, before delivery and taxes. Extra fittings are quoted separately.",
+    blurb: "5,000-gallon vertical poly tank for farms, fire reserve and job sites.",
+    key: [["5,000", "US gal"], ["≈18,930", "liters"], ["102 in", "diameter"]],
+    about: `A **5,000-gallon vertical water tank** is a best-selling bulk size for farms, fire reserve, irrigation and construction water. The tall version stays at about 102 inches wide, which makes delivery simpler than the low-profile shape.
+
+A tank this size is typically about **102 in diameter × 152–158 in tall, or about 141 in × 86–92 in in the low-profile shape**. Exact dimensions vary by maker, so your quote confirms them before you prepare the base.
+
+**Weight and base:** water weighs about 8.34 lb per US gallon, so this tank holds roughly 41,700 lb of water when full. Set it on a level, compacted gravel or concrete pad that supports the whole bottom.
+
+Tell us the use (potable or non-potable), color, fittings and your ZIP or postal code. Our guide on [how to choose a water storage tank](/guides/choosing-a-water-storage-tank) helps you size it.`,
+    specs: [["Capacity", "5,000 US gal (≈18,930 L)"], ["Type", "Vertical, flat bottom"], ["Material", "UV-stabilized polyethylene"], ["Typical size", "≈102 in diameter × 152–158 in tall, or about 141 in × 86–92 in in the low-profile shape (varies by maker)"], ["Weight of water", "≈41,700 lb when full"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "525-gallon-water-transport-tank", name: "525-Gallon Water Transport Tank (Leg Tank)", cat: "water-tanks", cond: "New", price: 1299, sourced: true, added: "2026-12-30", art: "tank", color: "#F8F9FA", tag: "Water hauling",
+    seoTitle: "525 Gallon Water Hauling Leg Tank — $1,299",
+    seoDesc: "New 525 gallon poly leg tank for hauling water on trailers and flatbeds, sourced to order at $1,299. Delivery quoted across the USA and Canada.",
+    priceNote: "Price for the tank only, before delivery and taxes. Extra fittings are quoted separately.",
+    blurb: "525-gallon horizontal poly leg tank for trailers and flatbed trucks.",
+    key: [["525", "US gal"], ["71 in", "long"], ["≈4,400", "lb full load"]],
+    about: `A **525-gallon leg tank** is a horizontal poly tank with molded legs, made to haul water on a vehicle. Farms, ranches, landscapers and dust-control crews use this size on trailers and flatbed trucks.
+
+It is typically about **71 in long × 49 in wide × 54 in high** and weighs around 139 lb empty. A full load is another **4,400 lb of water**, so check the payload, GVWR and axle ratings of your truck or trailer before you choose. Strap the tank down, and ask about baffles if you'll drive with it partly full.
+
+Tell us the vehicle, potable or non-potable use and outlet size. For other capacities, see the [water transport tank](/item/water-transport-tank) page.`,
+    specs: [["Capacity", "525 US gal (≈1,990 L)"], ["Type", "Horizontal poly leg tank"], ["Typical size", "≈71 in long × 49 in wide × 54 in high (varies by maker)"], ["Empty weight", "≈139 lb"], ["Weight of water", "≈4,400 lb when full"], ["Mounting", "Trailer or flatbed — strapped down"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "1025-gallon-water-transport-tank", name: "1,025-Gallon Water Transport Tank (Leg Tank)", cat: "water-tanks", cond: "New", price: 2399, sourced: true, added: "2026-12-30", art: "tank", color: "#F8F9FA", tag: "Water hauling",
+    seoTitle: "1,025 Gallon Water Hauling Leg Tank — $2,399",
+    seoDesc: "New 1,025 gallon poly leg tank for hauling water on trailers and flatbeds, sourced to order at $2,399. Delivery quoted across the USA and Canada.",
+    priceNote: "Price for the tank only, before delivery and taxes. Extra fittings are quoted separately.",
+    blurb: "1,025-gallon horizontal poly leg tank for heavier trailers and flatbed trucks.",
+    key: [["1,025", "US gal"], ["139 in", "long"], ["≈8,500", "lb full load"]],
+    about: `A **1,025-gallon leg tank** is a horizontal poly tank with molded legs, made to haul water on a vehicle. Farms, ranches, landscapers and dust-control crews use this size on heavier trailers and flatbed trucks.
+
+It is typically about **139 in long × 49 in wide × 54 in high** and weighs around 310 lb empty. A full load is another **8,500 lb of water**, so check the payload, GVWR and axle ratings of your truck or trailer before you choose. Strap the tank down, and ask about baffles if you'll drive with it partly full.
+
+Tell us the vehicle, potable or non-potable use and outlet size. For other capacities, see the [water transport tank](/item/water-transport-tank) page.`,
+    specs: [["Capacity", "1,025 US gal (≈3,880 L)"], ["Type", "Horizontal poly leg tank"], ["Typical size", "≈139 in long × 49 in wide × 54 in high (varies by maker)"], ["Empty weight", "≈310 lb"], ["Weight of water", "≈8,500 lb when full"], ["Mounting", "Trailer or flatbed — strapped down"], ["Condition", "New — sourced to order"]],
   }),
 
   // ---------------- truck tires ----------------
@@ -618,6 +838,48 @@ We quote steer (rib), drive (lug) and trailer treads by the set, pallet or trail
     about: `**315/80R22.5** is the go-to size for heavy steer axles and vocational trucks — dump trucks, mixers and construction vehicles that run on and off the road. Wider footprint and higher load capacity than 295 sizes.`,
     specs: [["Size", "315/80R22.5"], ["Width", "315 mm"], ["Aspect ratio", "80"], ["Construction", "Radial, tubeless"], ["Uses", "Heavy steer, dump trucks, mixers, mixed service"], ["Marking", "DOT"]],
     old: ["heavy-duty-truck-tires-315-80r22-5"],
+  }),
+  I({
+    slug: "11r24-5-truck-tires", name: "11R24.5 Truck Tires", cat: "truck-tires", cond: "New", price: 329, sourced: true, added: "2026-12-30", img: ["x-truck-tires-stacked", "x-tread-stack"], tag: "US top seller",
+    seoTitle: "11R24.5 Truck Tires for Sale — $329 Each",
+    seoDesc: "New 11R24.5 commercial truck tires, 16 ply, sourced to order at $329 each. Steer, drive and trailer treads by the set or pallet, USA and Canada.",
+    priceNote: "Price per tire for a value-brand tire, before delivery, taxes and any federal excise tax. Premium brands are quoted separately.",
+    blurb: "The third most common US replacement truck tire size — tall 24.5-inch radial for long-haul and heavy work.",
+    key: [["24.5\"", "rim"], ["16", "ply"], ["Per tire", "pricing"]],
+    about: `**11R24.5** is the third most common replacement truck tire size in the US, after 295/75R22.5 and 11R22.5. You'll find it on long-haul tractors, logging and heavy regional trucks that run 24.5-inch wheels.
+
+It does not fit a 22.5-inch rim, so check the sidewall of your current tires first. If you run 22.5s, see [11R22.5 and 295/75R22.5](/item/11r22-5-295-75r22-5-truck-tires).
+
+Tell us the axle position, tread type and quantity. Our [tire size guide](/guides/truck-tire-sizes-explained) explains how the sizes compare.`,
+    specs: [["Size", "11R24.5"], ["Ply rating", "16 ply (load range H)"], ["Rim diameter", "24.5 in"], ["Positions", "Steer, drive, trailer, all-position"], ["Construction", "Radial, tubeless"], ["Marking", "DOT"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "225-70r19-5-truck-tires", name: "225/70R19.5 Truck Tires", cat: "truck-tires", cond: "New", price: 149, sourced: true, added: "2026-12-30", img: ["x-tread-stack", "x-tire-stacks"], tag: "US top seller",
+    seoTitle: "225/70R19.5 Truck Tires for Sale — $149 Each",
+    seoDesc: "New 225/70R19.5 medium-duty truck tires, 14 ply, sourced to order at $149 each. For box trucks, tow trucks and dually chassis, USA and Canada.",
+    priceNote: "Price per tire for a value-brand tire, before delivery, taxes and any federal excise tax. Premium brands are quoted separately.",
+    blurb: "The standard medium-duty size for box trucks, tow trucks and dually chassis — 14 ply, sold per tire.",
+    key: [["19.5\"", "rim"], ["14", "ply"], ["Medium", "duty"]],
+    about: `**225/70R19.5** is the most common medium-duty replacement size in the US. It's fitted to many box trucks, delivery trucks, tow trucks, motorhomes and dually chassis cabs.
+
+Most trucks in this class run six tires, so tell us whether you need a full set or only one axle, and whether you want an all-position rib or a drive tread.
+
+Shopping for the truck too? See the [26 ft box truck](/item/26ft-box-truck), and check our [tire size guide](/guides/truck-tire-sizes-explained) before you order.`,
+    specs: [["Size", "225/70R19.5"], ["Ply rating", "14 ply (load range G)"], ["Rim diameter", "19.5 in"], ["Positions", "All-position, drive"], ["Uses", "Box trucks, delivery, tow trucks, motorhomes"], ["Marking", "DOT"], ["Condition", "New — sourced to order"]],
+  }),
+  I({
+    slug: "275-80r22-5-truck-tires", name: "275/80R22.5 Truck Tires", cat: "truck-tires", cond: "New", price: 399, sourced: true, added: "2026-12-30", img: ["x-tire-stacks", "x-truck-tires-stacked"], tag: "Popular",
+    seoTitle: "275/80R22.5 Truck Tires for Sale — $399 Each",
+    seoDesc: "New 275/80R22.5 commercial truck tires, 16 ply, sourced to order at $399 each. Steer, drive and trailer treads by the set or pallet, USA and Canada.",
+    priceNote: "Price per tire for a value-brand tire, before delivery, taxes and any federal excise tax. Premium brands are quoted separately.",
+    blurb: "A top-five US replacement size for highway tractors, trailers and buses — 16 ply, sold per tire.",
+    key: [["22.5\"", "rim"], ["16", "ply"], ["Highway", "service"]],
+    about: `**275/80R22.5** is one of the five most common replacement truck tire sizes in the US. It's used on highway tractors, trailers and buses with 22.5-inch wheels.
+
+It is close in size to 295/75R22.5, but don't mix the two on the same axle. Match the size, load range and tread on your door placard and current tires.
+
+Tell us the axle position and quantity. See our [tire size guide](/guides/truck-tire-sizes-explained) and [steer, drive and trailer positions guide](/guides/steer-drive-trailer-tire-positions).`,
+    specs: [["Size", "275/80R22.5"], ["Ply rating", "16 ply (load range H)"], ["Rim diameter", "22.5 in"], ["Positions", "Steer, drive, trailer, all-position"], ["Construction", "Radial, tubeless"], ["Marking", "DOT"], ["Condition", "New — sourced to order"]],
   }),
 ];
 

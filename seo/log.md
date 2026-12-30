@@ -114,3 +114,31 @@
 - Forms tested locally end to end (Playwright iPhone 13, local D1): /quote and /contact both worked before (row saved, /thanks or success message, generate_lead fired before redirect, email failure is caught and never loses the lead). No JS errors.
 - /quote friction: required fields 6 (name, email, phone, state, city, ZIP) + item/description → now name, email OR phone/WhatsApp, state/province, and what you need (quote-list item or description/message). Company, city, ZIP, buyer type, timing, payment and message moved under "Optional details" (still stored; empty email/phone/city/zip saved as ""). Buyer confirmation email only sent when an email is given; sales email says to reply by phone/WhatsApp when no email. Clear error messages per case; typed data kept. Quote redirect waits 400 ms so the GA4 lead hit can go out. Thanks page wording: "If you gave an email, a copy…".
 - Path: every /item/<slug> has a "Request a quote" button (→ /quote?item=<slug>, item added to the list) next to "Add to quote list"; every /inventory/<cat> header has "Request a quote" (→ /quote?cat=<slug>, description prefilled) + WhatsApp. Mobile (≤700 px) sticky bar "Request a quote" + "WhatsApp" (+1 727 591 0017, the real number) on all pages except /quote, /thanks, /contact; it replaces the floating WhatsApp bubble on mobile. Item/category bars prefill the item/category. styles.css v3, app.js v5. Lead-event and WhatsApp tracking code untouched; monitor untouched.
+
+## 2026-12-30 — 17 top-selling products added with prices
+- Why: owner asked for the top-selling products in the niche (USA first, then Canada), whether the site has them, and to add the missing ones with a price. All are "sourced to order", quote only, and each page says what the price covers (`priceNote`). Prices are set inside the market range seen on 2026-12-30.
+- Demand sources: Equipment World / EDA financed sales (compact track loaders and skid steers May 2025–Apr 2026, mini excavators Jun 2025–May 2026, first half 2026 video); Modern Tire Dealer / USTMA top replacement truck tire sizes (2018 shipments, the newest ranking found); National Tank top 10 poly tanks; Tank Depot best sellers; Loewen 1776 Trailers (7x14 14K); Haul Terminal (dry van most common).
+
+| Listing | Price | Market prices seen (source) |
+|---|---|---|
+| Kubota SVL75-3 | $77,900 | $75,600–$90,300 new with cab (forestrytrader.com, kitsaptractor.net) |
+| Cat 255 | $79,500 | $72,500–$101,000, most $76,100–$82,900 (petersoncat.com) |
+| Kubota KX040-5 | $79,900 | $72,185–$83,499 confirmed new with cab; other 2026 units to $96,481 (machinerytrader.com) |
+| Cat 305 CR | $86,900 | $80,900–$88,900 for 2026 units with 88–257 hours; no priced unused unit found (tractorhouse.com) |
+| 7x14 14K dump trailer | $9,795 | $8,799–$10,699 (aacenter.net), $9,295 (texaspridetrailers.com) |
+| 53 ft dry van | $44,900 | $36,759–$62,900 new (haulterminal.com, truckpaper.com, nationwidehaul.com) |
+| 500 gal tank | $1,050 | $1,050 (ntotank.com) |
+| 1,000 gal tank | $1,600 | $1,550–$1,700 (ntotank.com) |
+| 1,500 gal tank | $1,850 | $1,800–$2,200 (ntotank.com, bayteccontainers.com) |
+| 2,500 gal tank | $2,299 | $2,200–$2,500 (bayteccontainers.com, tank-depot.com, ntotank.com) |
+| 3,000 gal tank | $2,900 | $2,701–$3,000 (tank-depot.com, bayteccontainers.com, ntotank.com) |
+| 5,000 gal tank | $5,400 | $5,100–$6,100 (ntotank.com, bayteccontainers.com, tank-depot.com) |
+| 525 gal leg tank | $1,299 | $1,280 (tank-depot.com, plastic-mart.com) |
+| 1,025 gal leg tank | $2,399 | $2,100–$2,500 (tank-depot.com; the low end is a 1,035 gal tank) |
+| 11R24.5 tire | $329 | $289–$520 (digitire.com), $429–$739 (prioritytire.com) |
+| 225/70R19.5 tire | $149 | $128–$148 value brands, $351–$387 premium, before FET (tires-easy-truck.com) |
+| 275/80R22.5 tire | $399 | $363–$445 before FET (tires-easy.com) |
+
+- Existing "Price on request" items were not changed.
+- Code: `Item.priceNote`; drawings for track loader, dump trailer and dry van; the home page "containers from" figure now uses containers only (a tire price would have shown there). Water tank sizes table, category intros and tire category title updated. CATALOG_UPDATED → 2026-12-30.
+- Covers Competitor Watch 2026-12-26 "poly water tanks for trucks" (more transport tank sizes).
