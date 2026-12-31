@@ -142,3 +142,9 @@
 - Existing "Price on request" items were not changed.
 - Code: `Item.priceNote`; drawings for track loader, dump trailer and dry van; the home page "containers from" figure now uses containers only (a tire price would have shown there). Water tank sizes table, category intros and tire category title updated. CATALOG_UPDATED → 2026-12-30.
 - Covers Competitor Watch 2026-12-26 "poly water tanks for trucks" (more transport tank sizes).
+
+## 2027-01-01 — Snippet rewrite: /guides/kenworth-t680-vs-t880 (low CTR)
+- Search Console (Dec 2026): 154 impressions, 0 clicks, avg position 11; related query "t880 vs t680" (position 14).
+- New optional `seoTitle`/`seoDesc` on Guide (used for <title>/meta description only; H1, lead and Article headline unchanged).
+- Title "Kenworth T680 vs T880: Which Truck Fits Your Work? | Yumar Trucks" → "Kenworth T680 vs T880: Differences, Specs & Which to Buy". Description → "T680 vs T880: Kenworth's aero highway tractor vs its vocational truck. Hood, axle ratings, suspension and tires side by side, and which one to buy." (147 chars). Facts from the guide's own table; no prices, stats, financing or dealer claims. monitor.ts and app.js untouched.
+- Checks: `npm run check`; local page 200, one H1, canonical OK. IndexNow ping after deploy.

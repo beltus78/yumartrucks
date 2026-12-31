@@ -52,6 +52,8 @@ If you can't see the truck in person, ask for a walk-around video that shows a c
     slug: "kenworth-t680-vs-t880",
     title: "Kenworth T680 vs T880: Which Truck Fits Your Work?",
     description: "Kenworth T680 vs T880 compared: on-highway aero tractor vs vocational workhorse — axles, hood, cab options, typical specs and which jobs each one suits.",
+    seoTitle: "Kenworth T680 vs T880: Differences, Specs & Which to Buy",
+    seoDesc: "T680 vs T880: Kenworth's aero highway tractor vs its vocational truck. Hood, axle ratings, suspension and tires side by side, and which one to buy.",
     published: "2026-12-10", img: "brand-kenworth",
     body: `
 The **T680** and the **T880** look like siblings, and they share a cab, but Kenworth built them for different jobs. Picking the wrong one means paying for weight and drag you don't need — or running a highway truck where it gets beaten up.
