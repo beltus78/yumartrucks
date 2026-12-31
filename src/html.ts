@@ -19,7 +19,7 @@ export const MARK = `<svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rec
 export const LOGO = `<span class="logo">${MARK}<span class="logo-t"><b>YUMAR</b><i>Trucks &amp; Construction Equipment</i></span></span>`;
 export const HAZ = `<div class="haz" aria-hidden="true" data-haz></div>`;
 
-const ART_LABEL: Partial<Record<Art, string>> = { trailer: "a trailer", lowboy: "a lowboy trailer", tank: "a water transport tank", excavator: "an excavator", dozer: "a bulldozer", backhoe: "a backhoe loader", skidsteer: "a skid steer loader", loader: "a wheel loader", vtank: "a vertical water storage tank" };
+const ART_LABEL: Partial<Record<Art, string>> = { trailer: "a trailer", lowboy: "a lowboy trailer", tank: "a water transport tank", excavator: "an excavator", dozer: "a bulldozer", backhoe: "a backhoe loader", skidsteer: "a skid steer loader", loader: "a wheel loader", vtank: "a vertical water storage tank", trackloader: "a compact track loader", dumptrailer: "a dump trailer", dryvan: "a dry van trailer" };
 
 /** Vector side-view drawings for truck listings (no dealer photos). */
 export function truckArt(kind: Art, color = "#E9ECEF") {
@@ -85,6 +85,18 @@ export function truckArt(kind: Art, color = "#E9ECEF") {
         `<path d="M246 116l64 66" stroke="#343A40" stroke-width="10" stroke-linecap="round"/><path d="M300 168h40l-4 64h-46z" fill="#5C636A" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>` +
         wheelAt(172, 22) + wheelAt(232, 22);
       break;
+    case "trackloader":
+      body = `<path d="M130 206v-78h134v78z" fill="${color}" stroke="#16181B" stroke-width="2.5"/>` + tracks(118, 276) + `<path d="M160 128V84h64v44" fill="none" stroke="#16181B" stroke-width="4"/><path d="M165 90h54v66h-54z" fill="#9EC5FE" stroke="#16181B" stroke-width="1.5"/><path d="M152 82h80" stroke="#16181B" stroke-width="5"/>` +
+        `<path d="M134 122l118-8 56 66" fill="none" stroke="#343A40" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M302 168h40l-4 64h-46z" fill="#5C636A" stroke="#16181B" stroke-width="2.5" stroke-linejoin="round"/>`;
+      break;
+    case "dumptrailer":
+      body = `<path d="M30 196h70M96 188h260v12H96z" fill="#343A40" stroke="#16181B" stroke-width="5"/><path d="M50 196v36M42 232h16" stroke="#495057" stroke-width="5"/><path d="M104 112h252v74H104z" fill="${color}" stroke="#16181B" stroke-width="2.5"/>` +
+        `<path d="M146 114v70M188 114v70M230 114v70M272 114v70M314 114v70" stroke="#F8F9FA" stroke-opacity=".3" stroke-width="4"/><path d="M104 122h252" stroke="#FFC20E" stroke-width="4"/>` + wheelAt(222, 20) + wheelAt(268, 20);
+      break;
+    case "dryvan":
+      body = `<rect x="24" y="64" width="352" height="116" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M34 78h332" stroke="#FFC20E" stroke-width="6"/><path d="M68 86v90M112 86v90M156 86v90M200 86v90M244 86v90M288 86v90M332 86v90" stroke="#16181B" stroke-opacity=".14" stroke-width="2"/>` + frame(24, 376) +
+        `<rect x="92" y="190" width="8" height="38" fill="#495057"/><path d="M86 230h20" stroke="#16181B" stroke-width="4"/>` + wheel(296) + wheel(346);
+      break;
     case "loader":
       body = `<path d="M50 200v-58h130v58z" fill="${color}" stroke="#16181B" stroke-width="2.5"/><path d="M50 150h-10v44h10" fill="#495057" stroke="#16181B" stroke-width="2"/><path d="M90 142v-16M110 142v-22" stroke="#343A40" stroke-width="5"/>` +
         `<path d="M160 150V70h66v80" fill="none" stroke="#16181B" stroke-width="4"/><path d="M166 76h54v68h-54z" fill="#9EC5FE" fill-opacity=".7" stroke="#16181B" stroke-width="1.5"/><path d="M154 68h78" stroke="#16181B" stroke-width="5"/>` +
@@ -107,7 +119,7 @@ export const priceTag = (i: Item) => (i.price ? `<span class="price">${money(i.p
 /** Listing card. */
 export function card(i: Item, eager = false) {
   return `<article class="card" data-p data-cat="${i.cat}" data-q="${esc(`${i.name} ${i.tag ?? ""} ${i.blurb}`.toLowerCase())}" data-price="${i.price ?? 0}" data-reveal>
-<a class="card-img${i.art ? " is-art" : ""}" href="/item/${i.slug}" tabindex="-1" aria-hidden="true">${itemImg(i, "", eager)}${i.tag ? `<span class="tag">${esc(i.tag)}</span>` : ""}<span class="cond">${esc(i.cond)}</span></a>
+<a class="card-img${i.art ? " is-art" : ""}" href="/item/${i.slug}" tabindex="-1" aria-hidden="true">${itemImg(i, "", eager)}${i.tag ? `<span class="tag">${esc(i.tag)}</span>` : ""}<span class="cond">${esc(i.sourced && i.price ? `${i.cond} · to order` : i.cond)}</span></a>
 <div class="card-b"><h3 class="card-h"><a href="/item/${i.slug}">${esc(i.name)}</a></h3>
 <ul class="card-k">${i.key.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
 <p class="card-d">${esc(i.blurb)}</p>

@@ -37,7 +37,7 @@ export const cta = (h = "Tell us what you need on site.", p = `Send your list an
 export function home(): Page {
   const trucks = inCat("trucks-equipment").slice(0, 4);
   const conts = ["20ft-shipping-container", "high-cube-shipping-container", "20ft-refrigerated-container", "20ft-mobile-office-container-trailer"].map((s) => BY_SLUG.get(s)!);
-  const priced = ITEMS.filter((i) => i.price).map((i) => i.price!);
+  const priced = inCat("shipping-containers").filter((i) => i.price).map((i) => i.price!);
   const body = `
 <section class="hero" data-hero>
 <div class="hero-bg" aria-hidden="true">${["x-excavator", "c-40ft-blue", "x-dump-truck", "t-10000-yard"].map((n, i) => `<img src="${img(n)}" alt="" width="1400" height="934"${i ? ' loading="lazy"' : ' fetchpriority="high"'} class="kb${i ? "" : " on"}">`).join("")}<span class="hero-shade"></span></div>
@@ -132,7 +132,7 @@ export function inventory(): Page {
 </div></section>${cta()}`;
   return {
     path: "/inventory", title: "Inventory — Trucks, Containers, Tanks & Truck Tires",
-    description: "Browse Yumar's inventory: Kenworth trucks and trailers, 10–40 ft shipping containers, water tanks and 22.5-inch truck tires. Prices in USD, USA & Canada.",
+    description: "Browse Yumar's inventory: Kenworth trucks and trailers, 10–40 ft shipping containers, water tanks and commercial truck tires. Prices in USD, USA & Canada.",
     body, jsonLd: [listLd(ITEMS, "Yumar inventory"), crumbLd([["/inventory", "Inventory"]])], scriptData: { items: quoteData() },
   };
 }
@@ -178,7 +178,7 @@ export function item(slug: string): Page | null {
   };
   const qs: [string, string][] = [
     i.sourced
-      ? [`Do you have a ${i.name} on the lot?`, `We source this to order rather than keep one on the lot. Tell us the spec, year range and budget you have in mind and we reply within ${PROMISES.replyHours} with the units we can find, current photos${isTruck ? ", a walk-around video" : ""} and the delivered price.`]
+      ? [`Do you have a ${i.name} on the lot?`, `We source this to order rather than keep one on the lot. Tell us the ${i.price ? "options and quantity" : "spec, year range and budget"} you have in mind and we reply within ${PROMISES.replyHours} with the units we can find, current photos${isTruck ? ", a walk-around video" : ""} and the delivered price.`]
       : [`Is the ${i.name} available now?`, `Availability is confirmed in your written quote, together with current photos${isTruck ? " and a walk-around video" : ""}. We reply within ${PROMISES.replyHours}.`],
     ["How much is delivery?", `Delivery depends on your ZIP or postal code and access at your site. Send your location on the quote form and the delivery price is included in your quote. We deliver across the USA and Canada.`],
     ["How do I pay?", `After you accept the quote we email an invoice. We accept bank wire / ACH, Zelle, Chime, Apple Pay and Cash App. We don't offer financing.`],
@@ -191,7 +191,8 @@ ${gallery}
 <p class="eyebrow">${esc(c.short)} · ${esc(i.cond)}${i.tag ? ` · ${esc(i.tag)}` : ""}</p>
 <h1 data-split>${esc(i.name)}</h1>
 <p class="item-p">${priceTag(i)}</p>
-<p class="lead">${esc(i.blurb)}</p>
+${i.priceNote ? `<p class="small muted">${i.sourced ? "Sourced to order. " : ""}${esc(i.priceNote)}</p>
+` : ""}<p class="lead">${esc(i.blurb)}</p>
 <ul class="kstrip">${i.key.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
 <div class="buy"><label class="qty"><span>Qty</span><button type="button" data-q="-1" aria-label="Less">−</button><input type="number" min="1" max="500" value="1" data-qty aria-label="Quantity"><button type="button" data-q="1" aria-label="More">+</button></label>
 <button class="btn btn-y add" type="button" data-add="${slug}" data-withqty>Add to quote list</button><a class="btn btn-dark" href="/quote?item=${slug}">Request a quote</a></div>

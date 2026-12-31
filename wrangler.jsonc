@@ -14,5 +14,8 @@
     "ALERT_EMAIL": "beltusngwese@gmail.com"
   },
   "triggers": { "crons": ["*/5 * * * *"] },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Pull request previews (`wrangler preview`) fail without this block. Kept empty on purpose:
+  // no live database or email, so a form sent on a preview never reaches the real leads.
+  "previews": {}
 }
