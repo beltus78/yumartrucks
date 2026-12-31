@@ -5,7 +5,7 @@
 // Link real pages only: /inventory, /inventory/<cat>, /item/<slug>, /quote, /how-to-buy, /delivery, /services, /faq, /about, /contact, /guides/<slug>.
 // Never: invented prices or statistics, delivery-time promises, financing offers, legal or tax advice stated as fact.
 
-export type Guide = { slug: string; title: string; description: string; published: string; updated?: string; img: string; body: string; old?: string[] };
+export type Guide = { slug: string; title: string; description: string; seoTitle?: string; seoDesc?: string; published: string; updated?: string; img: string; body: string; old?: string[] };
 
 const BASE: Guide[] = [
   {

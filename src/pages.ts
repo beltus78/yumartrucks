@@ -414,7 +414,7 @@ export function guide(slug: string): Page | null {
 <div class="note"><h3>Need a price?</h3><p>Send your list and we reply within ${PROMISES.replyHours} with a written quote and delivery price.</p><a class="btn btn-y" href="/quote">Request a quote</a></div></div></section>
 <section class="sec sec-steel"><div class="wrap"><div class="sec-h"><h2>More guides</h2></div><div class="grid g3">${more.map(guideCard).join("")}</div></div></section>`;
   return {
-    path: `/guides/${slug}`, title: g.title, description: g.description, ogType: "article", image: ogImg(g.img), body,
+    path: `/guides/${slug}`, title: g.seoTitle ?? g.title, description: g.seoDesc ?? g.description, ogType: "article", image: ogImg(g.img), body,
     jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, image: ogImg(g.img), datePublished: g.published, dateModified: g.updated ?? g.published, author: { "@type": "Organization", name: SITE.fullName, url: SITE.url }, publisher: { "@id": `${SITE.url}/#org` }, mainEntityOfPage: abs(`/guides/${slug}`) },
       crumbLd([["/guides", "Guides"], [`/guides/${slug}`, g.title]])],
   };
