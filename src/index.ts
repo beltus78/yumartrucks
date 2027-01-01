@@ -99,7 +99,7 @@ function sitemap() {
     u("/inventory", CATALOG_UPDATED),
     ...["/", "/quote", "/how-to-buy", "/delivery", "/services", "/about", "/contact", "/faq"].map((p) => u(p)),
     ...CATS.map((c) => u(`/inventory/${c.slug}`, CATALOG_UPDATED)),
-    ...ITEMS.map((i) => u(`/item/${i.slug}`, i.added)),
+    ...ITEMS.map((i) => u(`/item/${i.slug}`, i.updated ?? i.added)),
     u("/brands"),
     ...BRANDS.map((b) => u(`/brands/${b.slug}`, [b.inventory ? CATALOG_UPDATED : CONTENT_UPDATED, b.updated ?? ""].sort().at(-1)!)),
     u("/locations", LOC_UPDATED),

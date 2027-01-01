@@ -84,6 +84,7 @@ export type Item = {
   seoDesc?: string; // 140–160 chars; defaults to name + blurb
   priceNote?: string; // what the price covers — shown under it
   added?: string; // YYYY-MM-DD, sitemap lastmod for listings added after launch
+  updated?: string; // YYYY-MM-DD, sitemap lastmod when an existing listing page is changed
 };
 
 const I = (i: Item) => i;
@@ -655,7 +656,10 @@ Tell us the use (potable, fire reserve, irrigation), color, fittings and your lo
     slug: "pvc-reservoir-water-tank", name: "PVC / Poly Reservoir Water Tank", cat: "water-tanks", cond: "New", img: ["t-poly-white"], tag: "Water treatment",
     blurb: "Corrosion-resistant plastic reservoir tank for water treatment, potable water and irrigation systems.",
     key: [["Rust", "free"], ["Light", "weight"], ["Many", "sizes"]],
-    about: `Plastic **reservoir tanks** don't rust or scale, which makes them a good fit for water-treatment systems, potable water, irrigation reservoirs and chemical dosing. Tell us the liquid, capacity and whether you need potable-water certification.`,
+    about: `Plastic **reservoir tanks** don't rust or scale, which makes them a good fit for water-treatment systems, potable water, irrigation reservoirs and chemical dosing. Tell us the liquid, capacity and whether you need potable-water certification.
+
+This is a stationary tank. To haul water on a pickup, flatbed or trailer, you need a [poly water transport tank for trucks and trailers](/item/water-transport-tank) — see our [truck and trailer water tank sizing guide](/guides/poly-water-tanks-for-trucks-trailers).`,
+    updated: "2027-01-01",
     specs: [["Material", "PVC / polyethylene"], ["Uses", "Water treatment, potable water, irrigation"], ["Capacity", "Range of sizes"], ["Certification", "Potable-water rating on request"]],
     old: ["pvc-reservoir-water-tanks"],
   }),
@@ -677,13 +681,14 @@ Tell us the use (potable, fire reserve, irrigation), color, fittings and your lo
   }),
   I({
     slug: "water-transport-tank", name: "Water Transport Tank (Leg Tank)", cat: "water-tanks", cond: "Sourced to order", sourced: true, added: "2026-12-15", art: "tank", color: "#F8F9FA", tag: "Water hauling",
-    seoTitle: "Water Transport Tanks for Sale — Poly Leg & Hauling Tanks",
-    seoDesc: "Poly water transport and leg tanks sourced to order for pickups, trailers and flatbeds — water hauling for farms, sites and dust control in the USA and Canada.",
+    seoTitle: "Poly Water Transport Tank for Trucks & Trailers — Leg Tanks",
+    seoDesc: "Poly water transport and leg tanks for trucks, trailers and flatbeds, sourced to order — water hauling for farms, job sites and dust control, USA and Canada.",
+    updated: "2027-01-01",
     blurb: "Poly leg and transport tanks for hauling water on a pickup, trailer or flatbed — sourced to your size.",
     key: [["Leg", "tank"], ["Baffles", "available"], ["8.34", "lb per gal"]],
     about: `A **water transport tank** (often called a **leg tank**) is a horizontal poly tank with molded legs that sits on a pickup bed, trailer or flatbed. Farms, ranches, landscapers, contractors and dust-control crews use them to haul water to livestock, crops, job sites and remote cabins.
 
-Size it against your truck or trailer first: water weighs about **8.34 lb per US gallon**, so a full tank adds a lot to your GVWR and axle loads. Larger tanks should have **baffles** to cut sloshing and keep the truck stable when braking and turning, and tanks must be strapped down. Tell us the capacity, the vehicle it goes on, potable or non-potable use and the outlet size you need. Two common sizes have set prices: the [525-gallon](/item/525-gallon-water-transport-tank) and [1,025-gallon](/item/1025-gallon-water-transport-tank) leg tanks. See our [water storage tank guide](/guides/choosing-a-water-storage-tank) and [livestock water sizing](/guides/livestock-water-tank-sizing).`,
+Size it against your truck or trailer first: water weighs about **8.34 lb per US gallon**, so a full tank adds a lot to your GVWR and axle loads. Larger tanks should have **baffles** to cut sloshing and keep the truck stable when braking and turning, and tanks must be strapped down. Tell us the capacity, the vehicle it goes on, potable or non-potable use and the outlet size you need. Two common sizes have set prices: the [525-gallon](/item/525-gallon-water-transport-tank) and [1,025-gallon](/item/1025-gallon-water-transport-tank) leg tanks. Our [guide to poly water tanks for trucks and trailers](/guides/poly-water-tanks-for-trucks-trailers) shows the payload math step by step; see also the [water storage tank guide](/guides/choosing-a-water-storage-tank) and [livestock water sizing](/guides/livestock-water-tank-sizing).`,
     specs: [["Type", "Horizontal poly leg / transport tank"], ["Material", "UV-stabilized polyethylene"], ["Mounting", "Pickup bed, trailer or flatbed — strapped down"], ["Baffles", "Recommended on larger tanks"], ["Weight of water", "≈8.34 lb per US gallon"], ["Use", "Potable or non-potable — tell us which"], ["Condition", "New — sourced to order"]],
   }),
 

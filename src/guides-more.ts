@@ -907,4 +907,89 @@ We reply with a written quote that names the tank, its dimensions and fittings, 
 [Request a water tank quote](/quote) — delivery quoted to your ZIP or postal code.
 `,
   },
+  {
+    slug: "poly-water-tanks-for-trucks-trailers",
+    title: "Poly Water Tanks for Trucks & Trailers: Sizing Guide",
+    description: "How to size a poly water tank for a pickup, flatbed or trailer: weight per gallon, payload math, leg vs bed tanks, baffles, tie-downs and potable use.",
+    published: "2027-01-01", img: "t-poly-white",
+    body: `
+A poly water tank turns a pickup, flatbed or trailer into a water hauler for livestock, crops, dust control, job sites and remote cabins. The hard part isn't finding a tank — it's picking one your truck or trailer can actually carry. Water is heavy, it moves, and a tank that looks small in the yard can overload a vehicle on the road. This guide walks through the sizing math, the tank shapes, and the questions to answer before you order.
+
+## Start with weight, not gallons
+Water weighs about **8.34 lb per US gallon**. That single number drives every other decision:
+
+| Tank size | Water weight when full (approx.) |
+|---|---|
+| 100 gallons | ≈830 lb |
+| 200 gallons | ≈1,670 lb |
+| 325 gallons | ≈2,710 lb |
+| 525 gallons | ≈4,380 lb |
+| 1,025 gallons | ≈8,550 lb |
+
+Add the empty tank, the pump, hoses, fittings and straps on top of that. A full tank is the heaviest thing most pickups will ever carry, so treat it as a payload question first.
+
+## Match the tank to your payload
+Every truck has a payload rating — on most pickups it's printed on the **Tire and Loading Information placard** on the driver's door jamb. Trailers have a GVWR plate on the tongue or frame. Work it out like this:
+
+1. Take the truck's payload (or the trailer's GVWR minus its empty weight).
+2. Subtract the people in the cab, tools, a pump and anything else you carry.
+3. Subtract the empty tank weight.
+4. Divide what's left by 8.34 — that's the largest number of gallons you can haul.
+
+**Example:** a pickup with a 2,500 lb payload, carrying two people (400 lb), a gas pump and hoses (100 lb) and a tank weighing about 100 lb, has about 1,900 lb left — roughly **225 gallons**. A 325-gallon tank would fit in the bed but overload the truck when full.
+
+Also check the **axle ratings** (GAWR) and the tire load rating. A tank placed behind the rear axle puts more load on it than the same tank pushed forward against the cab. If the math is close, choose the smaller tank or move up to a heavier truck or trailer.
+
+## Tank shapes for trucks and trailers
+### Pickup bed tanks
+Low, wide tanks made to sit between the wheel wells. The usable width on a full-size pickup is roughly 48–51 inches, but measure yours — and measure the bed length with the tailgate closed. Round low-profile and rectangular "slip-in" bed tanks usually run from about 100 to 450 gallons. A low, wide shape keeps the center of gravity down, which matters more than the last few gallons.
+
+### Leg tanks (transport tanks)
+A [water transport tank](/item/water-transport-tank), often called a **leg tank**, is a horizontal poly tank with molded legs that rest on a flatbed or trailer deck. The legs spread the weight and give the straps something to hold. Common examples are our [525-gallon leg tank](/item/525-gallon-water-transport-tank), typically about 71 in long, and the [1,025-gallon leg tank](/item/1025-gallon-water-transport-tank), about 139 in long — both about 49 in wide. These sizes suit utility trailers, gooseneck trailers and flatbed trucks from 1-ton upward, depending on ratings.
+
+### Elliptical and baffled tanks
+Elliptical (oval) tanks sit lower than round tanks of the same capacity, so the load rides lower. Some transport tanks have **molded or installed baffles** — internal walls that slow the water down when you brake, turn or climb.
+
+### Vertical storage tanks
+A [vertical poly water tank](/inventory/water-tanks) is built to sit on a pad, not ride on a truck. It may be delivered empty on a trailer, but don't haul water in one — it's tall, top-heavy and not made for road loads.
+
+## Why surge matters
+A partly full tank is more dangerous than a full one. With air space on top, the water slams forward when you brake and sideways in a curve. That **surge** pushes the truck, lengthens stopping distances and can tip a trailer on a sharp turn. To manage it:
+
+- Haul the tank **full or empty** whenever you can.
+- Choose a tank with **baffles** if you'll often drive partly full — for example, spraying along a route or watering several pastures.
+- Drive slower, leave more following distance and take turns and ramps gently.
+- Keep the tank **forward and centered** on the deck.
+
+## Tie-downs and mounting
+A poly tank must be secured so it can't slide, lift or twist. Use rated ratchet straps or a manufacturer tie-down kit, routed over the tank or its legs as the tank maker shows, and anchor them to the truck frame or trailer stake pockets — not to thin bed rails. Put a rubber mat or wood under leg tanks to stop them shifting. Check straps after the first few miles; poly tanks flex slightly as they fill and warm up. For commercial vehicles, federal cargo securement rules (49 CFR Part 393) set minimum tie-down requirements, and states and provinces have their own.
+
+## Licensing: check before you buy big
+For commercial vehicles in the USA, FMCSA treats a vehicle as a **tank vehicle** when it carries a tank of 1,000 gallons or more, or several tanks over 119 gallons each that add up to 1,000 gallons or more — even when the tanks are only temporarily attached. If the vehicle or combination already needs a CDL, that can bring a **tank (N) endorsement** requirement. A 1,025-gallon tank on a heavy trailer is right at that line. Rules differ by state and in Canada by province, so confirm with your licensing office before you pick the size.
+
+## Potable or non-potable?
+If people or animals will drink the water, ask for a tank made from **FDA-compliant, food-grade polyethylene** (some are also certified to NSF/ANSI 61). Keep potable tanks for water only — a tank that has held fertilizer, herbicide or other chemicals should never go back to drinking water. Natural (white/translucent) tanks let you see the level but allow algae in sunlight; darker colors block more light. For chemicals, the material depends on the liquid — see our [chemical-resistant tanks](/item/chemical-resistant-tank).
+
+## Fittings and pumps
+Plan the outlet and fill before you order:
+- **Outlet size** — 2 in or 3 in bulkheads are common; bigger outlets fill troughs and sprayers faster.
+- **Fill lid** — a vented lid that you can reach from the deck or a step.
+- **Pump** — a gas-engine transfer pump on the deck or a 12-volt pump for small tanks; factor its weight into payload.
+- **Valves and hoses** — a shutoff at the tank and a hose long enough to reach the trough without moving the truck.
+
+## Which size for which job?
+- **Pickup, occasional watering, garden or a few animals:** 100–225 gallons in a bed tank.
+- **Heavy-duty pickup with a higher payload:** 200–325 gallons, after doing the payload math.
+- **Utility or gooseneck trailer:** a [525-gallon leg tank](/item/525-gallon-water-transport-tank) is a common balance of capacity and weight.
+- **Flatbed truck or heavy trailer for farms, ranches, dust control:** a [1,025-gallon leg tank](/item/1025-gallon-water-transport-tank), if ratings and licensing allow.
+- **Bigger daily volumes:** a dedicated water truck or several trips — and a larger [storage tank](/guides/choosing-a-water-storage-tank) at the site so the hauler fills it once a day.
+
+For herd water needs, see our [livestock water tank sizing guide](/guides/livestock-water-tank-sizing); for rural fire reserve, see [fire protection water tanks](/guides/fire-protection-water-tank-rural).
+
+## What to tell us for a quote
+Send the capacity you want, the truck or trailer it goes on (with payload or GVWR if you have it), potable or non-potable use, outlet size, whether you need baffles, and your ZIP or postal code. We confirm the tank dimensions and fittings before you order, and quote delivery across the USA and Canada.
+
+[Request a water transport tank quote](/quote?item=water-transport-tank) — or browse all [water tanks](/inventory/water-tanks).
+`,
+  },
 ];
